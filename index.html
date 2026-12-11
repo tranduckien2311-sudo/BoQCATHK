@@ -1899,7 +1899,53 @@
                 );
             }
 
-            const sectionText = section.blocks
+            const displayBlocks = useMemo(() => {
+                if (!section || !section.blocks) return [];
+                const isBoilerplateLine = (txt) => {
+                    const t = String(txt || '').trim();
+                    if (!t) return true;
+                    if (/^INTENTIONAL(?:LY)?(?:\s+LEFT)?\s+BLANK(?:\s+PAGE)?\.?$/i.test(t)) return true;
+                    if (/^Iss\s*\d+\s*\/\s*Rev\s*\d+(?:\s*\d{1,2}\s+[A-Za-z]{3}\s+\d{4})?$/i.test(t)) return true;
+                    if (/^\d{1,2}\s+[A-Za-z]{3}\s+\d{4}$/.test(t)) return true;
+                    if (/^(?:Page\s*)?\d{1,4}(?:\s*-\s*\d{1,4})?$/i.test(t)) return true;
+                    if (/^(?:MAINTENANCE MANAGEMENT EXPOSITION|MAINTENANCE MANAGEMENT|GENERAL INFORMATION|EXPOSITION|QUALITY MANUAL|QUALITY SYSTEM|ENGINEERING SOP|SAFETY MANAGEMENT SYSTEM MANUAL|LINE MAINTENANCE SOP|BASE MAINTENANCE SOP)$/i.test(t)) return true;
+                    return false;
+                };
+
+                const filtered = section.blocks.filter(b => {
+                    if (b.type === 'paragraph' || b.type === 'heading' || b.type === 'list') {
+                        return !isBoilerplateLine(b.text);
+                    }
+                    return true;
+                });
+
+                const merged = [];
+                for (let i = 0; i < filtered.length; i++) {
+                    const curr = filtered[i];
+                    const prev = merged.length > 0 ? merged[merged.length - 1] : null;
+                    if (
+                        prev &&
+                        prev.type === 'paragraph' &&
+                        curr.type === 'paragraph'
+                    ) {
+                        const pt = String(prev.text || '').trim();
+                        const ct = String(curr.text || '').trim();
+                        const endsSentence = /[\.\:\;\!\?\"”\)]$/.test(pt) && !/^(?:[a-zà-ỹ]|\(|,|and\b|or\b|of\b|to\b|in\b|for\b|with\b|that\b|which\b|who\b|where\b|when\b|và\b|hoặc\b|của\b|tại\b|trong\b|về\b|theo\b|nhằm\b|để\b)/i.test(ct);
+                        const startsLower = /^[a-zà-ỹ0-9,\)\.]/.test(ct) && !/^\d+\.\d+/.test(ct);
+                        if (!endsSentence || startsLower) {
+                            merged[merged.length - 1] = {
+                                ...prev,
+                                text: `${pt} ${ct}`
+                            };
+                            continue;
+                        }
+                    }
+                    merged.push(curr);
+                }
+                return merged;
+            }, [section]);
+
+            const sectionText = displayBlocks
                 .map((b) => b.text || b.searchText || (b.rows ? b.rows.map((r) => r.join(' | ')).join('\n') : ''))
                 .filter(Boolean)
                 .join('\n');
@@ -2016,10 +2062,10 @@
                                 </div>
                             ) : (
                                 <>
-                                    {section.blocks.map((b, i) => (
+                                    {displayBlocks.map((b, i) => (
                                         <RichBlock key={i} block={b} query={localSearch} onZoom={setZoom} />
                                     ))}
-                                    {!section.blocks.length && (
+                                    {!displayBlocks.length && (
                                         <p className="text-sm text-slate-500">Mục này không trích được text (trang scan/ảnh). Vui lòng bấm "Xem PDF gốc".</p>
                                     )}
                                 </>

@@ -864,14 +864,69 @@
         // =========================================================================
         // UNIVERSAL PDF VIEWER (XỬ LÝ AN TOÀN URL GITHUB & BASE64)
         // =========================================================================
-        function PdfPageItem({ pdfDoc, pageNum, scale, isCurrentPageMatch, searchQuery }) {
+        const PDF_CACHE_NAME = 'boqcathk-pdf-cache-v1';
+
+        async function fetchPdfArrayBufferWithCache(url) {
+            if (typeof caches !== 'undefined') {
+                try {
+                    const cache = await caches.open(PDF_CACHE_NAME);
+                    const cached = await cache.match(url);
+                    if (cached) {
+                        return await cached.arrayBuffer();
+                    }
+                    const res = await fetch(url);
+                    if (!res.ok) throw new Error(`HTTP error ${res.status}`);
+                    await cache.put(url, res.clone());
+                    return await res.arrayBuffer();
+                } catch (e) {
+                    // Fallback to direct fetch if Cache API fails
+                }
+            }
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`HTTP error ${res.status}`);
+            return await res.arrayBuffer();
+        }
+
+        function PdfPageItem({ pdfDoc, pageNum, scale, isCurrentPageMatch, searchQuery, isNearActive }) {
+            const wrapperRef = React.useRef(null);
             const canvasRef = React.useRef(null);
             const renderTaskRef = React.useRef(null);
+            const [isVisible, setIsVisible] = React.useState(Boolean(isNearActive));
             const [highlights, setHighlights] = React.useState([]);
 
-            // 1. Render trang PDF lên Canvas
             React.useEffect(() => {
-                if (!pdfDoc) return;
+                if (isNearActive) {
+                    setIsVisible(true);
+                }
+            }, [isNearActive]);
+
+            React.useEffect(() => {
+                const el = wrapperRef.current;
+                if (!el || typeof IntersectionObserver === 'undefined') {
+                    setIsVisible(true);
+                    return;
+                }
+                const obs = new IntersectionObserver(
+                    (entries) => {
+                        for (const entry of entries) {
+                            if (entry.isIntersecting) {
+                                setIsVisible(true);
+                            } else if (!isNearActive) {
+                                setIsVisible(false);
+                            }
+                        }
+                    },
+                    { rootMargin: '900px 0px' }
+                );
+                obs.observe(el);
+                return () => obs.disconnect();
+            }, [isNearActive]);
+
+            const shouldRender = isVisible || isNearActive || isCurrentPageMatch;
+
+            // 1. Lazy-Render trang PDF lên Canvas
+            React.useEffect(() => {
+                if (!pdfDoc || !shouldRender) return;
                 let isCancelled = false;
 
                 pdfDoc.getPage(pageNum).then(page => {
@@ -900,11 +955,11 @@
                     isCancelled = true;
                     if (renderTaskRef.current) renderTaskRef.current.cancel();
                 };
-            }, [pdfDoc, pageNum, scale]);
+            }, [pdfDoc, pageNum, scale, shouldRender]);
 
             // 2. Tính toán tọa độ để HIGHLIGHT CHÍNH XÁC TỪ KHÓA trên mặt chữ
             React.useEffect(() => {
-                if (!pdfDoc || !searchQuery || !searchQuery.trim()) {
+                if (!pdfDoc || !shouldRender || !searchQuery || !searchQuery.trim()) {
                     setHighlights([]);
                     return;
                 }
@@ -960,10 +1015,11 @@
                 });
 
                 return () => { isCancelled = true; };
-            }, [pdfDoc, pageNum, scale, searchQuery]);
+            }, [pdfDoc, pageNum, scale, searchQuery, shouldRender]);
 
             return (
                 <div 
+                    ref={wrapperRef}
                     id={`pdf-page-item-${pageNum}`} 
                     data-page-num={pageNum} 
                     className={`pdf-page-wrapper relative flex flex-col items-center mb-6 transition-all ${
@@ -974,46 +1030,55 @@
                         Trang {pageNum} {highlights.length > 0 && <span className="text-amber-500 font-bold">({highlights.length} từ khớp)</span>}
                     </div>
 
-                    <div className="relative inline-block">
-                        <canvas 
-                            ref={canvasRef} 
-                            className="shadow-xl rounded-lg bg-white block max-w-none border border-slate-200 dark:border-slate-700" 
-                        />
+                    {shouldRender ? (
+                        <div className="relative inline-block">
+                            <canvas 
+                                ref={canvasRef} 
+                                className="shadow-xl rounded-lg bg-white block max-w-none border border-slate-200 dark:border-slate-700" 
+                            />
 
-                        {/* LỚP PHỦ HIGHLIGHT TRỰC TIẾP TRÊN TỪNG TỪ KHÓA */}
-                        <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-lg">
-                            {highlights.map((h) => (
-                                <div
-                                    key={h.key}
-                                    style={{
-                                        position: 'absolute',
-                                        left: `${h.left}px`,
-                                        top: `${h.top}px`,
-                                        width: `${h.width}px`,
-                                        height: `${h.height}px`,
-                                    }}
-                                    className={`mix-blend-multiply rounded-xs transition-all ${
-                                        isCurrentPageMatch
-                                            ? 'bg-amber-300/60 border border-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)] animate-pulse'
-                                            : 'bg-yellow-300/40 border border-yellow-400'
-                                    }`}
-                                />
-                            ))}
+                            {/* LỚP PHỦ HIGHLIGHT TRỰC TIẾP TRÊN TỪNG TỪ KHÓA */}
+                            <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-lg">
+                                {highlights.map((h) => (
+                                    <div
+                                        key={h.key}
+                                        style={{
+                                            position: 'absolute',
+                                            left: `${h.left}px`,
+                                            top: `${h.top}px`,
+                                            width: `${h.width}px`,
+                                            height: `${h.height}px`,
+                                        }}
+                                        className={`mix-blend-multiply rounded-xs transition-all ${
+                                            isCurrentPageMatch
+                                                ? 'bg-amber-300/60 border border-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)] animate-pulse'
+                                                : 'bg-yellow-300/40 border border-yellow-400'
+                                        }`}
+                                    />
+                                ))}
+                            </div>
                         </div>
-                    </div>
+                    ) : (
+                        <div
+                            style={{ width: `${Math.round(595 * scale)}px`, height: `${Math.round(842 * scale)}px` }}
+                            className="rounded-lg bg-white/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs text-slate-400 select-none"
+                        >
+                            Trang {pageNum}
+                        </div>
+                    )}
                 </div>
             );
         }
 
-        function UniversalPdfViewer({ base64Data, fileName, title }) {
+        function UniversalPdfViewer({ base64Data, fileName, title, initialPage = 1, initialSearchQuery = '' }) {
             const [numPages, setNumPages] = React.useState(0);
-            const [currentVisiblePage, setCurrentVisiblePage] = React.useState(1);
+            const [currentVisiblePage, setCurrentVisiblePage] = React.useState(initialPage || 1);
             const [scale, setScale] = React.useState(window.innerWidth < 640 ? 1.0 : 1.25);
             const [loading, setLoading] = React.useState(true);
             const [error, setError] = React.useState(null);
 
-            const [showSearch, setShowSearch] = React.useState(false);
-            const [searchQuery, setSearchQuery] = React.useState('');
+            const [showSearch, setShowSearch] = React.useState(Boolean(initialSearchQuery));
+            const [searchQuery, setSearchQuery] = React.useState(initialSearchQuery || '');
             const [searchResults, setSearchResults] = React.useState([]);
             const [currentMatchIdx, setCurrentMatchIdx] = React.useState(0);
             const [isSearching, setIsSearching] = React.useState(false);
@@ -1022,6 +1087,13 @@
             const pdfDocRef = React.useRef(null);
             const touchPinchDistRef = React.useRef(null);
             const touchInitialScaleRef = React.useRef(scale);
+
+            React.useEffect(() => {
+                if (initialSearchQuery) {
+                    setSearchQuery(initialSearchQuery);
+                    setShowSearch(true);
+                }
+            }, [initialSearchQuery]);
 
             React.useEffect(() => {
                 if (!base64Data) {
@@ -1036,12 +1108,10 @@
                     try {
                         let docSource = base64Data;
                         
-                        // Nếu là URL online (GitHub Raw), tải ArrayBuffer để tránh chặn CORS PDF.js
-                        if (typeof base64Data === 'string' && (base64Data.startsWith('http://') || base64Data.startsWith('https://'))) {
+                        // Nếu là URL online hoặc đường dẫn tương đối ./Manuals/..., tải ArrayBuffer + Cache API
+                        if (typeof base64Data === 'string' && (base64Data.startsWith('http://') || base64Data.startsWith('https://') || base64Data.startsWith('./') || base64Data.startsWith('/'))) {
                             try {
-                                const res = await fetch(base64Data);
-                                if (!res.ok) throw new Error(`HTTP error ${res.status}`);
-                                const arrayBuf = await res.arrayBuffer();
+                                const arrayBuf = await fetchPdfArrayBufferWithCache(base64Data);
                                 docSource = { data: new Uint8Array(arrayBuf) };
                             } catch (e) {
                                 console.warn("Fetch trực tiếp không thành công, thử nạp qua link:", e);
@@ -1062,10 +1132,17 @@
                             const loadingTask = window.pdfjsLib.getDocument(docSource);
                             const pdf = await loadingTask.promise;
                             if (!isCancelled) {
+                                const targetPage = Math.min(Math.max(1, Number(initialPage) || 1), pdf.numPages);
                                 pdfDocRef.current = pdf;
                                 setNumPages(pdf.numPages);
-                                setCurrentVisiblePage(1);
+                                setCurrentVisiblePage(targetPage);
                                 setLoading(false);
+                                if (targetPage > 1) {
+                                    setTimeout(() => {
+                                        const el = document.getElementById(`pdf-page-item-${targetPage}`);
+                                        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+                                    }, 100);
+                                }
                             }
                         } else {
                             if (!isCancelled) setLoading(false);
@@ -1082,6 +1159,16 @@
                 loadPdfSource();
                 return () => { isCancelled = true; };
             }, [base64Data]);
+
+            React.useEffect(() => {
+                if (loading || !pdfDocRef.current || !initialPage) return;
+                const targetPage = Math.min(Math.max(1, Number(initialPage) || 1), numPages || 1);
+                setCurrentVisiblePage(targetPage);
+                setTimeout(() => {
+                    const el = document.getElementById(`pdf-page-item-${targetPage}`);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 60);
+            }, [initialPage]);
 
             React.useEffect(() => {
                 const container = containerRef.current;
@@ -1326,6 +1413,7 @@
                                         pageNum={pNum}
                                         scale={scale}
                                         searchQuery={searchQuery}
+                                        isNearActive={Math.abs(pNum - currentVisiblePage) <= 3}
                                         isCurrentPageMatch={searchResults.length > 0 && searchResults[currentMatchIdx] === pNum}
                                     />
                                 ))}
@@ -1622,8 +1710,14 @@
             const [homeSearchQuery, setHomeSearchQuery] = useState('');
             const [homeSelectedDocIds, setHomeSelectedDocIds] = useState([]);
             const [homeTypeFilter, setHomeTypeFilter] = useState('all');
+            const [homeCategoryFilter, setHomeCategoryFilter] = useState('all');
             const [homePageLimit, setHomePageLimit] = useState(60);
             const [homeDocsVersion, setHomeDocsVersion] = useState(0);
+            const [manualsManifest, setManualsManifest] = useState(null);
+            const [manualsPages, setManualsPages] = useState([]);
+            const [manualsIndexLoading, setManualsIndexLoading] = useState(false);
+            const [activeManualDoc, setActiveManualDoc] = useState(null);
+            const [offlineManualsProgress, setOfflineManualsProgress] = useState({ running: false, current: 0, total: 0, label: '' });
             const [search, setSearch] = useState('');
             const [appendixSearch, setAppendixSearch] = useState('');
             const [partFilter, setPartFilter] = useState('all');
@@ -2606,6 +2700,11 @@
                 notify(`↩️ Đã quay về: ${prev.fromLabel} (${prev.fromDocName})`);
             };
 
+            const foldVietnamese = (s) => String(s || '')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+                .toLowerCase().replace(/\s+/g, ' ').trim();
+
             useEffect(() => {
                 if (tab !== 'home' || !docs || docs.length === 0) return;
                 let cancelled = false;
@@ -2631,6 +2730,51 @@
                 return () => { cancelled = true; };
             }, [tab, docs, activeDocId, docData]);
 
+            // Nạp ngầm manuals_manifest.json & manuals_search_index.json cho 39 quy trình PDF
+            useEffect(() => {
+                if (tab !== 'home' || manualsManifest || manualsIndexLoading) return;
+                let cancelled = false;
+                const loadManualsIndex = async () => {
+                    setManualsIndexLoading(true);
+                    try {
+                        const cache = (typeof caches !== 'undefined') ? await caches.open(PDF_CACHE_NAME).catch(() => null) : null;
+                        const fetchJsonCached = async (url) => {
+                            if (cache) {
+                                const hit = await cache.match(url);
+                                if (hit) return await hit.json();
+                            }
+                            const res = await fetch(url);
+                            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                            if (cache) await cache.put(url, res.clone()).catch(() => {});
+                            return await res.json();
+                        };
+
+                        const manifest = await fetchJsonCached('./manuals_manifest.json');
+                        if (cancelled) return;
+                        if (manifest && Array.isArray(manifest.documents)) {
+                            manifest.documents.forEach(d => {
+                                d._f = foldVietnamese(`${d.code || ''} ${d.title || ''}`);
+                            });
+                            setManualsManifest(manifest);
+                        }
+
+                        const idxData = await fetchJsonCached('./manuals_search_index.json');
+                        if (cancelled) return;
+                        const pages = (idxData && Array.isArray(idxData.pages)) ? idxData.pages : [];
+                        for (let i = 0; i < pages.length; i++) {
+                            pages[i]._f = foldVietnamese(pages[i].t);
+                        }
+                        setManualsPages(pages);
+                    } catch (e) {
+                        console.log("Chưa nạp được manuals_search_index.json:", e);
+                    } finally {
+                        if (!cancelled) setManualsIndexLoading(false);
+                    }
+                };
+                loadManualsIndex();
+                return () => { cancelled = true; };
+            }, [tab, manualsManifest, manualsIndexLoading]);
+
             const homeDocStats = useMemo(() => {
                 let totalArticles = 0;
                 let totalAppendices = 0;
@@ -2643,100 +2787,166 @@
                     totalAppendices += appCount;
                     perDoc[d.id] = { artCount, appCount, loaded: Boolean(p) };
                 });
-                return { totalArticles, totalAppendices, perDoc };
-            }, [docs, activeDocId, docData, homeDocsVersion]);
+                const totalManualDocs = manualsManifest?.documents?.length || 0;
+                const totalManualPages = manualsManifest?.total_pages || 0;
+                return { totalArticles, totalAppendices, perDoc, totalManualDocs, totalManualPages };
+            }, [docs, activeDocId, docData, homeDocsVersion, manualsManifest]);
 
             const homeSearchResults = useMemo(() => {
                 const rawQ = homeSearchQuery.trim();
                 if (!rawQ) return [];
                 const q = rawQ.toLowerCase();
+                const qFold = foldVietnamese(rawQ);
+                const qTokens = qFold ? qFold.split(' ').filter(Boolean) : [];
                 const qClean = q.replace(/^(?:điều|dieu|mục|muc|section|phụ\s*lục|phu\s*luc|mẫu\s*số|mẫu|mau)\s*/i, '').trim();
-                const targetDocs = homeSelectedDocIds.length > 0
-                    ? docs.filter(d => homeSelectedDocIds.includes(d.id))
-                    : docs;
 
                 const makeSnippet = (text, query) => {
                     if (!text) return '';
                     const lower = text.toLowerCase();
-                    const idx = lower.indexOf(query);
+                    let idx = lower.indexOf(query.toLowerCase());
+                    if (idx === -1 && qTokens.length > 0) {
+                        idx = foldVietnamese(text).indexOf(qTokens[0]);
+                    }
                     if (idx === -1) return text.slice(0, 180) + (text.length > 180 ? '...' : '');
-                    const start = Math.max(0, idx - 60);
-                    const end = Math.min(text.length, idx + query.length + 120);
+                    const start = Math.max(0, idx - 65);
+                    const end = Math.min(text.length, idx + query.length + 125);
                     return (start > 0 ? '...' : '') + text.slice(start, end).replace(/\s+/g, ' ') + (end < text.length ? '...' : '');
                 };
 
                 const results = [];
-                for (const d of targetDocs) {
-                    const p = GLOBAL_DOCS_STORE[d.id] || ((d.id === activeDocId && docData) ? docData : null);
-                    if (!p) continue;
 
-                    if ((homeTypeFilter === 'all' || homeTypeFilter === 'article') && p.articles) {
-                        Object.values(p.articles).forEach(art => {
-                            const codeStr = String(art.code || art.id || '').toLowerCase();
-                            const idStr = String(art.id || '').toLowerCase();
-                            const titleStr = String(art.title || '').toLowerCase();
-                            const chapterStr = String(art.chapter || art.partTitle || '').toLowerCase();
-                            const plainStr = String(art.plainText || '').toLowerCase();
+                // 1. Tìm trong Pháp quy / Word Docs hiện có
+                if (homeCategoryFilter === 'all' || homeCategoryFilter === 'caav') {
+                    const targetDocs = homeSelectedDocIds.length > 0
+                        ? docs.filter(d => homeSelectedDocIds.includes(d.id))
+                        : docs;
 
-                            let score = 0;
-                            if (codeStr === q || idStr === q || (qClean && (codeStr === qClean || idStr === qClean))) score = 100;
-                            else if (titleStr.includes(q)) score = 70;
-                            else if (codeStr.includes(q) || (qClean && codeStr.includes(qClean))) score = 60;
-                            else if (chapterStr.includes(q)) score = 40;
-                            else if (plainStr.includes(q)) score = 20;
+                    for (const d of targetDocs) {
+                        const p = GLOBAL_DOCS_STORE[d.id] || ((d.id === activeDocId && docData) ? docData : null);
+                        if (!p) continue;
 
-                            if (score > 0) {
-                                results.push({
-                                    key: `${d.id}_art_${art.id}`,
-                                    docId: d.id,
-                                    docName: d.name,
-                                    type: 'article',
-                                    id: art.id,
-                                    code: art.code || `Điều ${art.id}`,
-                                    title: art.title || `Điều ${art.id}`,
-                                    subtitle: art.chapter || art.partTitle || '',
-                                    snippet: makeSnippet(art.plainText || art.title || '', q),
-                                    score
-                                });
-                            }
-                        });
+                        if ((homeTypeFilter === 'all' || homeTypeFilter === 'article') && p.articles) {
+                            Object.values(p.articles).forEach(art => {
+                                const codeStr = String(art.code || art.id || '').toLowerCase();
+                                const idStr = String(art.id || '').toLowerCase();
+                                const titleStr = String(art.title || '').toLowerCase();
+                                const chapterStr = String(art.chapter || art.partTitle || '').toLowerCase();
+                                const plainStr = String(art.plainText || '').toLowerCase();
+
+                                let score = 0;
+                                if (codeStr === q || idStr === q || (qClean && (codeStr === qClean || idStr === qClean))) score = 100;
+                                else if (titleStr.includes(q)) score = 70;
+                                else if (codeStr.includes(q) || (qClean && codeStr.includes(qClean))) score = 60;
+                                else if (chapterStr.includes(q)) score = 40;
+                                else if (plainStr.includes(q)) score = 20;
+
+                                if (score > 0) {
+                                    results.push({
+                                        key: `${d.id}_art_${art.id}`,
+                                        docId: d.id,
+                                        docName: d.name,
+                                        type: 'article',
+                                        id: art.id,
+                                        code: art.code || `Điều ${art.id}`,
+                                        title: art.title || `Điều ${art.id}`,
+                                        subtitle: art.chapter || art.partTitle || '',
+                                        snippet: makeSnippet(art.plainText || art.title || '', q),
+                                        score
+                                    });
+                                }
+                            });
+                        }
+
+                        if ((homeTypeFilter === 'all' || homeTypeFilter === 'appendix') && p.appendices) {
+                            Object.values(p.appendices).forEach(app => {
+                                const codeStr = String(app.code || app.id || '').toLowerCase();
+                                const titleStr = String(app.title || '').toLowerCase();
+                                const plainStr = String(app.plainText || '').toLowerCase();
+
+                                let score = 0;
+                                if (codeStr === q || (qClean && codeStr === qClean)) score = 95;
+                                else if (titleStr.includes(q)) score = 75;
+                                else if (plainStr.includes(q)) score = 25;
+
+                                if (score > 0) {
+                                    results.push({
+                                        key: `${d.id}_app_${app.id}`,
+                                        docId: d.id,
+                                        docName: d.name,
+                                        type: 'appendix',
+                                        id: app.id,
+                                        code: getAppendixBadgeLabel(app, d.id === 'main', d.name.toLowerCase().includes('223')),
+                                        title: app.title || app.code || app.id,
+                                        subtitle: app.pdfFileName || 'Phụ lục / Biểu mẫu',
+                                        snippet: app.plainText ? makeSnippet(app.plainText, q) : (app.pdfFileName ? `📄 ${app.pdfFileName}` : ''),
+                                        score
+                                    });
+                                }
+                            });
+                        }
                     }
+                }
 
-                    if ((homeTypeFilter === 'all' || homeTypeFilter === 'appendix') && p.appendices) {
-                        Object.values(p.appendices).forEach(app => {
-                            const codeStr = String(app.code || app.id || '').toLowerCase();
-                            const titleStr = String(app.title || '').toLowerCase();
-                            const plainStr = String(app.plainText || '').toLowerCase();
+                // 2. Tìm ngầm trong 39 Quy trình PDF (bao gồm cả chữ trong bảng biểu)
+                if (homeCategoryFilter !== 'caav' && homeTypeFilter !== 'appendix' && manualsManifest && manualsPages.length > 0 && qFold) {
+                    const docsMap = new Map(manualsManifest.documents.map(d => [d.id, d]));
+                    const manualHits = [];
+                    for (let i = 0; i < manualsPages.length; i++) {
+                        const pg = manualsPages[i];
+                        const mDoc = docsMap.get(pg.d);
+                        if (!mDoc) continue;
+                        if (homeCategoryFilter !== 'all' && mDoc.group !== homeCategoryFilter) continue;
+                        if (homeSelectedDocIds.length > 0 && !homeSelectedDocIds.includes(mDoc.id)) continue;
 
-                            let score = 0;
-                            if (codeStr === q || (qClean && codeStr === qClean)) score = 95;
-                            else if (titleStr.includes(q)) score = 75;
-                            else if (plainStr.includes(q)) score = 25;
+                        const hay = pg._f || '';
+                        const phraseAt = hay.indexOf(qFold);
+                        let score = 0;
+                        if (phraseAt >= 0) {
+                            score = 85 + Math.min(15, hay.split(qFold).length - 1);
+                        } else if (qTokens.length > 1 && qTokens.every(tok => hay.includes(tok))) {
+                            score = 35 + qTokens.length;
+                        } else if (mDoc._f && mDoc._f.includes(qFold) && pg.p === 1) {
+                            score = 65;
+                        }
 
-                            if (score > 0) {
-                                results.push({
-                                    key: `${d.id}_app_${app.id}`,
-                                    docId: d.id,
-                                    docName: d.name,
-                                    type: 'appendix',
-                                    id: app.id,
-                                    code: getAppendixBadgeLabel(app, d.id === 'main', d.name.toLowerCase().includes('223')),
-                                    title: app.title || app.code || app.id,
-                                    subtitle: app.pdfFileName || 'Phụ lục / Biểu mẫu',
-                                    snippet: app.plainText ? makeSnippet(app.plainText, q) : (app.pdfFileName ? `📄 ${app.pdfFileName}` : ''),
-                                    score
-                                });
-                            }
-                        });
+                        if (score > 0) {
+                            const at = phraseAt >= 0 ? phraseAt : Math.max(0, hay.indexOf(qTokens[0] || qFold));
+                            manualHits.push({
+                                key: `manual_${mDoc.id}_p_${pg.p}`,
+                                docId: mDoc.id,
+                                docName: mDoc.title,
+                                type: 'manual_pdf',
+                                manualDoc: mDoc,
+                                page: pg.p,
+                                code: `Trang ${pg.p}/${mDoc.pages}`,
+                                title: pg.c ? `${mDoc.title} — ${pg.c}` : mDoc.title,
+                                subtitle: `${mDoc.group_label} • ${mDoc.size_mb} MB`,
+                                snippet: makeSnippet(pg.t || '', rawQ),
+                                score
+                            });
+                        }
                     }
+                    manualHits.sort((a, b) => b.score - a.score);
+                    results.push(...manualHits.slice(0, 150));
                 }
 
                 results.sort((a, b) => b.score - a.score);
                 return results;
-            }, [homeSearchQuery, homeSelectedDocIds, homeTypeFilter, docs, activeDocId, docData, homeDocsVersion]);
+            }, [homeSearchQuery, homeSelectedDocIds, homeTypeFilter, homeCategoryFilter, docs, activeDocId, docData, homeDocsVersion, manualsManifest, manualsPages]);
 
             const handleHomeJumpToResult = async (item) => {
                 if (!item) return;
+                if (item.type === 'manual_pdf' && item.manualDoc) {
+                    setActiveManualDoc({
+                        ...item.manualDoc,
+                        initialPage: item.page || 1,
+                        initialSearchQuery: homeSearchQuery.trim()
+                    });
+                    setTab('manual_pdf');
+                    notify(`📄 Mở "${item.manualDoc.title}" tại trang ${item.page || 1}`);
+                    return;
+                }
+
                 const prevDocId = activeDocId;
                 if (item.docId !== activeDocId) {
                     await switchDoc(item.docId);
@@ -2761,6 +2971,64 @@
                     setSingleId(item.id);
                     setTab('single');
                     notify(`📍 Đã mở [${item.code}] trong "${item.docName}"`);
+                }
+            };
+
+            const handleDownloadAllManualsOffline = async () => {
+                if (offlineManualsProgress.running) return;
+                if (!manualsManifest || !Array.isArray(manualsManifest.documents) || manualsManifest.documents.length === 0) {
+                    notify("⚠️ Chưa nạp danh sách 39 quy trình!");
+                    return;
+                }
+                if (typeof caches === 'undefined') {
+                    notify("⚠️ Trình duyệt không hỗ trợ Cache API Offline!");
+                    return;
+                }
+
+                const list = manualsManifest.documents;
+                setOfflineManualsProgress({ running: true, current: 0, total: list.length, label: 'Đang kiểm tra cache...' });
+                let cachedCount = 0;
+                let failedCount = 0;
+
+                try {
+                    const cache = await caches.open(PDF_CACHE_NAME);
+                    for (const metaUrl of ['./manuals_manifest.json', './manuals_search_index.json']) {
+                        if (!(await cache.match(metaUrl))) {
+                            const r = await fetch(metaUrl);
+                            if (r.ok) await cache.put(metaUrl, r);
+                        }
+                    }
+
+                    for (let i = 0; i < list.length; i++) {
+                        const d = list[i];
+                        setOfflineManualsProgress({ running: true, current: i + 1, total: list.length, label: d.title });
+                        try {
+                            const existing = await cache.match(d.path_url);
+                            if (existing) {
+                                cachedCount++;
+                                continue;
+                            }
+                            const res = await fetch(d.path_url);
+                            if (res.ok) {
+                                await cache.put(d.path_url, res);
+                                cachedCount++;
+                            } else {
+                                failedCount++;
+                            }
+                        } catch (err) {
+                            failedCount++;
+                        }
+                    }
+
+                    if (failedCount === 0) {
+                        notify(`🎉 Đã lưu Offline trọn bộ ${cachedCount}/${list.length} quy trình PDF (${manualsManifest.total_pdf_size_mb} MB)!`);
+                    } else {
+                        notify(`⚠️ Đã lưu ${cachedCount}/${list.length} quy trình (${failedCount} file lỗi tải).`);
+                    }
+                } catch (e) {
+                    notify("❌ Lỗi lưu Offline: " + e.message);
+                } finally {
+                    setOfflineManualsProgress({ running: false, current: 0, total: 0, label: '' });
                 }
             };
 
@@ -5080,7 +5348,12 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                         {tab === 'home' ? (
                                             <div className="flex items-center gap-2 text-xs text-aviation-100 opacity-90">
                                                 <span>🏠 Trang chủ:</span>
-                                                <span className="font-semibold text-yellow-300">Tìm kiếm & Tra cứu toàn bộ {docs.length} tài liệu</span>
+                                                <span className="font-semibold text-yellow-300">Tìm kiếm & Tra cứu {docs.length + homeDocStats.totalManualDocs} tài liệu</span>
+                                            </div>
+                                        ) : tab === 'manual_pdf' && activeManualDoc ? (
+                                            <div className="flex items-center gap-2 text-xs text-aviation-100 opacity-90">
+                                                <span>📄 Quy trình PDF:</span>
+                                                <span className="font-semibold text-yellow-300">{activeManualDoc.title} ({activeManualDoc.pages} trang)</span>
                                             </div>
                                         ) : (
                                             <div className="flex items-center gap-2 text-xs text-aviation-100 opacity-90">
@@ -5097,13 +5370,29 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                     <button 
                                         onClick={handleDownloadOfflineData} 
                                         className="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold shadow flex items-center gap-1.5 transition hover:scale-105"
-                                        title="Tải toàn bộ dữ liệu lưu vào bộ nhớ trình duyệt để lần sau ngắt mạng vẫn dùng được"
+                                        title="Tải dữ liệu Pháp quy lưu vào bộ nhớ trình duyệt để lần sau ngắt mạng vẫn dùng được"
                                     >
                                         <span>💾</span>
-                                        <span>Tải Offline</span>
+                                        <span>Tải Offline Pháp quy</span>
                                     </button>
 
-                                    {tab !== 'home' && activeDocType === 'docx' && dataCount > 0 && (
+                                    {manualsManifest && manualsManifest.documents && manualsManifest.documents.length > 0 && (
+                                        <button
+                                            onClick={handleDownloadAllManualsOffline}
+                                            disabled={offlineManualsProgress.running}
+                                            className={`px-3 py-1.5 rounded-lg text-white text-xs font-bold shadow flex items-center gap-1.5 transition ${offlineManualsProgress.running ? 'bg-amber-600 cursor-wait' : 'bg-cyan-600 hover:bg-cyan-500 hover:scale-105'}`}
+                                            title={`Lưu toàn bộ ${manualsManifest.documents.length} quy trình PDF (${manualsManifest.total_pdf_size_mb} MB) vào Cache để xem không cần mạng`}
+                                        >
+                                            <span>{offlineManualsProgress.running ? '⏳' : '📥'}</span>
+                                            <span>
+                                                {offlineManualsProgress.running
+                                                    ? `Đang lưu ${offlineManualsProgress.current}/${offlineManualsProgress.total}...`
+                                                    : `Tải Offline ${manualsManifest.documents.length} Quy trình`}
+                                            </span>
+                                        </button>
+                                    )}
+
+                                    {tab !== 'home' && tab !== 'manual_pdf' && activeDocType === 'docx' && dataCount > 0 && (
                                         <>
                                             {isGlobalTranslatedActive ? (
                                                 <button 
@@ -5127,7 +5416,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                         </>
                                     )}
 
-                                    {activeDocType === 'docx' && docs.length > 1 && (
+                                    {tab !== 'home' && tab !== 'manual_pdf' && activeDocType === 'docx' && docs.length > 1 && (
                                         <button
                                             onClick={() => setCompareSelectModal(true)}
                                             className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow flex items-center gap-1.5 transition"
@@ -5165,7 +5454,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                             </div>
 
                             {/* ROW 3: NAVIGATION TABS */}
-                            {tab !== 'home' && activeDocType === 'docx' && (
+                            {tab !== 'home' && tab !== 'manual_pdf' && activeDocType === 'docx' && (
                                 <div className="bg-aviation-900 border-t border-aviation-700/50 px-4">
                                     <div className="max-w-7xl mx-auto flex space-x-2 py-1.5 overflow-x-auto custom-scrollbar text-xs font-medium touch-pan-x">
                                         {[
@@ -5194,10 +5483,11 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                     <div>
                                                         <h2 className="text-lg sm:text-xl font-extrabold flex items-center gap-2">
                                                             <span>🏠</span>
-                                                            <span>Trung tâm Tra cứu Toàn bộ Tài liệu Hàng không</span>
+                                                            <span>Trung tâm Tra cứu Toàn bộ Tài liệu & Quy trình Hàng không</span>
                                                         </h2>
                                                         <p className="text-xs text-sky-100 mt-0.5">
-                                                            Tìm kiếm nhanh trên tất cả {docs.length} tài liệu ({homeDocStats.totalArticles} điều khoản &bull; {homeDocStats.totalAppendices} phụ lục/biểu mẫu) hoặc chọn riêng từng tài liệu.
+                                                            Pháp quy/Manual gốc: <strong>{docs.length}</strong> tài liệu ({homeDocStats.totalArticles} điều &bull; {homeDocStats.totalAppendices} phụ lục) &bull; Quy trình PDF: <strong>{homeDocStats.totalManualDocs}</strong> tài liệu ({homeDocStats.totalManualPages.toLocaleString()} trang)
+                                                            {manualsIndexLoading && <span className="ml-2 text-amber-300 font-bold animate-pulse">⏳ Đang nạp chỉ mục tìm kiếm PDF...</span>}
                                                         </p>
                                                     </div>
                                                 </div>
@@ -5207,7 +5497,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                         type="text"
                                                         value={homeSearchQuery}
                                                         onChange={(e) => { setHomeSearchQuery(e.target.value); setHomePageLimit(60); }}
-                                                        placeholder="🔍 Nhập từ khóa, số Điều (VD: Điều 37), mã mục (VD: MNT 1.1.1), tên biểu mẫu..."
+                                                        placeholder="🔍 Nhập từ khóa (tìm cả trong bảng biểu PDF), số Điều (Điều 37), mã mục (21-51-01, MNT 1.1.1)..."
                                                         className="w-full pl-4 pr-20 py-3 rounded-xl text-sm text-slate-900 bg-white shadow-inner outline-none focus:ring-2 focus:ring-amber-400"
                                                     />
                                                     {homeSearchQuery && (
@@ -5220,46 +5510,76 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                     )}
                                                 </div>
 
-                                                {/* BỘ LỌC TÀI LIỆU */}
-                                                <div className="space-y-2">
-                                                    <div className="text-[11px] font-bold uppercase tracking-wider text-sky-100">Phạm vi tìm kiếm theo tài liệu:</div>
-                                                    <div className="flex flex-wrap gap-2">
+                                                {/* BỘ LỌC NHÓM TÀI LIỆU */}
+                                                <div className="flex flex-wrap gap-2">
+                                                    {[
+                                                        { id: 'all', label: `🌐 Tất cả (${docs.length + homeDocStats.totalManualDocs})` },
+                                                        { id: 'caav', label: `📘 Pháp quy & Tài liệu gốc (${docs.length})` },
+                                                        { id: 'engineering', label: `🛠️ Engineering Manuals (${manualsManifest?.groups?.engineering?.documents || 0})` },
+                                                        { id: 'sop', label: `📋 SOPs ENG/AMO (${manualsManifest?.groups?.sop?.documents || 0})` },
+                                                        { id: 'ssqa', label: `🛡️ SSQA (${manualsManifest?.groups?.ssqa?.documents || 0})` },
+                                                    ].map(cat => (
                                                         <button
-                                                            onClick={() => { setHomeSelectedDocIds([]); setHomePageLimit(60); }}
-                                                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition border ${homeSelectedDocIds.length === 0 ? 'bg-amber-400 text-slate-900 border-amber-300 shadow' : 'bg-white/10 text-white border-white/25 hover:bg-white/20'}`}
+                                                            key={cat.id}
+                                                            onClick={() => { setHomeCategoryFilter(cat.id); setHomeSelectedDocIds([]); setHomePageLimit(60); }}
+                                                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition border ${homeCategoryFilter === cat.id ? 'bg-amber-400 text-slate-900 border-amber-300 shadow' : 'bg-white/10 text-white border-white/25 hover:bg-white/20'}`}
                                                         >
-                                                            🌐 Tất cả tài liệu ({docs.length})
+                                                            {cat.label}
                                                         </button>
-                                                        {docs.map(d => {
+                                                    ))}
+                                                </div>
+
+                                                {/* BỘ LỌC CHỌN TÀI LIỆU CỤ THỂ */}
+                                                <div className="space-y-1.5">
+                                                    <div className="flex items-center justify-between">
+                                                        <span className="text-[11px] font-bold uppercase tracking-wider text-sky-100">Lọc riêng tài liệu (tùy chọn):</span>
+                                                        {homeSelectedDocIds.length > 0 && (
+                                                            <button onClick={() => setHomeSelectedDocIds([])} className="text-[11px] text-amber-300 hover:underline font-bold">Bỏ chọn ({homeSelectedDocIds.length})</button>
+                                                        )}
+                                                    </div>
+                                                    <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto custom-scrollbar pr-1">
+                                                        {(homeCategoryFilter === 'all' || homeCategoryFilter === 'caav') && docs.map(d => {
                                                             const isSelected = homeSelectedDocIds.includes(d.id);
-                                                            const st = homeDocStats.perDoc[d.id] || { artCount: 0, appCount: 0 };
                                                             return (
                                                                 <button
                                                                     key={d.id}
                                                                     onClick={() => {
                                                                         setHomePageLimit(60);
-                                                                        setHomeSelectedDocIds(prev =>
-                                                                            prev.includes(d.id)
-                                                                                ? prev.filter(id => id !== d.id)
-                                                                                : [...prev, d.id]
-                                                                        );
+                                                                        setHomeSelectedDocIds(prev => prev.includes(d.id) ? prev.filter(id => id !== d.id) : [...prev, d.id]);
                                                                     }}
-                                                                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border flex items-center gap-1.5 ${isSelected ? 'bg-emerald-400 text-slate-900 border-emerald-300 shadow font-bold' : 'bg-white/10 text-white border-white/20 hover:bg-white/20'}`}
+                                                                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition border flex items-center gap-1 ${isSelected ? 'bg-emerald-400 text-slate-900 border-emerald-300 shadow font-bold' : 'bg-white/10 text-white border-white/20 hover:bg-white/20'}`}
                                                                 >
                                                                     <span>{isSelected ? '☑' : '☐'}</span>
-                                                                    <span className="truncate max-w-[200px]">{d.name}</span>
-                                                                    <span className="text-[10px] opacity-80">({st.artCount + st.appCount})</span>
+                                                                    <span className="truncate max-w-[180px]">{d.name}</span>
                                                                 </button>
                                                             );
                                                         })}
+                                                        {homeCategoryFilter !== 'caav' && (manualsManifest?.documents || [])
+                                                            .filter(m => homeCategoryFilter === 'all' || m.group === homeCategoryFilter)
+                                                            .map(m => {
+                                                                const isSelected = homeSelectedDocIds.includes(m.id);
+                                                                return (
+                                                                    <button
+                                                                        key={m.id}
+                                                                        onClick={() => {
+                                                                            setHomePageLimit(60);
+                                                                            setHomeSelectedDocIds(prev => prev.includes(m.id) ? prev.filter(id => id !== m.id) : [...prev, m.id]);
+                                                                        }}
+                                                                        className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition border flex items-center gap-1 ${isSelected ? 'bg-emerald-400 text-slate-900 border-emerald-300 shadow font-bold' : 'bg-white/10 text-white border-white/20 hover:bg-white/20'}`}
+                                                                    >
+                                                                        <span>{isSelected ? '☑' : '☐'}</span>
+                                                                        <span className="truncate max-w-[180px]">{m.title}</span>
+                                                                    </button>
+                                                                );
+                                                            })}
                                                     </div>
                                                 </div>
 
                                                 {/* BỘ LỌC LOẠI KẾT QUẢ */}
                                                 <div className="flex flex-wrap items-center gap-2 pt-1">
                                                     {[
-                                                        { id: 'all', label: 'Tất cả (Điều khoản & Phụ lục)' },
-                                                        { id: 'article', label: '📘 Chỉ Điều khoản / Mục' },
+                                                        { id: 'all', label: 'Tất cả kết quả' },
+                                                        { id: 'article', label: '📘 Chỉ Điều khoản / Quy trình' },
                                                         { id: 'appendix', label: '📑 Chỉ Phụ lục / Biểu mẫu' }
                                                     ].map(f => (
                                                         <button
@@ -5275,58 +5595,100 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
 
                                             {/* KẾT QUẢ TÌM KIẾM */}
                                             {!homeSearchQuery.trim() ? (
-                                                <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
-                                                    <div className="flex items-center justify-between flex-wrap gap-2">
-                                                        <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200">📚 Danh sách tài liệu hiện có (Bấm vào tài liệu để mở)</h3>
-                                                        {!isReaderClientMode && (
-                                                            <button onClick={openUploadMenu} className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow flex items-center gap-1 transition">
-                                                                <span>➕ Nạp tài liệu (Word/PDF)</span>
-                                                            </button>
-                                                        )}
-                                                    </div>
-                                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                                                        {docs.map(d => {
-                                                            const st = homeDocStats.perDoc[d.id] || { artCount: 0, appCount: 0 };
-                                                            return (
-                                                                <div
-                                                                    key={d.id}
-                                                                    onClick={async () => {
-                                                                        await switchDoc(d.id);
-                                                                        setJumpHistory(null);
-                                                                        const savedTab = docNavStates[d.id]?.tab;
-                                                                        setTab(savedTab && savedTab !== 'home' ? savedTab : 'all');
-                                                                    }}
-                                                                    className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-aviation-50 dark:bg-slate-900/50 dark:hover:bg-aviation-950/40 cursor-pointer transition flex flex-col justify-between gap-2 group"
-                                                                >
-                                                                    <div>
-                                                                        <div className="flex items-start justify-between gap-2">
-                                                                            <div className="font-bold text-xs text-slate-800 dark:text-slate-100 group-hover:text-aviation-600 break-words flex items-center gap-1.5">
-                                                                                <span>{d.type === 'pdf' ? '📄' : '📝'}</span>
-                                                                                <span>{d.name}</span>
-                                                                            </div>
-                                                                            {!isReaderClientMode && (
-                                                                                <div className="flex items-center gap-1 shrink-0 opacity-70 group-hover:opacity-100">
-                                                                                    <button onClick={(e) => { e.stopPropagation(); handleRenameDocument(d.id, d.name); }} className="hover:text-yellow-500 p-0.5 text-xs" title="Đổi tên">✏️</button>
-                                                                                    <button onClick={(e) => { e.stopPropagation(); setReloadTabModal({ isOpen: true, doc: d }); }} className="hover:text-emerald-500 p-0.5 text-xs" title="Nạp lại / Thay thế file">🔄</button>
-                                                                                    {d.id !== 'main' && (
-                                                                                        <button onClick={(e) => { e.stopPropagation(); closeDoc(d.id); }} className="hover:text-red-500 p-0.5 text-xs font-bold" title="Xóa tài liệu">&times;</button>
+                                                <div className="space-y-4">
+                                                    {(homeCategoryFilter === 'all' || homeCategoryFilter === 'caav') && (
+                                                        <div className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+                                                            <div className="flex items-center justify-between flex-wrap gap-2">
+                                                                <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200">📘 Pháp quy & Tài liệu gốc ({docs.length})</h3>
+                                                                {!isReaderClientMode && (
+                                                                    <button onClick={openUploadMenu} className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow flex items-center gap-1 transition">
+                                                                        <span>➕ Nạp tài liệu (Word/PDF)</span>
+                                                                    </button>
+                                                                )}
+                                                            </div>
+                                                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                                                {docs.map(d => {
+                                                                    const st = homeDocStats.perDoc[d.id] || { artCount: 0, appCount: 0 };
+                                                                    return (
+                                                                        <div
+                                                                            key={d.id}
+                                                                            onClick={async () => {
+                                                                                await switchDoc(d.id);
+                                                                                setJumpHistory(null);
+                                                                                const savedTab = docNavStates[d.id]?.tab;
+                                                                                setTab(savedTab && savedTab !== 'home' ? savedTab : 'all');
+                                                                            }}
+                                                                            className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-aviation-50 dark:bg-slate-900/50 dark:hover:bg-aviation-950/40 cursor-pointer transition flex flex-col justify-between gap-2 group"
+                                                                        >
+                                                                            <div>
+                                                                                <div className="flex items-start justify-between gap-2">
+                                                                                    <div className="font-bold text-xs text-slate-800 dark:text-slate-100 group-hover:text-aviation-600 break-words flex items-center gap-1.5">
+                                                                                        <span>{d.type === 'pdf' ? '📄' : '📝'}</span>
+                                                                                        <span>{d.name}</span>
+                                                                                    </div>
+                                                                                    {!isReaderClientMode && (
+                                                                                        <div className="flex items-center gap-1 shrink-0 opacity-70 group-hover:opacity-100">
+                                                                                            <button onClick={(e) => { e.stopPropagation(); handleRenameDocument(d.id, d.name); }} className="hover:text-yellow-500 p-0.5 text-xs" title="Đổi tên">✏️</button>
+                                                                                            <button onClick={(e) => { e.stopPropagation(); setReloadTabModal({ isOpen: true, doc: d }); }} className="hover:text-emerald-500 p-0.5 text-xs" title="Nạp lại / Thay thế file">🔄</button>
+                                                                                            {d.id !== 'main' && (
+                                                                                                <button onClick={(e) => { e.stopPropagation(); closeDoc(d.id); }} className="hover:text-red-500 p-0.5 text-xs font-bold" title="Xóa tài liệu">&times;</button>
+                                                                                            )}
+                                                                                        </div>
                                                                                     )}
                                                                                 </div>
-                                                                            )}
+                                                                                <div className="text-[11px] text-slate-500 mt-1">{d.type === 'pdf' ? 'Tài liệu PDF' : `${st.artCount} điều khoản • ${st.appCount} phụ lục/mẫu`}</div>
+                                                                            </div>
+                                                                            <div className="flex justify-between items-center pt-2 border-t border-slate-200/70 dark:border-slate-700">
+                                                                                <span className="text-[11px] font-semibold text-aviation-600">Mở tài liệu &rarr;</span>
+                                                                            </div>
                                                                         </div>
-                                                                        <div className="text-[11px] text-slate-500 mt-1">{d.type === 'pdf' ? 'Tài liệu PDF' : `${st.artCount} điều khoản • ${st.appCount} phụ lục/mẫu`}</div>
-                                                                    </div>
-                                                                    <div className="flex justify-between items-center pt-2 border-t border-slate-200/70 dark:border-slate-700">
-                                                                        <span className="text-[11px] font-semibold text-aviation-600">Mở tài liệu &rarr;</span>
-                                                                    </div>
-                                                                </div>
-                                                            );
-                                                        })}
-                                                    </div>
+                                                                    );
+                                                                })}
+                                                            </div>
+                                                        </div>
+                                                    )}
+
+                                                    {homeCategoryFilter !== 'caav' && manualsManifest && manualsManifest.documents && (
+                                                        <div className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+                                                            <div className="flex items-center justify-between flex-wrap gap-2">
+                                                                <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200">
+                                                                    📑 Quy trình & Manuals PDF ({manualsManifest.documents.filter(m => homeCategoryFilter === 'all' || m.group === homeCategoryFilter).length} tài liệu)
+                                                                </h3>
+                                                                <span className="text-[11px] text-slate-400">Hiển thị chuẩn 100% bảng biểu & sơ đồ PDF gốc</span>
+                                                            </div>
+                                                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                                                {manualsManifest.documents
+                                                                    .filter(m => homeCategoryFilter === 'all' || m.group === homeCategoryFilter)
+                                                                    .map(m => (
+                                                                        <div
+                                                                            key={m.id}
+                                                                            onClick={() => {
+                                                                                setActiveManualDoc({ ...m, initialPage: 1, initialSearchQuery: '' });
+                                                                                setTab('manual_pdf');
+                                                                            }}
+                                                                            className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-amber-50/70 dark:bg-slate-900/50 dark:hover:bg-amber-950/30 cursor-pointer transition flex flex-col justify-between gap-2 group"
+                                                                        >
+                                                                            <div>
+                                                                                <div className="flex items-center justify-between gap-1.5 mb-1.5">
+                                                                                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${m.group === 'engineering' ? 'bg-blue-100 text-blue-700' : m.group === 'sop' ? 'bg-emerald-100 text-emerald-700' : 'bg-purple-100 text-purple-700'}`}>
+                                                                                        {m.group === 'engineering' ? 'Engineering' : m.group === 'sop' ? 'SOP' : 'SSQA'}
+                                                                                    </span>
+                                                                                    <span className="text-[10px] text-slate-400 font-semibold">{m.pages} trang &bull; {m.size_mb} MB</span>
+                                                                                </div>
+                                                                                <div className="font-bold text-xs text-slate-800 dark:text-slate-100 group-hover:text-aviation-600 break-words leading-snug">📄 {m.title}</div>
+                                                                            </div>
+                                                                            <div className="flex justify-between items-center pt-2 border-t border-slate-200/70 dark:border-slate-700">
+                                                                                <span className="text-[11px] font-semibold text-aviation-600">Mở PDF gốc &rarr;</span>
+                                                                            </div>
+                                                                        </div>
+                                                                    ))}
+                                                            </div>
+                                                        </div>
+                                                    )}
                                                 </div>
                                             ) : (
                                                 <div className="space-y-3">
-                                                    <div className="flex items-center justify-between px-1">
+                                                    <div className="flex items-center justify-between px-1 flex-wrap gap-2">
                                                         <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
                                                             Tìm thấy <strong className="text-aviation-600">{homeSearchResults.length}</strong> kết quả cho "{homeSearchQuery}"
                                                         </span>
@@ -5339,7 +5701,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
 
                                                     {homeSearchResults.length === 0 ? (
                                                         <div className="bg-white dark:bg-slate-800 p-8 rounded-xl border text-center text-sm text-slate-500">
-                                                            Không tìm thấy điều khoản hoặc phụ lục nào khớp với "{homeSearchQuery}".
+                                                            Không tìm thấy điều khoản, quy trình hoặc phụ lục nào khớp với "{homeSearchQuery}".
                                                         </div>
                                                     ) : (
                                                         <>
@@ -5353,10 +5715,10 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                                         <div>
                                                                             <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                                                                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                                                                    <span className={`text-[11px] font-bold px-2 py-0.5 rounded ${item.type === 'appendix' ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-aviation-50 text-aviation-700 border border-aviation-200'}`}>
+                                                                                    <span className={`text-[11px] font-bold px-2 py-0.5 rounded ${item.type === 'appendix' ? 'bg-amber-50 text-amber-700 border border-amber-200' : item.type === 'manual_pdf' ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-aviation-50 text-aviation-700 border border-aviation-200'}`}>
                                                                                         {item.code}
                                                                                     </span>
-                                                                                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 truncate max-w-[200px]">
+                                                                                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 truncate max-w-[220px]">
                                                                                         📄 {item.docName}
                                                                                     </span>
                                                                                 </div>
@@ -5370,7 +5732,9 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                                             )}
                                                                         </div>
                                                                         <div className="pt-2 border-t border-slate-100 dark:border-slate-700 flex justify-end">
-                                                                            <span className="text-xs font-bold text-aviation-600">Đi tới {item.type === 'appendix' ? 'phụ lục' : 'điều khoản'} &rarr;</span>
+                                                                            <span className="text-xs font-bold text-aviation-600">
+                                                                                {item.type === 'manual_pdf' ? `Mở PDF Trang ${item.page} →` : `Đi tới ${item.type === 'appendix' ? 'phụ lục' : 'điều khoản'} →`}
+                                                                            </span>
                                                                         </div>
                                                                     </div>
                                                                 ))}
@@ -5392,7 +5756,57 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                         </div>
                                     )}
 
-                                    {tab !== 'home' && activeDocType === 'pdf' && (
+                                    {/* XEM TRỰC TIẾP QUY TRÌNH PDF GỐC TỪ TRANG CHỦ */}
+                                    {tab === 'manual_pdf' && activeManualDoc && (
+                                        <div className="space-y-3">
+                                            <div className="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
+                                                <div className="flex items-center gap-2 flex-wrap">
+                                                    <button
+                                                        onClick={() => setTab('home')}
+                                                        className="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold shadow flex items-center gap-1.5 transition"
+                                                    >
+                                                        <span>↩️</span>
+                                                        <span>Quay về Trang chủ Tìm kiếm</span>
+                                                    </button>
+                                                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                                                        {activeManualDoc.title}
+                                                    </span>
+                                                </div>
+
+                                                {activeManualDoc.toc && activeManualDoc.toc.length > 0 && (
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="text-[11px] font-bold text-slate-500">Mục lục nhanh:</span>
+                                                        <select
+                                                            value={activeManualDoc.initialPage || 1}
+                                                            onChange={(e) => {
+                                                                const p = parseInt(e.target.value, 10) || 1;
+                                                                setActiveManualDoc(prev => ({ ...prev, initialPage: p }));
+                                                            }}
+                                                            className="p-1.5 border rounded-lg text-xs dark:bg-slate-900 max-w-[280px]"
+                                                        >
+                                                            {activeManualDoc.toc.map((tItem, idx) => (
+                                                                <option key={idx} value={tItem.page}>
+                                                                    {`${'— '.repeat(Math.max(0, (tItem.level || 1) - 1))}${tItem.title} (Tr.${tItem.page})`}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            <div className="w-full h-[82vh] rounded-xl overflow-hidden shadow-xl border border-slate-300">
+                                                <UniversalPdfViewer
+                                                    base64Data={activeManualDoc.path_url}
+                                                    fileName={activeManualDoc.filename}
+                                                    title={activeManualDoc.title}
+                                                    initialPage={activeManualDoc.initialPage || 1}
+                                                    initialSearchQuery={activeManualDoc.initialSearchQuery || ''}
+                                                />
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {tab !== 'home' && tab !== 'manual_pdf' && activeDocType === 'pdf' && (
                                         <div className="w-full h-[85vh] rounded-xl overflow-hidden shadow-xl border border-slate-300">
                                             {docData && docData.pdfUrl ? (
                                                 <UniversalPdfViewer base64Data={docData.pdfUrl} fileName={activeDocName} title={activeDocName} />

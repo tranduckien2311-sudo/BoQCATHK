@@ -1,3 +1,7 @@
 
 .sync_manuals_state.json
 sync_manuals.log
+
+__pycache__/
+manuals_search_index.backup.json
+manuals_rich_search_index.json

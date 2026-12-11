@@ -135,17 +135,27 @@ def main() -> int:
             send_windows_notification("BoQCATHK Sync Loi", err_msg, is_error=True)
         return 1
 
+    rich_cmd = [
+        sys.executable,
+        str(project_root / "build_manuals_rich.py"),
+        "--project-root", str(project_root),
+        "--update-search-index",
+    ]
+    r_res = subprocess.run(rich_cmd, cwd=str(project_root), capture_output=True, text=True)
+    if r_res.returncode != 0:
+        log(f"CANH BAO build_manuals_rich.py: {(r_res.stderr or r_res.stdout)[-200:]}")
+
     STATE_PATH.write_text(json.dumps(current, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # 2. Git add / commit / push
     if cfg.get("auto_git_push", True):
         subprocess.run(
-            ["git", "add", "Manuals/", "manuals_manifest.json", "manuals_search_index.json"],
+            ["git", "add", "Manuals/", "manuals_data/", "manuals_manifest.json", "manuals_search_index.json"],
             cwd=str(project_root),
             check=False,
         )
         st_res = subprocess.run(
-            ["git", "status", "--porcelain", "Manuals/", "manuals_manifest.json", "manuals_search_index.json"],
+            ["git", "status", "--porcelain", "Manuals/", "manuals_data/", "manuals_manifest.json", "manuals_search_index.json"],
             cwd=str(project_root),
             capture_output=True,
             text=True,

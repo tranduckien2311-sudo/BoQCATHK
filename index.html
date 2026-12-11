@@ -1658,6 +1658,353 @@
 
         const { useState, useEffect, useMemo, useRef } = React;
 
+        const foldVietnamese = (s) => String(s || '')
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+            .toLowerCase().replace(/\s+/g, ' ').trim();
+
+        const richMemoryCache = new Map();
+        function richIdb(mode, fn) {
+            return new Promise((resolve) => {
+                if (typeof indexedDB === 'undefined') return resolve(null);
+                try {
+                    const open = indexedDB.open('boqcathk-rich', 1);
+                    open.onupgradeneeded = () => {
+                        if (!open.result.objectStoreNames.contains('manuals-data')) {
+                            open.result.createObjectStore('manuals-data');
+                        }
+                    };
+                    open.onerror = () => resolve(null);
+                    open.onsuccess = () => {
+                        try {
+                            const tx = open.result.transaction('manuals-data', mode);
+                            const req = fn(tx.objectStore('manuals-data'));
+                            req.onsuccess = () => resolve(req.result || null);
+                            req.onerror = () => resolve(null);
+                        } catch (e) { resolve(null); }
+                    };
+                } catch (e) { resolve(null); }
+            });
+        }
+
+        async function loadManualRich(docId) {
+            if (richMemoryCache.has(docId)) return richMemoryCache.get(docId);
+            const cached = await richIdb('readonly', (s) => s.get(docId));
+            if (cached) {
+                richMemoryCache.set(docId, cached);
+                return cached;
+            }
+            const res = await fetch(`./manuals_data/${encodeURIComponent(docId)}.json`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            richMemoryCache.set(docId, data);
+            richIdb('readwrite', (s) => s.put(data, docId));
+            return data;
+        }
+
+        function HighlightedText({ text, query }) {
+            const q = foldVietnamese(query);
+            if (!q || !text) return <>{text}</>;
+            const folded = foldVietnamese(text);
+            const parts = [];
+            let at = 0;
+            for (;;) {
+                const hit = folded.indexOf(q, at);
+                if (hit < 0) break;
+                if (hit > at) parts.push(text.slice(at, hit));
+                parts.push(
+                    <mark key={hit} className="bg-amber-300/80 dark:bg-amber-500/60 text-slate-900 dark:text-white px-0.5 rounded-xs">
+                        {text.slice(hit, hit + q.length)}
+                    </mark>
+                );
+                at = hit + q.length;
+            }
+            if (!parts.length) return <>{text}</>;
+            if (at < text.length) parts.push(text.slice(at));
+            return <>{parts}</>;
+        }
+
+        function RichBlock({ block, query, onZoom }) {
+            if (block.type === 'heading') {
+                return (
+                    <h3 className="mt-4 mb-1.5 font-bold text-slate-900 dark:text-white text-[14px] bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1 rounded border-l-4 border-aviation-600">
+                        <HighlightedText text={block.text} query={query} />
+                    </h3>
+                );
+            }
+            if (block.type === 'table') {
+                const [head, ...body] = block.rows || [];
+                return (
+                    <div className="my-3 overflow-x-auto rounded-xl border border-slate-300 dark:border-slate-700 shadow-xs">
+                        <table className="min-w-full border-collapse text-xs">
+                            {head && (
+                                <thead>
+                                    <tr>
+                                        {head.map((c, i) => (
+                                            <th key={i} className="whitespace-pre-line border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 text-left font-bold text-slate-800 dark:text-slate-100">
+                                                <HighlightedText text={c} query={query} />
+                                            </th>
+                                        ))}
+                                    </tr>
+                                </thead>
+                            )}
+                            <tbody>
+                                {body.map((row, r) => (
+                                    <tr key={r} className={r % 2 ? 'bg-slate-50/70 dark:bg-slate-800/40' : 'bg-white dark:bg-slate-900'}>
+                                        {row.map((c, i) => (
+                                            <td key={i} className="whitespace-pre-line border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 align-top text-slate-700 dark:text-slate-200">
+                                                <HighlightedText text={c} query={query} />
+                                            </td>
+                                        ))}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                );
+            }
+            if (block.type === 'diagram') {
+                const hitInDiagram = Boolean(query && foldVietnamese(block.searchText).includes(foldVietnamese(query)));
+                return (
+                    <figure className="my-4 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50">
+                        <img
+                            src={block.src}
+                            alt={block.alt}
+                            loading="lazy"
+                            className="mx-auto max-w-full cursor-zoom-in rounded-lg border border-slate-200 dark:border-slate-700 bg-white shadow-sm"
+                            onClick={() => onZoom(block)}
+                        />
+                        <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
+                            <span>🖼️ {block.alt} — bấm vào ảnh để phóng to</span>
+                            {hitInDiagram && (
+                                <span className="ml-2 inline-block rounded bg-amber-200 dark:bg-amber-600 px-2 py-0.5 text-[11px] font-bold text-slate-900 dark:text-white">
+                                    🔍 Từ khóa nằm trong sơ đồ này
+                                </span>
+                            )}
+                        </figcaption>
+                    </figure>
+                );
+            }
+            return (
+                <p className={`my-1.5 leading-relaxed text-[13.5px] text-slate-800 dark:text-slate-200 ${block.type === 'list' ? 'pl-4' : ''}`}>
+                    <HighlightedText text={block.text} query={query} />
+                </p>
+            );
+        }
+
+        function ManualsRichReader({ doc, initialSectionId, initialPage, searchQuery = '', onViewPdf, onBack, onAskAI }) {
+            const [data, setData] = useState(null);
+            const [error, setError] = useState('');
+            const [sectionId, setSectionId] = useState(initialSectionId || null);
+            const [localSearch, setLocalSearch] = useState(searchQuery || '');
+            const [zoom, setZoom] = useState(null);
+            const [translatedText, setTranslatedText] = useState('');
+            const [translating, setTranslating] = useState(false);
+            const [showTranslated, setShowTranslated] = useState(false);
+            const contentRef = useRef(null);
+
+            useEffect(() => {
+                let dead = false;
+                setData(null);
+                setError('');
+                setTranslatedText('');
+                setShowTranslated(false);
+                loadManualRich(doc.id)
+                    .then((d) => { if (!dead) setData(d); })
+                    .catch((e) => { if (!dead) setError(String(e.message || e)); });
+                return () => { dead = true; };
+            }, [doc.id]);
+
+            useEffect(() => {
+                setSectionId(initialSectionId || null);
+                setLocalSearch(searchQuery || '');
+                setTranslatedText('');
+                setShowTranslated(false);
+            }, [doc.id, initialSectionId, searchQuery]);
+
+            const section = useMemo(() => {
+                if (!data || !data.sections || data.sections.length === 0) return null;
+                return data.sections.find((s) => s.id === sectionId)
+                    || data.sections.find((s) => initialPage && s.pageStart <= initialPage && initialPage <= s.pageEnd)
+                    || data.sections[0];
+            }, [data, sectionId, initialPage]);
+
+            useEffect(() => {
+                if (section && localSearch && contentRef.current) {
+                    const mark = contentRef.current.querySelector('mark');
+                    if (mark) mark.scrollIntoView({ block: 'center' });
+                }
+            }, [section && section.id, localSearch]);
+
+            if (error) {
+                return (
+                    <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3 text-center">
+                        <div className="text-sm font-bold text-amber-600">Chưa có dữ liệu đọc nhanh cho tài liệu này ({error}).</div>
+                        <div className="flex justify-center gap-2">
+                            {onBack && (
+                                <button onClick={onBack} className="px-4 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-bold">
+                                    ↩️ Quay về Trang chủ
+                                </button>
+                            )}
+                            <button
+                                onClick={() => onViewPdf(doc, initialPage || 1, localSearch)}
+                                className="px-4 py-2 rounded-lg bg-aviation-600 text-white text-xs font-bold shadow"
+                            >
+                                📄 Xem PDF gốc (Trang {initialPage || 1})
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            if (!data || !section) {
+                return (
+                    <div className="bg-white dark:bg-slate-800 p-10 rounded-2xl border text-center text-sm font-bold text-slate-500">
+                        ⏳ Đang tải nội dung quy trình...
+                    </div>
+                );
+            }
+
+            const sectionText = section.blocks
+                .map((b) => b.text || b.searchText || (b.rows ? b.rows.map((r) => r.join(' | ')).join('\n') : ''))
+                .filter(Boolean)
+                .join('\n');
+
+            const handleToggleTranslate = async () => {
+                if (showTranslated) {
+                    setShowTranslated(false);
+                    return;
+                }
+                if (translatedText) {
+                    setShowTranslated(true);
+                    return;
+                }
+                if (!sectionText.trim()) return;
+                setTranslating(true);
+                try {
+                    const target = detectChunkSourceLang(sectionText, 'en') === 'vi' ? 'en' : 'vi';
+                    const res = await quickGoogleTranslate(sectionText, target, 'auto');
+                    setTranslatedText(res);
+                    setShowTranslated(true);
+                } catch (e) {
+                    alert("Lỗi dịch nhanh: " + e.message);
+                } finally {
+                    setTranslating(false);
+                }
+            };
+
+            return (
+                <div className="flex flex-col bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden" style={{ height: 'calc(100vh - 140px)' }}>
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 p-3 bg-slate-50 dark:bg-slate-900/60 no-print">
+                        <div className="flex items-center gap-2 flex-wrap min-w-0">
+                            {onBack && (
+                                <button onClick={onBack} className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold shadow flex items-center gap-1 transition">
+                                    <span>↩️</span>
+                                    <span>Trang chủ Tìm kiếm</span>
+                                </button>
+                            )}
+                            <strong className="text-xs sm:text-sm text-slate-800 dark:text-slate-100 truncate max-w-[320px]">
+                                {data.code ? `${data.code} — ` : ''}{data.title}
+                            </strong>
+                        </div>
+
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                            <input
+                                type="text"
+                                value={localSearch}
+                                onChange={(e) => setLocalSearch(e.target.value)}
+                                placeholder="🔍 Tô sáng từ khóa..."
+                                className="px-2.5 py-1.5 rounded-lg border text-xs dark:bg-slate-900 w-40 outline-none focus:ring-2 focus:ring-aviation-500"
+                            />
+                            <button
+                                onClick={handleToggleTranslate}
+                                disabled={translating}
+                                className={`px-3 py-1.5 rounded-lg text-xs font-bold shadow transition ${showTranslated ? 'bg-amber-500 text-slate-900' : 'bg-emerald-600 hover:bg-emerald-500 text-white'}`}
+                            >
+                                {translating ? '⏳ Đang dịch...' : (showTranslated ? '↩️ Bản gốc' : '🌐 Dịch mục này')}
+                            </button>
+                            {onAskAI && (
+                                <button
+                                    onClick={() => onAskAI(sectionText, { docId: data.doc_id, section: section.title, page: section.pageStart })}
+                                    className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow"
+                                >
+                                    🤖 Hỏi AI
+                                </button>
+                            )}
+                            <button
+                                onClick={() => onViewPdf(doc, initialPage && section.pageStart <= initialPage && initialPage <= section.pageEnd ? initialPage : section.pageStart, localSearch)}
+                                className="px-3 py-1.5 rounded-lg bg-aviation-600 hover:bg-aviation-500 text-white text-xs font-bold shadow"
+                            >
+                                📄 Xem PDF gốc (Tr.{initialPage && section.pageStart <= initialPage && initialPage <= section.pageEnd ? initialPage : section.pageStart})
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="flex min-h-0 flex-1">
+                        <nav className="hidden w-72 shrink-0 overflow-y-auto custom-scrollbar border-r border-slate-200 dark:border-slate-700 p-2 md:block bg-slate-50/50 dark:bg-slate-900/30 space-y-1">
+                            {data.sections.map((s) => (
+                                <button
+                                    key={s.id}
+                                    onClick={() => { setSectionId(s.id); setShowTranslated(false); setTranslatedText(''); }}
+                                    className={`block w-full rounded-lg px-2.5 py-2 text-left text-xs transition ${s.id === section.id ? 'bg-aviation-600 text-white font-bold shadow-sm' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'}`}
+                                    style={{ paddingLeft: `${0.6 + (Math.min(3, s.level || 1) - 1) * 0.7}rem` }}
+                                >
+                                    <div className="leading-snug break-words">{s.title}</div>
+                                    <div className={`text-[10px] mt-0.5 ${s.id === section.id ? 'text-sky-100' : 'text-slate-400'}`}>
+                                        Trang {s.pageStart}–{s.pageEnd}
+                                    </div>
+                                </button>
+                            ))}
+                        </nav>
+
+                        <div ref={contentRef} className="min-w-0 flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6">
+                            <select
+                                className="mb-3 w-full rounded-lg border p-2 text-xs dark:bg-slate-900 md:hidden"
+                                value={section.id}
+                                onChange={(e) => { setSectionId(e.target.value); setShowTranslated(false); setTranslatedText(''); }}
+                            >
+                                {data.sections.map((s) => (
+                                    <option key={s.id} value={s.id}>{formatOptionText(s.title, 55)} (Tr.{s.pageStart})</option>
+                                ))}
+                            </select>
+
+                            <div className="border-b border-slate-200 dark:border-slate-700 pb-3 mb-4">
+                                <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">{section.title}</h2>
+                                <p className="text-xs text-slate-500 mt-1">
+                                    Trang gốc {section.pageStart}–{section.pageEnd}
+                                    {localSearch ? ` • Từ khóa: “${localSearch}”` : ''}
+                                </p>
+                            </div>
+
+                            {showTranslated ? (
+                                <div className="whitespace-pre-line text-[13.5px] leading-relaxed text-slate-800 dark:text-slate-200 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 rounded-xl border border-emerald-200 dark:border-emerald-800">
+                                    {translatedText}
+                                </div>
+                            ) : (
+                                <>
+                                    {section.blocks.map((b, i) => (
+                                        <RichBlock key={i} block={b} query={localSearch} onZoom={setZoom} />
+                                    ))}
+                                    {!section.blocks.length && (
+                                        <p className="text-sm text-slate-500">Mục này không trích được text (trang scan/ảnh). Vui lòng bấm "Xem PDF gốc".</p>
+                                    )}
+                                </>
+                            )}
+                        </div>
+                    </div>
+
+                    {zoom && (
+                        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/85 p-4" onClick={() => setZoom(null)}>
+                            <img src={zoom.src} alt={zoom.alt} className="max-h-[88vh] max-w-full cursor-zoom-out rounded-lg bg-white shadow-2xl" />
+                            <span className="mt-3 rounded-full bg-black/70 px-4 py-1.5 text-xs font-bold text-white">
+                                {zoom.alt} — bấm bất kỳ để đóng
+                            </span>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
         function App() {
             const isStandaloneMode = Boolean(EMBEDDED_WORKSPACE && EMBEDDED_WORKSPACE.meta && EMBEDDED_WORKSPACE.meta.length > 0);
             const isReaderClientMode = Boolean(window.IS_ONLINE_CLIENT_MODE || isStandaloneMode);
@@ -2702,11 +3049,6 @@
                 notify(`↩️ Đã quay về: ${prev.fromLabel} (${prev.fromDocName})`);
             };
 
-            const foldVietnamese = (s) => String(s || '')
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .replace(/đ/g, 'd').replace(/Đ/g, 'D')
-                .toLowerCase().replace(/\s+/g, ' ').trim();
-
             useEffect(() => {
                 if (tab !== 'home' || !docs || docs.length === 0) return;
                 let cancelled = false;
@@ -2925,6 +3267,7 @@
                                 type: 'manual_pdf',
                                 manualDoc: mDoc,
                                 page: pg.p,
+                                sectionId: pg.s || null,
                                 code: `Trang ${pg.p}/${mDoc.pages}`,
                                 title: pg.c ? `${mDoc.title} — ${pg.c}` : mDoc.title,
                                 subtitle: `${mDoc.group_label} • ${mDoc.size_mb} MB`,
@@ -2947,10 +3290,11 @@
                     setActiveManualDoc({
                         ...item.manualDoc,
                         initialPage: item.page || 1,
+                        initialSectionId: item.sectionId || null,
                         initialSearchQuery: homeSearchQuery.trim()
                     });
-                    setTab('manual_pdf');
-                    notify(`📄 Mở "${item.manualDoc.title}" tại trang ${item.page || 1}`);
+                    setTab('manual_rich');
+                    notify(`📖 Mở "${item.manualDoc.title}" tại trang ${item.page || 1}`);
                     return;
                 }
 
@@ -5357,9 +5701,9 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                 <span>🏠 Trang chủ:</span>
                                                 <span className="font-semibold text-yellow-300">Tìm kiếm & Tra cứu {docs.length + homeDocStats.totalManualDocs} tài liệu</span>
                                             </div>
-                                        ) : tab === 'manual_pdf' && activeManualDoc ? (
+                                        ) : (tab === 'manual_pdf' || tab === 'manual_rich') && activeManualDoc ? (
                                             <div className="flex items-center gap-2 text-xs text-aviation-100 opacity-90">
-                                                <span>📄 Quy trình PDF:</span>
+                                                <span>{tab === 'manual_rich' ? '📖 Quy trình (Text & Bảng):' : '📄 Quy trình PDF:'}</span>
                                                 <span className="font-semibold text-yellow-300">{activeManualDoc.title} ({activeManualDoc.pages} trang)</span>
                                             </div>
                                         ) : (
@@ -5399,7 +5743,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                         </button>
                                     )}
 
-                                    {tab !== 'home' && tab !== 'manual_pdf' && activeDocType === 'docx' && dataCount > 0 && (
+                                    {tab !== 'home' && tab !== 'manual_pdf' && tab !== 'manual_rich' && activeDocType === 'docx' && dataCount > 0 && (
                                         <>
                                             {isGlobalTranslatedActive ? (
                                                 <button 
@@ -5423,7 +5767,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                         </>
                                     )}
 
-                                    {tab !== 'home' && tab !== 'manual_pdf' && activeDocType === 'docx' && docs.length > 1 && (
+                                    {tab !== 'home' && tab !== 'manual_pdf' && tab !== 'manual_rich' && activeDocType === 'docx' && docs.length > 1 && (
                                         <button
                                             onClick={() => setCompareSelectModal(true)}
                                             className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow flex items-center gap-1.5 transition"
@@ -5461,7 +5805,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                             </div>
 
                             {/* ROW 3: NAVIGATION TABS */}
-                            {tab !== 'home' && tab !== 'manual_pdf' && activeDocType === 'docx' && (
+                            {tab !== 'home' && tab !== 'manual_pdf' && tab !== 'manual_rich' && activeDocType === 'docx' && (
                                 <div className="bg-aviation-900 border-t border-aviation-700/50 px-4">
                                     <div className="max-w-7xl mx-auto flex space-x-2 py-1.5 overflow-x-auto custom-scrollbar text-xs font-medium touch-pan-x">
                                         {[
@@ -5670,8 +6014,8 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                                         <div
                                                                             key={m.id}
                                                                             onClick={() => {
-                                                                                setActiveManualDoc({ ...m, initialPage: 1, initialSearchQuery: '' });
-                                                                                setTab('manual_pdf');
+                                                                                setActiveManualDoc({ ...m, initialPage: 1, initialSectionId: null, initialSearchQuery: '' });
+                                                                                setTab('manual_rich');
                                                                             }}
                                                                             className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-amber-50/70 dark:bg-slate-900/50 dark:hover:bg-amber-950/30 cursor-pointer transition flex flex-col justify-between gap-2 group"
                                                                         >
@@ -5682,10 +6026,10 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                                                     </span>
                                                                                     <span className="text-[10px] text-slate-400 font-semibold">{m.pages} trang &bull; {m.size_mb} MB</span>
                                                                                 </div>
-                                                                                <div className="font-bold text-xs text-slate-800 dark:text-slate-100 group-hover:text-aviation-600 break-words leading-snug">📄 {m.title}</div>
+                                                                                <div className="font-bold text-xs text-slate-800 dark:text-slate-100 group-hover:text-aviation-600 break-words leading-snug">📖 {m.title}</div>
                                                                             </div>
                                                                             <div className="flex justify-between items-center pt-2 border-t border-slate-200/70 dark:border-slate-700">
-                                                                                <span className="text-[11px] font-semibold text-aviation-600">Mở PDF gốc &rarr;</span>
+                                                                                <span className="text-[11px] font-semibold text-aviation-600">Đọc nhanh (Text + Bảng) &rarr;</span>
                                                                             </div>
                                                                         </div>
                                                                     ))}
@@ -5763,6 +6107,29 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                         </div>
                                     )}
 
+                                    {/* ĐỌC NHANH QUY TRÌNH DẠNG TEXT + BẢNG + ẢNH SƠ ĐỒ */}
+                                    {tab === 'manual_rich' && activeManualDoc && (
+                                        <ManualsRichReader
+                                            doc={activeManualDoc}
+                                            initialSectionId={activeManualDoc.initialSectionId || null}
+                                            initialPage={activeManualDoc.initialPage || 1}
+                                            searchQuery={activeManualDoc.initialSearchQuery || ''}
+                                            onBack={() => setTab('home')}
+                                            onViewPdf={(docItem, pg, qStr) => {
+                                                setActiveManualDoc({
+                                                    ...docItem,
+                                                    initialPage: pg || 1,
+                                                    initialSearchQuery: qStr || ''
+                                                });
+                                                setTab('manual_pdf');
+                                            }}
+                                            onAskAI={(secText, ctx) => {
+                                                setAiOpen(true);
+                                                setAiInput(`Phân tích giúp tôi mục "${ctx.section}" (Trang ${ctx.page}) trong tài liệu "${activeManualDoc.title}":\n\n${secText.slice(0, 3500)}`);
+                                            }}
+                                        />
+                                    )}
+
                                     {/* XEM TRỰC TIẾP QUY TRÌNH PDF GỐC TỪ TRANG CHỦ */}
                                     {tab === 'manual_pdf' && activeManualDoc && (
                                         <div className="space-y-3">
@@ -5774,6 +6141,13 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                     >
                                                         <span>↩️</span>
                                                         <span>Quay về Trang chủ Tìm kiếm</span>
+                                                    </button>
+                                                    <button
+                                                        onClick={() => { setManualTocOpen(false); setTab('manual_rich'); }}
+                                                        className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow flex items-center gap-1 transition"
+                                                    >
+                                                        <span>📖</span>
+                                                        <span>Đọc nhanh (Text + Bảng)</span>
                                                     </button>
                                                     <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
                                                         {activeManualDoc.title}
@@ -5848,7 +6222,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                         </div>
                                     )}
 
-                                    {tab !== 'home' && tab !== 'manual_pdf' && activeDocType === 'pdf' && (
+                                    {tab !== 'home' && tab !== 'manual_pdf' && tab !== 'manual_rich' && activeDocType === 'pdf' && (
                                         <div className="w-full h-[85vh] rounded-xl overflow-hidden shadow-xl border border-slate-300">
                                             {docData && docData.pdfUrl ? (
                                                 <UniversalPdfViewer base64Data={docData.pdfUrl} fileName={activeDocName} title={activeDocName} />
@@ -5858,7 +6232,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                         </div>
                                     )}
 
-                                    {tab !== 'home' && activeDocType === 'docx' && (
+                                    {tab !== 'home' && tab !== 'manual_pdf' && tab !== 'manual_rich' && activeDocType === 'docx' && (
                                         <>
                                             {/* TAB PHỤ LỤC & BIỂU MẪU */}
                                     {tab === 'appendices' && (

@@ -1733,7 +1733,41 @@
                 );
             }
             if (block.type === 'table') {
-                const [head, ...body] = block.rows || [];
+                const isHeaderBannerRow = (row) => {
+                    const joined = (row || []).join(' ').replace(/\s+/g, ' ').trim();
+                    if (!joined) return true;
+                    const hasPageRev = /\bPage\s*\d+\s*-\s*\d+\b/i.test(joined) || /\bIss\s*\d+\s*\/\s*Rev\s*\d+/i.test(joined) || /\bRev\.?\s*\d+\b/i.test(joined) && /\b\d{1,2}\s+[A-Za-z]{3}\s+\d{4}\b/.test(joined);
+                    const isPureDate = /^\d{1,2}\s+[A-Za-z]{3}\s+\d{4}$/.test(joined);
+                    const isPureRev = /^Iss\s*\d+\s*\/\s*Rev\s*\d+(?:\s*\d{1,2}\s+[A-Za-z]{3}\s+\d{4})?$/i.test(joined);
+                    const isPureTitleRepeat = /^(?:MAINTENANCE MANAGEMENT EXPOSITION|MAINTENANCE MANAGEMENT|GENERAL INFORMATION|QUALITY MANUAL|QUALITY SYSTEM|ENGINEERING SOP|SAFETY MANAGEMENT SYSTEM MANUAL|LINE MAINTENANCE SOP|BASE MAINTENANCE SOP)$/i.test(joined);
+                    return hasPageRev || isPureDate || isPureRev || isPureTitleRepeat;
+                };
+
+                let rows = (block.rows || []).slice();
+                while (rows.length > 0 && isHeaderBannerRow(rows[0])) {
+                    rows.shift();
+                }
+                if (rows.length === 0) return null;
+
+                // Ẩn bảng mục lục con trong từng chương (nhiều dòng kết thúc bằng số trang + đánh số mục 1.x.y)
+                if (rows.length >= 4) {
+                    const pageColMatches = rows.filter(r => {
+                        const nonEmpty = (r || []).map(c => String(c || '').trim()).filter(Boolean);
+                        if (nonEmpty.length < 2) return false;
+                        const last = nonEmpty[nonEmpty.length - 1];
+                        const bodyTxt = nonEmpty.slice(0, -1).join(' ');
+                        return /^\d{1,4}(?:-\d{1,4})?$/.test(last) && (
+                            /^\d+\.\d+/.test(bodyTxt) ||
+                            /^(?:chapter|section|part|appendix|mục|chương|phụ lục)\b/i.test(bodyTxt) ||
+                            /\.{3,}/.test(bodyTxt)
+                        );
+                    }).length;
+                    if (pageColMatches / rows.length >= 0.65) {
+                        return null;
+                    }
+                }
+
+                const [head, ...body] = rows;
                 return (
                     <div className="my-3 overflow-x-auto rounded-xl border border-slate-300 dark:border-slate-700 shadow-xs">
                         <table className="min-w-full border-collapse text-xs">

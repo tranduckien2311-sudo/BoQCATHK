@@ -296,14 +296,47 @@ def extract_page(page, page_no: int, doc_id: str, diagrams_dir: Path,
         and d["rect"][1] <= page_rect[3] - 0.10 * height
     )
 
+    def _is_header_banner_row(row: list[str]) -> bool:
+        joined = normalize_text(" ".join(row))
+        if not joined:
+            return True
+        if re.search(r"\bPage\s*\d+\s*-\s*\d+\b", joined, re.I) or re.search(r"\bIss\s*\d+\s*/\s*Rev\s*\d+", joined, re.I):
+            return True
+        if re.match(r"^\d{1,2}\s+[A-Za-z]{3}\s+\d{4}$", joined):
+            return True
+        return False
+
+    def _is_toc_table(rows_in: list[list[str]]) -> bool:
+        if len(rows_in) < 4:
+            return False
+        hits = 0
+        for r in rows_in:
+            cells = [c.strip() for c in r if c and c.strip()]
+            if len(cells) < 2:
+                continue
+            last = cells[-1]
+            body_txt = " ".join(cells[:-1])
+            if re.match(r"^\d{1,4}(?:-\d{1,4})?$", last) and (
+                re.match(r"^\d+\.\d+", body_txt)
+                or re.match(r"^(?:chapter|section|part|appendix|mục|chương|phụ lục)\b", body_txt, re.I)
+                or "..." in body_txt
+            ):
+                hits += 1
+        return hits / len(rows_in) >= 0.65
+
     tables = []
     if not no_tables and body_drawing_count >= 4:
         try:
             for tab in page.find_tables().tables:
+                tb = tuple(tab.bbox)
+                if tb[3] < page_rect[1] + 0.16 * height or tb[1] > page_rect[3] - 0.12 * height:
+                    continue  # bo hop header/footer lap lai tren moi trang
                 rows = [[clean_cell(c) for c in row] for row in tab.extract()]
                 rows = [r for r in rows if any(r)]
-                if len(rows) >= 2 and max(len(r) for r in rows) >= 2:
-                    tables.append((tuple(tab.bbox), rows))
+                while rows and _is_header_banner_row(rows[0]):
+                    rows.pop(0)
+                if len(rows) >= 2 and max(len(r) for r in rows) >= 2 and not _is_toc_table(rows):
+                    tables.append((tb, rows))
         except Exception:
             tables = []  # PDF loi / PyMuPDF cu: van lay text thuong
     table_rects = [t[0] for t in tables]

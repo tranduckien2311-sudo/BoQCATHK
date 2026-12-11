@@ -2730,10 +2730,14 @@
                 return () => { cancelled = true; };
             }, [tab, docs, activeDocId, docData]);
 
+            const manualsLoadStartedRef = useRef(false);
+
             // Nạp ngầm manuals_manifest.json & manuals_search_index.json cho 39 quy trình PDF
             useEffect(() => {
-                if (tab !== 'home' || manualsManifest || manualsIndexLoading) return;
+                if (tab !== 'home' || manualsLoadStartedRef.current) return;
+                manualsLoadStartedRef.current = true;
                 let cancelled = false;
+
                 const loadManualsIndex = async () => {
                     setManualsIndexLoading(true);
                     try {
@@ -2767,13 +2771,14 @@
                         setManualsPages(pages);
                     } catch (e) {
                         console.log("Chưa nạp được manuals_search_index.json:", e);
+                        manualsLoadStartedRef.current = false;
                     } finally {
                         if (!cancelled) setManualsIndexLoading(false);
                     }
                 };
                 loadManualsIndex();
                 return () => { cancelled = true; };
-            }, [tab, manualsManifest, manualsIndexLoading]);
+            }, [tab]);
 
             const homeDocStats = useMemo(() => {
                 let totalArticles = 0;

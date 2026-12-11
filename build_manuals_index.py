@@ -155,7 +155,8 @@ def write_json(path: Path, data, *, compact: bool = False) -> int:
 
 # --------------------------------------------------------------------- chinh
 def build(onedrive_root: Path, project_root: Path, do_copy: bool,
-          split_by_group: bool) -> int:
+          split_by_group: bool, allow_count_change: bool = False,
+          prune_stale: bool = False) -> int:
     try:
         import fitz  # PyMuPDF
     except ImportError:
@@ -175,15 +176,17 @@ def build(onedrive_root: Path, project_root: Path, do_copy: bool,
             pdfs: list[Path] = []
         else:
             pdfs = scan_group(source_dir)
-        if len(pdfs) != expected:
+        if not allow_count_change and len(pdfs) != expected:
             warnings.append(
                 f"[{group}] Ky vong {expected} file PDF, quet duoc {len(pdfs)} "
                 f"trong '{src_name}' (kiem tra lai OneDrive da sync du chua).")
 
         used_names: set[str] = set()
+        expected_dest_names: set[str] = set()
         for src in pdfs:
             dest = (copy_pdf(src, project_root / dest_rel, used_names)
                     if do_copy else project_root / dest_rel / src.name)
+            expected_dest_names.add(dest.name.lower())
             rel_path = f"./{dest_rel}/{dest.name}"
             size_bytes = src.stat().st_size
             size_mb = round(size_bytes / (1024 * 1024), 2)
@@ -239,6 +242,14 @@ def build(onedrive_root: Path, project_root: Path, do_copy: bool,
             print(f"  [{group}] {src.name}: {page_count} trang, {size_mb} MB"
                   + (f", {len(empty_pages)} trang trong text" if empty_pages else ""))
 
+        if do_copy and prune_stale and pdfs:
+            dest_dir = project_root / dest_rel
+            if dest_dir.is_dir():
+                for old_f in dest_dir.glob("*.pdf"):
+                    if old_f.name.lower() not in expected_dest_names:
+                        old_f.unlink()
+                        print(f"  [{group}] Da xoa ban cu: {old_f.name}")
+
     generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     manifest = {
         "version": 1,
@@ -290,6 +301,8 @@ def build(onedrive_root: Path, project_root: Path, do_copy: bool,
         print("\nCANH BAO:")
         for w in warnings:
             print(f"  - {w}")
+    if allow_count_change:
+        return 0 if len(manifest_docs) > 0 else 1
     return 0 if len(manifest_docs) == EXPECTED_TOTAL else 1
 
 
@@ -319,13 +332,18 @@ def main(argv: list[str] | None = None) -> int:
                     help="Khong copy PDF, chi tao JSON")
     ap.add_argument("--split-by-group", action="store_true",
                     help="Tach search index thanh 3 file theo nhom")
+    ap.add_argument("--allow-count-change", action="store_true",
+                    help="Khong bao loi khi so luong file khac 39 (dung cho auto-sync)")
+    ap.add_argument("--prune-stale", action="store_true",
+                    help="Xoa file PDF cu trong Manuals/ khong con tren OneDrive")
     ap.add_argument("--self-test", action="store_true",
                     help="Kiem tra logic, khong can PyMuPDF")
     args = ap.parse_args(argv)
     if args.self_test:
         return self_test()
     return build(Path(args.onedrive_root), Path(args.project_root),
-                 do_copy=not args.no_copy, split_by_group=args.split_by_group)
+                 do_copy=not args.no_copy, split_by_group=args.split_by_group,
+                 allow_count_change=args.allow_count_change, prune_stale=args.prune_stale)
 
 
 if __name__ == "__main__":

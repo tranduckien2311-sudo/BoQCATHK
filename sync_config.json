@@ -1,0 +1,16 @@
+{
+  "onedrive_root": "C:\\Users\\trand\\OneDrive - VietJet Aviation Joint Stock Company",
+  "project_root": "G:\\My Drive\\Bo QCATHK 2026\\BoQCATHK",
+  "source_folders": [
+    "01 Manuals - 04 Engineering",
+    "01 SSQA",
+    "02 Standard Operating Procedures - 04 Engineering"
+  ],
+  "excluded_dirs": [
+    "aib documents",
+    "reference document",
+    "reference documents"
+  ],
+  "auto_git_push": true,
+  "notify_on_change": true
+}

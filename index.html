@@ -1870,35 +1870,6 @@
                 }
             }, [section && section.id, localSearch]);
 
-            if (error) {
-                return (
-                    <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3 text-center">
-                        <div className="text-sm font-bold text-amber-600">Chưa có dữ liệu đọc nhanh cho tài liệu này ({error}).</div>
-                        <div className="flex justify-center gap-2">
-                            {onBack && (
-                                <button onClick={onBack} className="px-4 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-bold">
-                                    ↩️ Quay về Trang chủ
-                                </button>
-                            )}
-                            <button
-                                onClick={() => onViewPdf(doc, initialPage || 1, localSearch)}
-                                className="px-4 py-2 rounded-lg bg-aviation-600 text-white text-xs font-bold shadow"
-                            >
-                                📄 Xem PDF gốc (Trang {initialPage || 1})
-                            </button>
-                        </div>
-                    </div>
-                );
-            }
-
-            if (!data || !section) {
-                return (
-                    <div className="bg-white dark:bg-slate-800 p-10 rounded-2xl border text-center text-sm font-bold text-slate-500">
-                        ⏳ Đang tải nội dung quy trình...
-                    </div>
-                );
-            }
-
             const displayBlocks = useMemo(() => {
                 if (!section || !section.blocks) return [];
                 const isBoilerplateLine = (txt) => {
@@ -1944,6 +1915,35 @@
                 }
                 return merged;
             }, [section]);
+
+            if (error) {
+                return (
+                    <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3 text-center">
+                        <div className="text-sm font-bold text-amber-600">Chưa có dữ liệu đọc nhanh cho tài liệu này ({error}).</div>
+                        <div className="flex justify-center gap-2">
+                            {onBack && (
+                                <button onClick={onBack} className="px-4 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-bold">
+                                    ↩️ Quay về Trang chủ
+                                </button>
+                            )}
+                            <button
+                                onClick={() => onViewPdf(doc, initialPage || 1, localSearch)}
+                                className="px-4 py-2 rounded-lg bg-aviation-600 text-white text-xs font-bold shadow"
+                            >
+                                📄 Xem PDF gốc (Trang {initialPage || 1})
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            if (!data || !section) {
+                return (
+                    <div className="bg-white dark:bg-slate-800 p-10 rounded-2xl border text-center text-sm font-bold text-slate-500">
+                        ⏳ Đang tải nội dung quy trình...
+                    </div>
+                );
+            }
 
             const sectionText = displayBlocks
                 .map((b) => b.text || b.searchText || (b.rows ? b.rows.map((r) => r.join(' | ')).join('\n') : ''))

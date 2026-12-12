@@ -1736,11 +1736,12 @@
                 const isHeaderBannerRow = (row) => {
                     const joined = (row || []).join(' ').replace(/\s+/g, ' ').trim();
                     if (!joined) return true;
-                    const hasPageRev = /\bPage\s*\d+\s*-\s*\d+\b/i.test(joined) || /\bIss\s*\d+\s*\/\s*Rev\s*\d+/i.test(joined) || /\bRev\.?\s*\d+\b/i.test(joined) && /\b\d{1,2}\s+[A-Za-z]{3}\s+\d{4}\b/.test(joined);
+                    const hasPageRev = /\bPage\s*\d+\s*-\s*\d+\b/i.test(joined) || /\bIss\s*\d+\s*\/\s*Rev\s*\d+/i.test(joined) || (/\bRev\.?\s*\d+\b/i.test(joined) && /\b\d{1,2}\s+[A-Za-z]{3}\s+\d{4}\b/.test(joined));
                     const isPureDate = /^\d{1,2}\s+[A-Za-z]{3}\s+\d{4}$/.test(joined);
                     const isPureRev = /^Iss\s*\d+\s*\/\s*Rev\s*\d+(?:\s*\d{1,2}\s+[A-Za-z]{3}\s+\d{4})?$/i.test(joined);
-                    const isPureTitleRepeat = /^(?:MAINTENANCE MANAGEMENT EXPOSITION|MAINTENANCE MANAGEMENT|GENERAL INFORMATION|QUALITY MANUAL|QUALITY SYSTEM|ENGINEERING SOP|SAFETY MANAGEMENT SYSTEM MANUAL|LINE MAINTENANCE SOP|BASE MAINTENANCE SOP)$/i.test(joined);
-                    return hasPageRev || isPureDate || isPureRev || isPureTitleRepeat;
+                    const isOrgDateBanner = /\b\d{1,2}\s+[A-Za-z]{3}\s+\d{4}$/.test(joined) && (row || []).length <= 4 && (row || []).slice(0, -1).some(c => /^[A-Z0-9\s\-/&.,]{4,}$/.test(String(c || '').trim()));
+                    const isPureTitleRepeat = /^(?:MAINTENANCE MANAGEMENT EXPOSITION|MAINTENANCE MANAGEMENT|GENERAL INFORMATION|QUALITY MANUAL|QUALITY SYSTEM|ENGINEERING SOP|SAFETY MANAGEMENT SYSTEM MANUAL|LINE MAINTENANCE SOP|BASE MAINTENANCE SOP|APPROVED MAINTENANCE ORGANIZATION)$/i.test(joined);
+                    return hasPageRev || isPureDate || isPureRev || isOrgDateBanner || isPureTitleRepeat;
                 };
 
                 let rows = (block.rows || []).slice();

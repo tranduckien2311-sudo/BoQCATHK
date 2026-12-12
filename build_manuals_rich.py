@@ -364,6 +364,10 @@ def extract_page(page, page_no: int, doc_id: str, diagrams_dir: Path,
                 continue  # bo khung header/footer lap lai
             if rw > 0.85 * width and rh > 0.70 * height:
                 continue  # bo khung vien ngoai ca trang
+            if d.get("color") is None and d.get("fill") in ((1.0, 1.0, 1.0), None):
+                continue  # bo khung nen trang boc dong chu Word
+            if rh <= 22 and rw > 120 and d.get("color") is None:
+                continue  # bo vung to nen 1 dong chu
             if any(overlap_ratio(r, tr) > 0.6 for tr in table_rects):
                 continue  # duong ke bang, khong phai so do
             drawing_rects.append(r)
@@ -372,7 +376,12 @@ def extract_page(page, page_no: int, doc_id: str, diagrams_dir: Path,
     image_ratio = sum(rect_area(r) for r in image_rects) / page_area
     drawing_union = union_rect(drawing_rects)
     drawing_ratio = rect_area(drawing_union) / page_area if drawing_union else 0.0
-    has_diagram = image_ratio >= DIAGRAM_MIN_IMAGE_RATIO or (len(drawing_rects) >= 8 and drawing_ratio >= 0.10) or (image_ratio >= 0.03 and len(drawing_rects) >= 6)
+    long_prose_count = sum(1 for _, txt, _, _ in _page_lines(page) if len(txt) >= 55)
+    has_diagram = (
+        image_ratio >= DIAGRAM_MIN_IMAGE_RATIO
+        or (len(drawing_rects) >= 8 and drawing_ratio >= 0.10 and long_prose_count < 8)
+        or (image_ratio >= 0.03 and len(drawing_rects) >= 6)
+    )
     diagram_rect = None
     if has_diagram:
         parts = list(image_rects)

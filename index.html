@@ -1821,7 +1821,7 @@
                 );
             }
             return (
-                <p className={`my-1.5 leading-relaxed text-[13.5px] text-slate-800 dark:text-slate-200 ${block.type === 'list' ? 'pl-4' : ''}`}>
+                <p className={`my-1.5 leading-relaxed text-[13.5px] text-slate-800 dark:text-slate-200 ${block.type === 'list' ? (block.subList ? 'pl-8' : 'pl-4') : ''}`}>
                     <HighlightedText text={block.text} query={query} />
                 </p>
             );
@@ -1884,12 +1884,28 @@
                     return false;
                 };
 
-                const filtered = section.blocks.filter(b => {
-                    if (b.type === 'paragraph' || b.type === 'heading' || b.type === 'list') {
-                        return !isBoilerplateLine(b.text);
-                    }
-                    return true;
-                });
+                const listMarkerRe = /^(?:[•·▪\-\*]|\d+[.)]|(?:x|ix|iv|v?i{1,3}|[a-z])[.)])\s+/i;
+                const subListMarkerRe = /^(?:x|ix|iv|v?i{1,3}|[a-z])\.\s+/i;
+
+                const filtered = section.blocks
+                    .filter(b => {
+                        if (b.type === 'paragraph' || b.type === 'heading' || b.type === 'list') {
+                            return !isBoilerplateLine(b.text);
+                        }
+                        return true;
+                    })
+                    .map(b => {
+                        if (b.type === 'paragraph' || b.type === 'list') {
+                            const txt = String(b.text || '').trim();
+                            if (listMarkerRe.test(txt)) {
+                                return { ...b, type: 'list', subList: subListMarkerRe.test(txt) };
+                            }
+                            if (b.type === 'list') {
+                                return { ...b, type: 'paragraph' };
+                            }
+                        }
+                        return b;
+                    });
 
                 const merged = [];
                 for (let i = 0; i < filtered.length; i++) {
@@ -1897,14 +1913,14 @@
                     const prev = merged.length > 0 ? merged[merged.length - 1] : null;
                     if (
                         prev &&
-                        prev.type === 'paragraph' &&
+                        (prev.type === 'paragraph' || prev.type === 'list') &&
                         curr.type === 'paragraph'
                     ) {
                         const pt = String(prev.text || '').trim();
                         const ct = String(curr.text || '').trim();
-                        const endsSentence = /[\.\:\;\!\?\"”\)]$/.test(pt) && !/^(?:[a-zà-ỹ]|\(|,|and\b|or\b|of\b|to\b|in\b|for\b|with\b|that\b|which\b|who\b|where\b|when\b|và\b|hoặc\b|của\b|tại\b|trong\b|về\b|theo\b|nhằm\b|để\b)/i.test(ct);
+                        const endsSentence = /[\.\:\;\!\?\"”]$/.test(pt) && !/^(?:[a-zà-ỹ]|\(|,|and\b|or\b|of\b|to\b|in\b|for\b|with\b|that\b|which\b|who\b|where\b|when\b|và\b|hoặc\b|của\b|tại\b|trong\b|về\b|theo\b|nhằm\b|để\b)/i.test(ct);
                         const startsLower = /^[a-zà-ỹ0-9,\)\.]/.test(ct) && !/^\d+\.\d+/.test(ct);
-                        if (!endsSentence || startsLower) {
+                        if (prev.type === 'list' ? (!/[\.\:\;\!\?]$/.test(pt) || startsLower) : (!endsSentence || startsLower)) {
                             merged[merged.length - 1] = {
                                 ...prev,
                                 text: `${pt} ${ct}`

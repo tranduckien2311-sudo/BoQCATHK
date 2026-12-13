@@ -305,7 +305,7 @@
     ['hỏng hóc cấu trúc chính', 'primary structural defect'],
     ['danh mục thiết bị tối thiểu', 'minimum equipment list', 'mel', 'mmel'],
     ['danh mục sai lệch cấu hình', 'configuration deviation list', 'cdl'],
-    ['nhật ký kỹ thuật', 'technical log', 'tech log', 'etlb', 'atlb', 'tlp', 'tlop'],
+    ['nhật ký kỹ thuật', 'technical log', 'technical logbook', 'tech log', 'techlog', 'tech-log', 'etlb', 'atlb', 'tlb', 'tlp', 'tlop'],
     ['kiểm tra không phá hủy', 'non-destructive testing', 'ndt'],
     ['yếu tố con người', 'human factors'],
     ['hệ thống quản lý an toàn', 'safety management system', 'sms'],
@@ -696,7 +696,7 @@
    'the a an and or of to in on for with by at from as is are be shall should may must will ' +
    'khi neu ve theo tai tu den sau truoc giua moi tat ca cac nao ai gi sao the nao bao nhieu ' +
    'toi ban minh chung ta ho no hay hoac cung da dang se bi duoc lam ra vao len xuong qua lai di ' +
-   'cach nen chon muon hoi biet ngon nha mai hom')
+   'cach nen chon muon hoi biet ngon nha mai hom dau nhi nhe ha vay chua roi giup xem tim viet')
     .split(' ').forEach(function (w) { STOPWORDS[w] = true; });
 
   /* ========================= Chuẩn hóa ========================= */
@@ -814,23 +814,23 @@
   function expandQuery(queryFold) {
     var q = foldText(queryFold);
     var out = [], seen = {};
-    function add(term, weight, expanded) {
+    function add(term, weight, expanded, origin) {
       if (!term || seen[term]) return;
       seen[term] = true;
-      out.push({ term: term, weight: weight, expanded: !!expanded });
+      out.push({ term: term, weight: weight, expanded: !!expanded, origin: origin || term });
     }
     // Cụm đồng nghĩa dài khớp trước (longest-match), rồi mới tới từ đơn.
     var phrases = Object.keys(SYNONYM_INDEX)
       .filter(function (p) { return p.indexOf(' ') !== -1 && phraseInText(p, q); })
       .sort(function (a, b) { return b.length - a.length; });
     phrases.forEach(function (p) {
-      add(p, 1.0, false);
-      SYNONYM_INDEX[p].forEach(function (syn) { add(syn, SYNONYM_WEIGHT, true); });
+      add(p, 1.0, false, p);
+      SYNONYM_INDEX[p].forEach(function (syn) { add(syn, SYNONYM_WEIGHT, true, p); });
     });
     contentTokens(q).forEach(function (tok) {
-      add(tok, 1.0, false);
+      add(tok, 1.0, false, tok);
       if (SYNONYM_INDEX[tok]) {
-        SYNONYM_INDEX[tok].forEach(function (syn) { add(syn, SYNONYM_WEIGHT, true); });
+        SYNONYM_INDEX[tok].forEach(function (syn) { add(syn, SYNONYM_WEIGHT, true, tok); });
       }
     });
     // Token 1 ký tự (vd "B" trong "CAT B", số mục đơn) không vào chỉ mục
@@ -1099,19 +1099,22 @@
       // Cụm nhiều từ: chấm qua từng token thành phần, cộng bonus cụm ở dưới.
       var tokens = contentTokens(et.term);
       if (!tokens.length) tokens = [et.term];
+      var isMultiSyn = et.expanded && tokens.length >= 2;
       tokens.forEach(function (tok) {
         var postings = state.index.get(tok);
         if (!postings) return;
         var w = idf(tok) * et.weight / tokens.length;
         postings.forEach(function (posting, chunkId) {
-          var c = candidates[chunkId] ||
-            (candidates[chunkId] = { score: 0, positionsByTerm: {}, matched: {} });
           var chunk = state.chunks[chunkId];
+          if (isMultiSyn && !phraseInText(et.term, chunk.fold)) return;
+          var c = candidates[chunkId] ||
+            (candidates[chunkId] = { score: 0, positionsByTerm: {}, matched: {}, matchedOrigins: {} });
           // BM25-lite: tf bão hòa + chuẩn hóa độ dài (chặn trang quá ngắn chiếm top).
           var lenRatio = Math.max(0.55, chunk.length / state.avgLen);
           var tfNorm = posting.tf / (posting.tf + 1.2 * (0.25 + 0.75 * lenRatio));
           c.score += w * (0.4 + tfNorm);
           c.positionsByTerm[tok] = posting.positions;
+          if (et.origin) c.matchedOrigins[et.origin] = true;
           if (!et.expanded) c.matched[tok] = true;
           else c.synMatched = (c.synMatched || 0) + 1;
         });
@@ -1122,10 +1125,24 @@
     var queryExactTokens = queryHasDiacritics
       ? contentTokens(String(query).toLowerCase()) : [];
 
+    var origTokList = contentTokens(queryFold);
+    var maxOrigIdf = 0;
+    origTokList.forEach(function (t) {
+      var v = idf(t);
+      if (v > maxOrigIdf) maxOrigIdf = v;
+    });
+    var coreOrigTokens = maxOrigIdf > 0
+      ? origTokList.filter(function (t) { return idf(t) >= maxOrigIdf * 0.72; })
+      : [];
+
     var scored = Object.keys(candidates).map(function (id) {
       var chunk = state.chunks[Number(id)];
       var c = candidates[id];
       var score = c.score;
+      if (coreOrigTokens.length && !targetIds[chunk.docId]) {
+        var hitCore = coreOrigTokens.some(function (t) { return c.matched[t] || c.matchedOrigins[t]; });
+        if (!hitCore) score *= 0.22;
+      }
       // Bonus cụm nguyên văn (gốc + mở rộng).
       expanded.forEach(function (et) {
         if (et.term.indexOf(' ') !== -1 && phraseInText(et.term, chunk.fold)) {

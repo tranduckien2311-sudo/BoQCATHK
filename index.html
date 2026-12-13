@@ -2243,6 +2243,7 @@
             const [homeDocsVersion, setHomeDocsVersion] = useState(0);
             const [manualsManifest, setManualsManifest] = useState(null);
             const [manualsPages, setManualsPages] = useState([]);
+            const [manualsViOverlay, setManualsViOverlay] = useState(null);
             const [manualsIndexLoading, setManualsIndexLoading] = useState(false);
             const [activeManualDoc, setActiveManualDoc] = useState(null);
             const [manualTocOpen, setManualTocOpen] = useState(false);
@@ -3296,8 +3297,12 @@
                             setManualsManifest(manifest);
                         }
 
-                        const idxData = await fetchJsonCached('./manuals_search_index.json');
+                        const [idxData, viOv] = await Promise.all([
+                            fetchJsonCached('./manuals_search_index.json'),
+                            fetchJsonCached('./manuals_vi_overlay.json').catch(() => null)
+                        ]);
                         if (cancelled) return;
+                        if (viOv) setManualsViOverlay(viOv);
                         const pages = (idxData && Array.isArray(idxData.pages)) ? idxData.pages : [];
                         for (let i = 0; i < pages.length; i++) {
                             pages[i]._f = foldVietnamese(pages[i].t);
@@ -3981,11 +3986,12 @@
                         ? `\n\nℹ️ *(Lưu ý: tệp đính kèm "${currentAttachment.name}" chưa được phân tích vì đang ở chế độ 0 API.)*`
                         : '';
                     if (typeof window !== 'undefined' && window.BoQCATHKAssistant) {
-                        const sig = `${(docs || []).length}:${homeDocsVersion}:${(manualsPages || []).length}`;
+                        const sig = `${(docs || []).length}:${homeDocsVersion}:${(manualsPages || []).length}:${manualsViOverlay ? 1 : 0}`;
                         if (assistantInitSigRef.current !== sig) {
                             window.BoQCATHKAssistant.init({
                                 GLOBAL_DOCS_STORE: typeof GLOBAL_DOCS_STORE !== 'undefined' ? GLOBAL_DOCS_STORE : {},
-                                manualsPages: manualsPages || []
+                                manualsPages: manualsPages || [],
+                                viOverlay: manualsViOverlay || null
                             });
                             assistantInitSigRef.current = sig;
                         }
@@ -4057,7 +4063,10 @@
                                 sections.push('📘 **Quy trình nội bộ:**\n' + res.manuals.map((h, i) => {
                                     const md = manualDocMap.get(h.docId);
                                     const mName = md ? (md.code || md.title) : h.docId;
-                                    return `${i + 1}. **[${mName} · ${h.sectionTitle || 'Tr.' + h.page} · Tr.${h.page}]**\n${h.snippet}`;
+                                    const secLabel = h.sectionTitleVi && h.sectionTitleVi !== h.sectionTitle
+                                        ? `${h.sectionTitle} (${h.sectionTitleVi})`
+                                        : (h.sectionTitle || 'Tr.' + h.page);
+                                    return `${i + 1}. **[${mName} · ${secLabel} · Tr.${h.page}]**\n${h.snippet}`;
                                 }).join('\n\n'));
                             }
                             replyText = `⚡ **Kết quả tra cứu tức thì (0 API · Cục bộ):**\n\n${sections.join('\n\n')}\n\n👇 Bấm thẻ bên dưới để mở đúng vị trí tài liệu:`;

@@ -856,7 +856,11 @@
   function addChunk(chunk) {
     chunk.id = state.chunks.length;
     chunk.fold = chunk.fold || foldText(chunk.text);
-    chunk.titleFold = foldText((chunk.code || '') + ' ' + (chunk.title || ''));
+    // Overlay tieng Viet (muse-4): chi vao chi muc/tieu de de tim kiem,
+    // chunk.text giu nguyen van goc de trich snippet/trich dan.
+    if (chunk.viText) chunk.fold += ' ' + foldText(chunk.viText);
+    chunk.titleFold = foldText((chunk.code || '') + ' ' + (chunk.title || '') +
+      ' ' + (chunk.titleVi || ''));
     var tokens = contentTokens(chunk.fold);
     chunk.length = Math.max(tokens.length, 1);
     var perTerm = {};
@@ -874,10 +878,11 @@
   }
 
   function buildIndex(a, b) {
-    var globalDocs = null, manualsPages = null;
+    var globalDocs = null, manualsPages = null, viOverlay = null;
     if (a && (a.GLOBAL_DOCS_STORE || a.legalDocs || a.manualsPages || a.manualPages)) {
       globalDocs = a.GLOBAL_DOCS_STORE || a.legalDocs || {};
       manualsPages = a.manualsPages || a.manualPages || [];
+      viOverlay = a.viOverlay || a.manualsViOverlay || null;
     } else {
       globalDocs = a || {};
       manualsPages = b || [];
@@ -901,11 +906,19 @@
       });
     });
 
+    var viDocs = (viOverlay && viOverlay.docs) || {};
     (manualsPages || []).forEach(function (pg) {
       if (!pg || (!pg.t && !pg.c)) return;
+      var viDoc = viDocs[pg.d] || {};
+      var viSec = (viDoc.sections || {})[pg.s] || {};
+      var viPageKw = (viDoc.pages || {})[String(pg.p)] || [];
+      var viKeywords = [].concat(viSec.keywords_vi || [], viPageKw);
       addChunk({
         docId: pg.d, group: 'manual', kind: 'page',
         itemId: pg.s || null, code: pg.s || '', title: pg.c || '',
+        titleVi: viSec.title_vi || '',
+        viKeywords: viKeywords,
+        viText: [viSec.title_vi || ''].concat(viKeywords).join(' '),
         text: pg.t || '', fold: pg._f || null,
         page: (pg.p != null ? pg.p : null), sectionId: pg.s || null
       });
@@ -1066,7 +1079,9 @@
     var hit = {
       docId: chunk.docId, group: chunk.group, kind: chunk.kind,
       itemId: chunk.itemId, code: chunk.code, title: chunk.title,
-      sectionTitle: chunk.title, sectionId: chunk.sectionId, page: chunk.page,
+      sectionTitle: chunk.title, sectionTitleVi: chunk.titleVi || '',
+      titleVi: chunk.titleVi || '', viKeywords: chunk.viKeywords || [],
+      sectionId: chunk.sectionId, page: chunk.page,
       score: Math.round(score * 1000) / 1000,
       snippet: snip.snippet, sentences: snip.sentences,
       citation: {

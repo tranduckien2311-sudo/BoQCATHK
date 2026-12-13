@@ -15,6 +15,7 @@
     <script>
         window.IS_ONLINE_CLIENT_MODE = true;
     </script>
+    <script src="./assistant_engine.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -2277,6 +2278,7 @@
             const chatEndRef = useRef(null);
             const aiFileInputRef = useRef(null);
             const lastAiCtxRef = useRef(null);
+            const assistantInitSigRef = useRef('');
 
             const [compareSelectModal, setCompareSelectModal] = useState(false);
             const [compareModalState, setCompareModalState] = useState({
@@ -3922,12 +3924,129 @@
                 const currentAttachment = aiAttachment;
                 setAiAttachment(null);
 
-                // Che do mac dinh 1 tang: Khong can API Key, tra cuu BM25 + trich xuat tuc thi
+                // Che do mac dinh 1 tang: dung BoQCATHKAssistant (assistant_engine.js) 0 API
                 if (!cleanKey) {
-                    const localRes = runLocalInstantAssistant(promptToSend);
                     const attachNote = currentAttachment
                         ? `\n\nℹ️ *(Lưu ý: tệp đính kèm "${currentAttachment.name}" chưa được phân tích vì đang ở chế độ 0 API.)*`
                         : '';
+                    if (typeof window !== 'undefined' && window.BoQCATHKAssistant) {
+                        const sig = `${(docs || []).length}:${homeDocsVersion}:${(manualsPages || []).length}`;
+                        if (assistantInitSigRef.current !== sig) {
+                            window.BoQCATHKAssistant.init({
+                                GLOBAL_DOCS_STORE: typeof GLOBAL_DOCS_STORE !== 'undefined' ? GLOBAL_DOCS_STORE : {},
+                                manualsPages: manualsPages || []
+                            });
+                            assistantInitSigRef.current = sig;
+                        }
+                        const res = window.BoQCATHKAssistant.search(promptToSend);
+                        const docNameMap = new Map((docs || []).map(d => [d.id, d.name]));
+                        const manualDocMap = new Map((manualsManifest?.documents || []).map(md => [md.id, md]));
+
+                        const toJumpHit = (h) => {
+                            if (h.group === 'manual') {
+                                const md = manualDocMap.get(h.docId);
+                                if (!md) return null;
+                                return {
+                                    type: 'manual_pdf',
+                                    docId: md.id,
+                                    docName: md.code || md.title,
+                                    id: h.sectionId || String(h.page || 1),
+                                    code: h.sectionTitle || h.title || `Trang ${h.page || 1}`,
+                                    title: md.title,
+                                    page: h.page || 1,
+                                    sectionId: h.sectionId || null,
+                                    manualDoc: md,
+                                    searchQuery: promptToSend.trim()
+                                };
+                            }
+                            return {
+                                type: h.kind === 'appendix' ? 'appendix' : 'article',
+                                docId: h.docId,
+                                docName: docNameMap.get(h.docId) || h.docId,
+                                id: h.itemId,
+                                code: h.code || h.itemId,
+                                title: h.title || '',
+                                searchQuery: promptToSend.trim()
+                            };
+                        };
+
+                        let replyText = '';
+                        const localHits = [];
+                        const seenJumpKeys = new Set();
+                        const pushHit = (h) => {
+                            const jh = toJumpHit(h);
+                            if (!jh) return;
+                            const k = `${jh.type}::${jh.docId}::${jh.id}::${jh.page || ''}`;
+                            if (!seenJumpKeys.has(k)) {
+                                seenJumpKeys.add(k);
+                                localHits.push(jh);
+                            }
+                        };
+
+                        if (!res.found) {
+                            replyText = `⚠️ Không tìm thấy đoạn nào đủ liên quan cho "${promptToSend.trim()}" trong dữ liệu hiện có.\nGợi ý: thử từ khóa ngắn hơn hoặc kèm mã/Điều (VD: "Điều 37", "ADD CAT B", "MOPM đánh giá nhà cung cấp").${(manualsPages || []).length === 0 ? '\n(Lưu ý: chỉ mục 39 quy trình đang nạp hoặc chưa tải xong.)' : ''}`;
+                        } else {
+                            const sections = [];
+                            if (res.directHits && res.directHits.length > 0) {
+                                res.directHits.forEach(pushHit);
+                                sections.push('🎯 **Khớp trực tiếp:**\n' + res.directHits.slice(0, 2).map((h, i) => {
+                                    const label = h.group === 'manual' ? `${manualDocMap.get(h.docId)?.code || manualDocMap.get(h.docId)?.title || h.docId} · ${h.sectionTitle || 'Tr.' + h.page}` : `${docNameMap.get(h.docId) || h.docId} · ${h.code}${h.title ? ' — ' + h.title : ''}`;
+                                    return `${i + 1}. **[${label}]**\n${h.snippet}`;
+                                }).join('\n\n'));
+                            }
+                            if (res.legal && res.legal.length > 0) {
+                                res.legal.forEach(pushHit);
+                                sections.push('📜 **Căn cứ Pháp quy:**\n' + res.legal.map((h, i) => {
+                                    const dName = docNameMap.get(h.docId) || h.docId;
+                                    return `${i + 1}. **[${dName} · ${h.code}${h.title ? ' — ' + h.title : ''}]**\n${h.snippet}`;
+                                }).join('\n\n'));
+                            }
+                            if (res.manuals && res.manuals.length > 0) {
+                                res.manuals.forEach(pushHit);
+                                sections.push('📘 **Quy trình nội bộ:**\n' + res.manuals.map((h, i) => {
+                                    const md = manualDocMap.get(h.docId);
+                                    const mName = md ? (md.code || md.title) : h.docId;
+                                    return `${i + 1}. **[${mName} · ${h.sectionTitle || 'Tr.' + h.page} · Tr.${h.page}]**\n${h.snippet}`;
+                                }).join('\n\n'));
+                            }
+                            replyText = `⚡ **Kết quả tra cứu tức thì (0 API · Cục bộ):**\n\n${sections.join('\n\n')}\n\n👇 Bấm thẻ bên dưới để mở đúng vị trí tài liệu:`;
+                        }
+
+                        const msgId = `local_${Date.now()}_${res.queryToken}`;
+                        const willCheckTables = Boolean(res.found && res.manuals && res.manuals.length > 0);
+                        setAiMessages(prev => [
+                            ...prev,
+                            {
+                                id: msgId,
+                                role: 'model',
+                                text: replyText + attachNote,
+                                localHits,
+                                tablesLoading: willCheckTables,
+                                extractedTables: [],
+                                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                            }
+                        ]);
+
+                        if (willCheckTables && window.BoQCATHKAssistant.extractTablesSecondPass) {
+                            window.BoQCATHKAssistant.extractTablesSecondPass(
+                                promptToSend,
+                                res.manuals,
+                                loadManualRich,
+                                { queryToken: res.queryToken }
+                            ).then((tRes) => {
+                                setAiMessages(prev => prev.map(m => {
+                                    if (m.id !== msgId) return m;
+                                    if (!tRes || tRes.stale) return { ...m, tablesLoading: false };
+                                    return { ...m, tablesLoading: false, extractedTables: tRes.tables || [] };
+                                }));
+                            }).catch(() => {
+                                setAiMessages(prev => prev.map(m => m.id === msgId ? { ...m, tablesLoading: false } : m));
+                            });
+                        }
+                        return;
+                    }
+
+                    const localRes = runLocalInstantAssistant(promptToSend);
                     setAiMessages(prev => [
                         ...prev,
                         {
@@ -7952,6 +8071,49 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                         </div>
                                                     )}
                                                     <div className="whitespace-pre-line leading-relaxed text-[12px] break-words">{renderAiFormattedText(msg.text)}</div>
+
+                                                    {msg.tablesLoading && (
+                                                        <div className="mt-2 text-[10px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                                            <span className="animate-spin">⏳</span>
+                                                            <span>Đang kiểm tra bảng biểu liên quan...</span>
+                                                        </div>
+                                                    )}
+
+                                                    {Array.isArray(msg.extractedTables) && msg.extractedTables.length > 0 && (
+                                                        <div className="mt-2.5 pt-2 border-t border-slate-200 dark:border-slate-700 space-y-2">
+                                                            <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
+                                                                <span>📊</span>
+                                                                <span>Bảng biểu liên quan:</span>
+                                                            </div>
+                                                            {msg.extractedTables.map((tb, tIdx) => (
+                                                                <div key={tIdx} className="rounded-lg border border-slate-200 dark:border-slate-700 overflow-x-auto bg-slate-50 dark:bg-slate-900/60">
+                                                                    <div className="px-2 py-1 text-[10px] font-bold text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80">
+                                                                        {tb.sectionTitle || tb.docId} (Tr.{tb.page})
+                                                                    </div>
+                                                                    <table className="w-full text-[10px] border-collapse">
+                                                                        {Array.isArray(tb.header) && tb.header.length > 0 && (
+                                                                            <thead>
+                                                                                <tr className="bg-slate-100/80 dark:bg-slate-800/60">
+                                                                                    {tb.header.map((c, ci) => (
+                                                                                        <th key={ci} className="px-2 py-1 text-left font-bold border-b border-slate-200 dark:border-slate-700 whitespace-nowrap">{c}</th>
+                                                                                    ))}
+                                                                                </tr>
+                                                                            </thead>
+                                                                        )}
+                                                                        <tbody>
+                                                                            {(tb.rows || []).map((r, ri) => (
+                                                                                <tr key={ri} className="border-b last:border-b-0 border-slate-200/70 dark:border-slate-700/70">
+                                                                                    {r.map((cell, ci) => (
+                                                                                        <td key={ci} className="px-2 py-1 align-top">{cell}</td>
+                                                                                    ))}
+                                                                                </tr>
+                                                                            ))}
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    )}
 
                                                     {Array.isArray(msg.localHits) && msg.localHits.length > 0 && (
                                                         <div className="mt-2.5 pt-2 border-t border-slate-200 dark:border-slate-700 space-y-1.5">

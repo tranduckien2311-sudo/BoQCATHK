@@ -300,8 +300,8 @@
                 if (roman) {
                     pdfUrl = `https://raw.githubusercontent.com/tranduckien2311-sudo/BoQCATHK/main/PhuLuc/PhuLucBoQCHK/Pdf/BoQCATHK_PHU%20LUC_${roman}.pdf`;
                     pdfName = `BoQCATHK_PHU LUC_${roman}.pdf`;
-                    wordUrl = `https://raw.githubusercontent.com/tranduckien2311-sudo/BoQCATHK/main/PhuLuc/PhuLucBoQCHK/Word/BoQCATHK_Phu%20Luc_Phu_luc_${roman}.docx`;
-                    wordName = `BoQCATHK_Phu Luc_Phu_luc_${roman}.docx`;
+                    wordUrl = `https://raw.githubusercontent.com/tranduckien2311-sudo/BoQCATHK/main/PhuLuc/PhuLucBoQCHK/Word/BoQCATHK_Phu%20Luc_Phu_luc_${dec}.docx`;
+                    wordName = `BoQCATHK_Phu Luc_Phu_luc_${dec}.docx`;
                 }
             }
 
@@ -356,23 +356,44 @@
         const findMatchingAppendix = (appendicesMap, targetCode) => {
             if (!appendicesMap || !targetCode) return null;
             const allApps = Object.values(appendicesMap);
+            const rawStr = String(targetCode || '').trim().toLowerCase();
+            const wantMau = /^(?:mẫu|mau)\b/i.test(rawStr);
+            const wantPhuLuc = /^(?:phụ\s*lục|phu\s*luc|appendix|attachment)\b/i.test(rawStr);
             const cleanTarget = normalizeCodeForMatch(targetCode);
             const noZeroTarget = cleanTarget.replace(/^0+(\d)/, '$1');
             const targetDec = /^\d+$/.test(noZeroTarget) ? parseInt(noZeroTarget, 10) : romanToDecimal(cleanTarget);
             const targetRoman = targetDec > 0 ? decimalToRoman(targetDec).toLowerCase() : '';
 
-            return allApps.find(app => {
+            const kindCompatible = (app) => {
+                const label = `${app.code || ''} ${app.id || ''}`.toLowerCase();
+                const isMau = /\b(?:mẫu|mau)\b/i.test(label);
+                const isPhuLuc = /\b(?:phụ\s*lục|phu\s*luc|appendix)\b/i.test(label);
+                if (wantMau && isPhuLuc && !isMau) return false;
+                if (wantPhuLuc && isMau && !isPhuLuc) return false;
+                return true;
+            };
+
+            const exact = allApps.find(app => {
+                if (!kindCompatible(app)) return false;
                 const appId = String(app.id || '').toLowerCase().trim();
                 const appCode = normalizeCodeForMatch(app.code || '');
                 const appNoZero = appCode.replace(/^0+(\d)/, '$1');
-                if (appId === cleanTarget || appCode === cleanTarget || appNoZero === noZeroTarget) return true;
-                if (targetDec > 0) {
+                return appId === cleanTarget || appCode === cleanTarget || appNoZero === noZeroTarget;
+            });
+            if (exact) return exact;
+
+            if (targetDec > 0) {
+                return allApps.find(app => {
+                    if (!kindCompatible(app)) return false;
+                    const appCode = normalizeCodeForMatch(app.code || '');
+                    const appNoZero = appCode.replace(/^0+(\d)/, '$1');
                     const appDec = /^\d+$/.test(appNoZero) ? parseInt(appNoZero, 10) : romanToDecimal(appCode);
                     if (appDec > 0 && appDec === targetDec) return true;
                     if (targetRoman && appCode === targetRoman) return true;
-                }
-                return false;
-            }) || null;
+                    return false;
+                }) || null;
+            }
+            return null;
         };
 
         const findMatchingArticle = (articlesMap, targetCode) => {
@@ -1688,18 +1709,29 @@
         }
 
         async function loadManualRich(docId) {
-            if (richMemoryCache.has(docId)) return richMemoryCache.get(docId);
+            const ver = (typeof window !== 'undefined' && window.__MANUALS_VERSION__) || '';
+            const mem = richMemoryCache.get(docId);
+            if (mem && (!ver || mem._ver === ver)) return mem;
             const cached = await richIdb('readonly', (s) => s.get(docId));
-            if (cached) {
+            if (cached && (!ver || cached._ver === ver)) {
                 richMemoryCache.set(docId, cached);
                 return cached;
             }
-            const res = await fetch(`./manuals_data/${encodeURIComponent(docId)}.json`);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
-            richMemoryCache.set(docId, data);
-            richIdb('readwrite', (s) => s.put(data, docId));
-            return data;
+            try {
+                const res = await fetch(`./manuals_data/${encodeURIComponent(docId)}.json`, { cache: 'no-cache' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                if (ver) data._ver = ver;
+                richMemoryCache.set(docId, data);
+                richIdb('readwrite', (s) => s.put(data, docId));
+                return data;
+            } catch (err) {
+                if (cached) {
+                    richMemoryCache.set(docId, cached);
+                    return cached;
+                }
+                throw err;
+            }
         }
 
         function HighlightedText({ text, query }) {
@@ -2238,12 +2270,13 @@
             const [aiMessages, setAiMessages] = useState([
                 {
                     role: 'model',
-                    text: 'Xin chào! Tôi là Trợ lý Pháp chế An toàn Hàng không. Tôi có thể tra cứu toàn văn tài liệu PDF/Word phụ lục, phân tích và trích dẫn các Điều khoản, Mục và Biểu mẫu căn cứ pháp lý chính xác cho bạn.',
+                    text: 'Xin chào! Tôi là Trợ lý Tra cứu Tức thì (hoạt động 0 API, tra cứu cục bộ).\nBạn có thể hỏi theo Điều/Mục (VD: "Điều 37", "LMM 2.5", "Mẫu 06A") hoặc hỏi nghiệp vụ (VD: "thời hạn khắc phục ADD", "giấy chứng nhận loại") để nhận trích dẫn và nhảy thẳng tới tài liệu gốc.',
                     time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
                 }
             ]);
             const chatEndRef = useRef(null);
             const aiFileInputRef = useRef(null);
+            const lastAiCtxRef = useRef(null);
 
             const [compareSelectModal, setCompareSelectModal] = useState(false);
             const [compareModalState, setCompareModalState] = useState({
@@ -3184,18 +3217,25 @@
                     try {
                         const cache = (typeof caches !== 'undefined') ? await caches.open(PDF_CACHE_NAME).catch(() => null) : null;
                         const fetchJsonCached = async (url) => {
-                            if (cache) {
-                                const hit = await cache.match(url);
-                                if (hit) return await hit.json();
+                            try {
+                                const res = await fetch(url, { cache: 'no-cache' });
+                                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                                if (cache) await cache.put(url, res.clone()).catch(() => {});
+                                return await res.json();
+                            } catch (netErr) {
+                                if (cache) {
+                                    const hit = await cache.match(url);
+                                    if (hit) return await hit.json();
+                                }
+                                throw netErr;
                             }
-                            const res = await fetch(url);
-                            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                            if (cache) await cache.put(url, res.clone()).catch(() => {});
-                            return await res.json();
                         };
 
                         const manifest = await fetchJsonCached('./manuals_manifest.json');
                         if (cancelled) return;
+                        if (manifest && manifest.generated_at && typeof window !== 'undefined') {
+                            window.__MANUALS_VERSION__ = manifest.generated_at;
+                        }
                         if (manifest && Array.isArray(manifest.documents)) {
                             manifest.documents.forEach(d => {
                                 d._f = foldVietnamese(`${d.code || ''} ${d.title || ''}`);
@@ -3388,7 +3428,7 @@
                         ...item.manualDoc,
                         initialPage: item.page || 1,
                         initialSectionId: item.sectionId || null,
-                        initialSearchQuery: homeSearchQuery.trim()
+                        initialSearchQuery: (item.searchQuery !== undefined ? item.searchQuery : homeSearchQuery).trim()
                     });
                     setTab('manual_rich');
                     notify(`📖 Mở "${item.manualDoc.title}" tại trang ${item.page || 1}`);
@@ -3523,16 +3563,352 @@
                 }
             };
 
+            const AVIATION_SYNONYM_GROUPS = [
+                ['add', 'acceptable deferred defect', 'hong hoc tri hoan', 'tri hoan khac phuc'],
+                ['mel', 'minimum equipment list', 'danh muc thiet bi toi thieu'],
+                ['cdl', 'configuration deviation list'],
+                ['amo', 'approved maintenance organization', 'to chuc bao duong'],
+                ['aoc', 'air operator certificate', 'nguoi khai thac tau bay'],
+                ['camo', 'came', 'continuing airworthiness', 'duy tri du dieu kien bay'],
+                ['coa', 'arc', 'certificate of airworthiness', 'giay chung nhan du dieu kien bay'],
+                ['tc', 'stc', 'type certificate', 'giay chung nhan loai'],
+                ['crs', 'certificate of release to service', 'xac nhan hoan thanh bao duong'],
+                ['ndt', 'non destructive testing', 'kiem tra khong pha huy'],
+                ['sms', 'safety management system', 'he thong quan ly an toan'],
+                ['tlop', 'tlp', 'atlb', 'etlb', 'technical log', 'nhat ky ky thuat'],
+                ['thoi han', 'bao lau', 'may ngay', 'han dinh', 'interval', 'limit', 'due date']
+            ];
+
+            const LOCAL_STOP_WORDS = new Set([
+                'la', 'gi', 'nhu', 'the', 'nao', 'co', 'duoc', 'khong', 'cua', 'cho', 've', 'trong',
+                'va', 'hay', 'hoac', 'toi', 'muon', 'hoi', 'biet', 'tim', 'tra', 'cuu', 'nhung', 'cac',
+                'nay', 'do', 'khi', 'sau', 'truoc', 'theo', 'voi', 'tai', 'tu', 'den', 'bi', 'ma', 'thi',
+                'sao', 'the', 'is', 'are', 'what', 'how', 'for', 'of', 'to', 'in', 'and', 'or', 'a', 'an', 'on'
+            ]);
+
+            const renderAiFormattedText = (text) => {
+                const raw = String(text || '');
+                const parts = raw.split(/(\*\*[^*\n]+\*\*)/g);
+                return parts.map((part, i) => {
+                    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+                        return <strong key={i} className="font-bold text-slate-900 dark:text-white">{part.slice(2, -2)}</strong>;
+                    }
+                    return <React.Fragment key={i}>{part}</React.Fragment>;
+                });
+            };
+
+            const extractKeySentences = (rawText, queryTokens, synTokens) => {
+                const clean = String(rawText || '').replace(/\s+/g, ' ').trim();
+                if (!clean) return '';
+                const rawSentences = clean.split(/(?<=[.!?;])\s+|\n+/).map(s => s.trim()).filter(s => s.length >= 18);
+                if (rawSentences.length === 0) return clean.slice(0, 260) + (clean.length > 260 ? '...' : '');
+                const scored = rawSentences.map((s, idx) => {
+                    const sf = foldVietnamese(s);
+                    let sc = 0;
+                    for (const t of queryTokens) {
+                        if (sf.includes(t)) sc += 3 + Math.min(3, t.length * 0.3);
+                    }
+                    for (const st of synTokens) {
+                        if (sf.includes(st)) sc += 1.5;
+                    }
+                    if (/\b\d+\s*(?:ngay|gio|thang|nam|days?|hours?|months?|years?|%)\b/i.test(sf)) sc += 2.2;
+                    if (/\b(?:phai|bao dam|khong duoc|bat buoc|chiu trach nhiem|tru|ngoai tru|khong ap dung|shall|must|required|within|unless|except)\b/i.test(sf)) sc += 1.3;
+                    if (idx === 0) sc += 0.4;
+                    return { s, sc, idx };
+                });
+                scored.sort((a, b) => b.sc - a.sc || a.idx - b.idx);
+                const picked = scored.slice(0, 2).sort((a, b) => a.idx - b.idx);
+                const joined = picked.length === 2 && picked[1].idx - picked[0].idx > 1
+                    ? `${picked[0].s} [...] ${picked[1].s}`
+                    : picked.map(x => x.s).join(' ');
+                return joined.length > 360 ? joined.slice(0, 357) + '...' : joined;
+            };
+
+            const summarizeLocalSection = (title, rawText) => {
+                const clean = String(rawText || '').replace(/\s+/g, ' ').trim();
+                if (!clean) return `Chưa có nội dung văn bản cho "${title}".`;
+                const sentences = clean.split(/(?<=[.!?;])\s+|\n+/).map(s => s.trim()).filter(s => s.length >= 20);
+                const exRe = /\b(?:tru|ngoai tru|khong ap dung|mien tru|unless|except|not applicable|exempt)\b/i;
+                const scored = sentences.map((s, idx) => {
+                    const sf = foldVietnamese(s);
+                    let sc = 0;
+                    if (/\b\d+\s*(?:ngay|gio|thang|nam|days?|hours?|months?|years?|%)\b/i.test(sf)) sc += 3.5;
+                    if (/\b(?:phai|bao dam|khong duoc|bat buoc|chiu trach nhiem|dieu kien|shall|must|required|responsible|within)\b/i.test(sf)) sc += 2.5;
+                    if (exRe.test(sf)) sc += 2.8;
+                    if (idx < 3) sc += 1.0;
+                    return { s, sc, idx, isEx: exRe.test(sf) };
+                });
+                scored.sort((a, b) => b.sc - a.sc || a.idx - b.idx);
+                const picked = scored.slice(0, 5);
+                const bestEx = scored.find(x => x.isEx && !picked.includes(x));
+                if (bestEx) picked[picked.length - 1] = bestEx;
+                const top = picked.sort((a, b) => a.idx - b.idx).map(x => `• ${x.s}`);
+                return `📌 **Tóm tắt điểm trọng tâm — ${title}** *(Trích xuất 0 API)*:\n\n${top.join('\n')}`;
+            };
+
+            const hasWordBoundary = (haystack, term) => {
+                if (!haystack || !term) return false;
+                const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                return new RegExp(`(?:^|[^a-z0-9])${esc}(?:$|[^a-z0-9])`).test(haystack);
+            };
+
+            const runLocalInstantAssistant = (rawQuery) => {
+                const qTrim = String(rawQuery || '').trim();
+                const qFold = foldVietnamese(qTrim);
+                const rawTokens = qFold.split(/[^a-z0-9.\-]+/).filter(t => t.length >= 2 && !LOCAL_STOP_WORDS.has(t));
+                const synTokens = [];
+                for (const grp of AVIATION_SYNONYM_GROUPS) {
+                    if (grp.some(g => hasWordBoundary(qFold, g))) {
+                        for (const g of grp) {
+                            if (!hasWordBoundary(qFold, g)) synTokens.push(g);
+                        }
+                    }
+                }
+
+                const artMatch = qFold.match(/\bdieu\s+(\d+[a-z]?)\b/);
+                const appMatch = qFold.match(/\b(mau|phu\s*luc)\s*(?:so\s*)?([ivx0-9]+[a-z]?)\b/);
+                const secMatch = qFold.match(/\b(\d+\.\d+(?:\.\d+)?)\b/);
+                const isFollowUp = /^(?:khoan|muc|vay|the|con|cho|hoi\s*them|chi\s*tiet)\b/.test(qFold) && rawTokens.length <= 5;
+
+                // Tinh IDF tu tap tai lieu hien co de uu tien tu chuyen nganh hiem
+                const dfMap = new Map();
+                const docEntries = [];
+                for (const d of (docs || [])) {
+                    const dd = (typeof GLOBAL_DOCS_STORE !== 'undefined' && GLOBAL_DOCS_STORE[d.id])
+                        ? GLOBAL_DOCS_STORE[d.id]
+                        : ((d.id === activeDocId && docData) ? docData : null);
+                    if (dd) docEntries.push({ d, dd });
+                }
+                const totalItems = Math.max(1, docEntries.reduce((acc, e) => acc + Object.keys(e.dd.articles || {}).length, 0) + (manualsPages ? manualsPages.length : 0));
+                for (const t of rawTokens) {
+                    let df = 0;
+                    for (const { dd } of docEntries) {
+                        for (const a of Object.values(dd.articles || {})) {
+                            if (foldVietnamese(a.plainText || '').includes(t)) df++;
+                        }
+                    }
+                    if (manualsPages) {
+                        for (let i = 0; i < manualsPages.length; i++) {
+                            if ((manualsPages[i]._f || '').includes(t)) df++;
+                        }
+                    }
+                    dfMap.set(t, Math.log(1 + totalItems / (1 + df)));
+                }
+
+                // Xac dinh xem cau hoi co chi dich danh van ban phap quy nao khong
+                const docSpecificMatches = docEntries.filter(({ d }) => {
+                    const nf = foldVietnamese(d.name || '');
+                    const nums = nf.match(/\b\d{2,4}\b/g) || [];
+                    return nums.some(num => hasWordBoundary(qFold, num)) || (nf.includes('boqcathk') && qFold.includes('bo qcathk'));
+                });
+                const explicitDocIds = new Set(docSpecificMatches.map(x => x.d.id));
+
+                const candidates = [];
+
+                // 1. Tim trong tat ca van ban Phap quy (GLOBAL_DOCS_STORE)
+                for (const { d, dd } of docEntries) {
+                    if (explicitDocIds.size > 0 && !explicitDocIds.has(d.id)) continue;
+                    const docNameFold = foldVietnamese(d.name || '');
+                    const docMentioned = explicitDocIds.has(d.id) || docNameFold.split(/[^a-z0-9]+/).some(w => w.length >= 4 && hasWordBoundary(qFold, w));
+
+                    for (const a of Object.values(dd.articles || {})) {
+                        const codeFold = foldVietnamese(a.code || '');
+                        const titleFold = foldVietnamese(a.title || '');
+                        const bodyFold = foldVietnamese(a.plainText || '');
+                        const normLen = 1 / (1 + 0.12 * Math.log1p((bodyFold.length || 1) / 600));
+                        let sc = 0;
+                        let tokenHits = 0;
+                        let synHits = 0;
+                        let structuralHit = false;
+
+                        if (artMatch && (codeFold === `dieu ${artMatch[1]}` || String(a.id).toLowerCase() === artMatch[1])) {
+                            sc += 32;
+                            structuralHit = true;
+                        }
+                        if (qFold.length >= 4 && (titleFold.includes(qFold) || bodyFold.includes(qFold))) { sc += 7; tokenHits++; }
+                        for (const t of rawTokens) {
+                            const idf = dfMap.get(t) || 1;
+                            if (titleFold.includes(t) || codeFold.includes(t)) { sc += 2.2 * idf; tokenHits++; }
+                            if (bodyFold.includes(t)) {
+                                const cnt = bodyFold.split(t).length - 1;
+                                sc += 1.4 * idf * (cnt / (cnt + 1.2)) * normLen;
+                                tokenHits++;
+                            }
+                        }
+                        for (const st of synTokens) {
+                            if (hasWordBoundary(titleFold, st)) { sc += 2.2; synHits++; }
+                            if (hasWordBoundary(bodyFold, st)) { sc += 1.3 * normLen; synHits++; }
+                        }
+                        if (tokenHits > 0 || synHits > 0 || structuralHit) {
+                            if (docMentioned) sc += 4;
+                            if (isFollowUp && lastAiCtxRef.current?.docId === d.id) sc += 5;
+                        }
+                        if (sc >= 3.0 || structuralHit) {
+                            candidates.push({
+                                score: sc,
+                                structuralHit,
+                                type: 'article',
+                                docId: d.id,
+                                docName: d.name,
+                                id: a.id,
+                                code: a.code || `Điều ${a.id}`,
+                                title: a.title || '',
+                                searchQuery: qTrim,
+                                snippet: extractKeySentences(a.plainText, rawTokens, synTokens)
+                            });
+                        }
+                    }
+
+                    for (const app of Object.values(dd.appendices || {})) {
+                        const codeFold = foldVietnamese(app.code || '');
+                        const idFold = foldVietnamese(app.id || '');
+                        const titleFold = foldVietnamese(app.title || '');
+                        const bodyFold = foldVietnamese(app.plainText || '');
+                        let sc = 0;
+                        let tokenHits = 0;
+                        let synHits = 0;
+                        let structuralHit = false;
+
+                        if (appMatch) {
+                            const askMau = appMatch[1].startsWith('mau');
+                            const askCode = appMatch[2].replace(/^0+(\d)/, '$1');
+                            const appCodeClean = normalizeCodeForMatch(codeFold).replace(/^0+(\d)/, '$1');
+                            const appIdClean = normalizeCodeForMatch(idFold).replace(/^0+(\d)/, '$1');
+                            const isAppMau = /\bmau\b/.test(codeFold) || /\bmau\b/.test(idFold);
+                            const isAppPhuLuc = /\bphu\s*luc\b/.test(codeFold);
+                            const kindOk = !(askMau && isAppPhuLuc && !isAppMau) && !(!askMau && isAppMau && !isAppPhuLuc);
+                            if (kindOk && (appCodeClean === askCode || appIdClean === askCode || hasWordBoundary(titleFold, `${appMatch[1]} ${appMatch[2]}`))) {
+                                sc += 30;
+                                structuralHit = true;
+                            }
+                        }
+                        for (const t of rawTokens) {
+                            const idf = dfMap.get(t) || 1;
+                            if (hasWordBoundary(titleFold, t) || codeFold === t) { sc += 2.2 * idf; tokenHits++; }
+                            if (bodyFold.includes(t)) { sc += 1.2 * idf; tokenHits++; }
+                        }
+                        for (const st of synTokens) {
+                            if (hasWordBoundary(titleFold, st) || hasWordBoundary(bodyFold, st)) { sc += 1.2; synHits++; }
+                        }
+                        if ((tokenHits > 0 || synHits > 0 || structuralHit) && docMentioned) sc += 4;
+                        if (sc >= 3.0 || structuralHit) {
+                            candidates.push({
+                                score: sc,
+                                structuralHit,
+                                type: 'appendix',
+                                docId: d.id,
+                                docName: d.name,
+                                id: app.id,
+                                code: app.code || app.id,
+                                title: app.title || '',
+                                searchQuery: qTrim,
+                                snippet: extractKeySentences(app.plainText || app.title, rawTokens, synTokens)
+                            });
+                        }
+                    }
+                }
+
+                // 2. Tim trong 39 Quy trinh (manualsPages)
+                if (explicitDocIds.size === 0 && manualsManifest && Array.isArray(manualsManifest.documents) && Array.isArray(manualsPages) && manualsPages.length > 0) {
+                    const docMap = new Map();
+                    for (const md of manualsManifest.documents) docMap.set(md.id, md);
+                    const bestBySection = new Map();
+
+                    for (let i = 0; i < manualsPages.length; i++) {
+                        const p = manualsPages[i];
+                        const md = docMap.get(p.d);
+                        if (!md) continue;
+                        const textFold = p._f || '';
+                        const chapFold = foldVietnamese(p.c || '');
+                        const docFold = md._f || foldVietnamese(`${md.code || ''} ${md.title || ''}`);
+                        const docCodeFold = foldVietnamese(md.code || '');
+                        const normLen = 1 / (1 + 0.12 * Math.log1p((textFold.length || 1) / 800));
+
+                        let sc = 0;
+                        let tokenHits = 0;
+                        let synHits = 0;
+                        let structuralHit = false;
+                        if (docCodeFold && hasWordBoundary(qFold, docCodeFold)) { sc += 10; structuralHit = true; }
+                        if (secMatch && hasWordBoundary(chapFold, secMatch[1])) { sc += 18; structuralHit = true; }
+                        if (qFold.length >= 4 && textFold.includes(qFold)) { sc += 6.5; tokenHits++; }
+
+                        for (const t of rawTokens) {
+                            const idf = dfMap.get(t) || 1;
+                            if (chapFold.includes(t) || docFold.includes(t)) { sc += 2.0 * idf; tokenHits++; }
+                            if (textFold.includes(t)) {
+                                const cnt = textFold.split(t).length - 1;
+                                sc += 1.4 * idf * (cnt / (cnt + 1.2)) * normLen;
+                                tokenHits++;
+                            }
+                        }
+                        for (const st of synTokens) {
+                            if (hasWordBoundary(chapFold, st)) { sc += 2.2; synHits++; }
+                            if (hasWordBoundary(textFold, st)) { sc += 1.3 * normLen; synHits++; }
+                        }
+                        if ((tokenHits > 0 || synHits > 0 || structuralHit) && isFollowUp && lastAiCtxRef.current?.manualId === md.id) {
+                            sc += 5;
+                        }
+
+                        if ((sc >= 3.0 || structuralHit) && (tokenHits > 0 || synHits > 0 || structuralHit)) {
+                            const key = `${p.d}::${p.s || p.c || p.p}`;
+                            const prev = bestBySection.get(key);
+                            if (!prev || sc > prev.score) {
+                                bestBySection.set(key, {
+                                    score: sc,
+                                    structuralHit,
+                                    type: 'manual_pdf',
+                                    docId: md.id,
+                                    docName: md.code || md.title,
+                                    id: p.s || String(p.p),
+                                    code: p.c || `Trang ${p.p}`,
+                                    title: md.title,
+                                    page: p.p,
+                                    sectionId: p.s || null,
+                                    manualDoc: md,
+                                    searchQuery: qTrim,
+                                    snippet: extractKeySentences(p.t, rawTokens, synTokens)
+                                });
+                            }
+                        }
+                    }
+                    for (const item of bestBySection.values()) candidates.push(item);
+                }
+
+                candidates.sort((a, b) => b.score - a.score);
+                const top = candidates.slice(0, 4);
+
+                if (top.length === 0) {
+                    return {
+                        text: `⚠️ Không tìm thấy đoạn nào đủ liên quan cho "${qTrim}" trong dữ liệu hiện có.\nGợi ý: thử từ khóa ngắn hơn hoặc kèm mã/Điều (VD: "Điều 37", "ADD", "LMM 2.5", "giấy chứng nhận loại").${manualsPages.length === 0 ? '\n(Lưu ý: chỉ mục 39 quy trình đang nạp hoặc chưa tải xong.)' : ''}`,
+                        localHits: []
+                    };
+                }
+
+                const first = top[0];
+                lastAiCtxRef.current = {
+                    docId: first.type !== 'manual_pdf' ? first.docId : null,
+                    manualId: first.type === 'manual_pdf' ? first.docId : null,
+                    label: first.docName
+                };
+
+                const lines = top.map((h, i) => {
+                    const loc = h.type === 'manual_pdf'
+                        ? `[${h.docName} · ${h.code} · Tr.${h.page}]`
+                        : `[${h.docName} · ${h.code}${h.title ? ' — ' + h.title : ''}]`;
+                    return `${i + 1}. **${loc}**\n${h.snippet}`;
+                });
+
+                return {
+                    text: `⚡ **Kết quả tra cứu tức thì (0 API · Cục bộ):**\n\n${lines.join('\n\n')}\n\n👇 Bấm thẻ bên dưới để mở đúng vị trí tài liệu:`,
+                    localHits: top
+                };
+            };
+
             const handleSendAiMessage = async (overridePrompt = null) => {
                 const promptToSend = overridePrompt || aiInput;
                 if (!promptToSend || !promptToSend.trim()) return;
 
                 let cleanKey = (aiApiKey || '').trim();
-                if (!cleanKey) {
-                    setShowKeySetting(true);
-                    notify("⚠️ Vui lòng nhập Gemini API Key để trò chuyện với Trợ lý AI!");
-                    return;
-                }
 
                 const userMsg = {
                     role: 'user',
@@ -3545,6 +3921,25 @@
                 if (!overridePrompt) setAiInput('');
                 const currentAttachment = aiAttachment;
                 setAiAttachment(null);
+
+                // Che do mac dinh 1 tang: Khong can API Key, tra cuu BM25 + trich xuat tuc thi
+                if (!cleanKey) {
+                    const localRes = runLocalInstantAssistant(promptToSend);
+                    const attachNote = currentAttachment
+                        ? `\n\nℹ️ *(Lưu ý: tệp đính kèm "${currentAttachment.name}" chưa được phân tích vì đang ở chế độ 0 API.)*`
+                        : '';
+                    setAiMessages(prev => [
+                        ...prev,
+                        {
+                            role: 'model',
+                            text: localRes.text + attachNote,
+                            localHits: localRes.localHits,
+                            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                        }
+                    ]);
+                    return;
+                }
+
                 setAiLoading(true);
 
                 try {
@@ -3662,6 +4057,15 @@ ${contextAppendices}`;
             const askAiAboutArticle = (art) => {
                 if (!art) return;
                 setAiOpen(true);
+                if (!(aiApiKey || '').trim()) {
+                    const label = `[${art.code || 'Điều/Mục ' + art.id}] ${art.title}`;
+                    setAiMessages(prev => [
+                        ...prev,
+                        { role: 'user', text: `Tóm tắt điểm chính của ${label}`, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) },
+                        { role: 'model', text: summarizeLocalSection(label, art.plainText), time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }
+                    ]);
+                    return;
+                }
                 const queryText = `Hãy phân tích chuyên sâu các yêu cầu an toàn trọng tâm, quy định bắt buộc, căn cứ pháp lý và lưu ý áp dụng thực tế của [${art.code || 'Điều/Mục ' + art.id}] "${art.title}".\n\nNỘI DUNG:\n${art.plainText}`;
                 handleSendAiMessage(queryText);
             };
@@ -6222,7 +6626,16 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                             }}
                                             onAskAI={(secText, ctx) => {
                                                 setAiOpen(true);
-                                                setAiInput(`Phân tích giúp tôi mục "${ctx.section}" (Trang ${ctx.page}) trong tài liệu "${activeManualDoc.title}":\n\n${secText.slice(0, 3500)}`);
+                                                if (!(aiApiKey || '').trim()) {
+                                                    const label = `${activeManualDoc.code || activeManualDoc.title} · ${ctx.section} (Tr.${ctx.page})`;
+                                                    setAiMessages(prev => [
+                                                        ...prev,
+                                                        { role: 'user', text: `Tóm tắt mục ${label}`, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) },
+                                                        { role: 'model', text: summarizeLocalSection(label, secText), time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }
+                                                    ]);
+                                                } else {
+                                                    setAiInput(`Phân tích giúp tôi mục "${ctx.section}" (Trang ${ctx.page}) trong tài liệu "${activeManualDoc.title}":\n\n${secText.slice(0, 3500)}`);
+                                                }
                                             }}
                                         />
                                     )}
@@ -7502,7 +7915,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                             </h3>
                                             <div className="text-[10px] text-aviation-200 flex items-center gap-1 mt-0.5">
                                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                                <span className="truncate max-w-[170px]">{selectedModel}</span>
+                                                <span className="truncate max-w-[200px]">{aiApiKey ? selectedModel : '⚡ Tra cứu Tức thì (0 API · Cục bộ)'}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -7525,7 +7938,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
 
                                 <div className="flex-1 overflow-y-auto p-3.5 space-y-3 custom-scrollbar text-xs bg-slate-50 dark:bg-slate-950/60">
                                     {aiMessages.map((msg, idx) => {
-                                        const references = msg.role === 'model' && !msg.isError
+                                        const references = msg.role === 'model' && !msg.isError && !Array.isArray(msg.localHits)
                                             ? extractReferencesFromAiText(msg.text, docs, activeDocId, activeDocName, AviationDB.getArticlesMap(), AviationDB.getAppendicesMap())
                                             : [];
 
@@ -7538,7 +7951,34 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                             <span className="truncate font-semibold">{msg.attachment.name}</span>
                                                         </div>
                                                     )}
-                                                    <div className="whitespace-pre-line leading-relaxed text-[12px] break-words">{msg.text}</div>
+                                                    <div className="whitespace-pre-line leading-relaxed text-[12px] break-words">{renderAiFormattedText(msg.text)}</div>
+
+                                                    {Array.isArray(msg.localHits) && msg.localHits.length > 0 && (
+                                                        <div className="mt-2.5 pt-2 border-t border-slate-200 dark:border-slate-700 space-y-1.5">
+                                                            <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
+                                                                <span>📍</span>
+                                                                <span>Mở nhanh tài liệu trích dẫn:</span>
+                                                            </div>
+                                                            <div className="flex flex-col gap-1.5">
+                                                                {msg.localHits.map((hit, hIdx) => (
+                                                                    <button
+                                                                        type="button"
+                                                                        key={hIdx}
+                                                                        onClick={(e) => {
+                                                                            e.preventDefault();
+                                                                            e.stopPropagation();
+                                                                            handleHomeJumpToResult(hit);
+                                                                            if (window.innerWidth < 640) setAiOpen(false);
+                                                                        }}
+                                                                        className="w-full text-left flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/70 border border-emerald-300 dark:border-emerald-700 text-[11px] font-bold text-emerald-900 dark:text-emerald-200 transition cursor-pointer"
+                                                                    >
+                                                                        <span className="truncate">📖 [{hit.docName}] {hit.code}</span>
+                                                                        <span className="shrink-0 text-[10px] opacity-80">{hit.type === 'manual_pdf' ? `Tr.${hit.page}` : 'Mở →'}</span>
+                                                                    </button>
+                                                                ))}
+                                                            </div>
+                                                        </div>
+                                                    )}
                                                     
                                                     {references.length > 0 && (
                                                         <div className="mt-2.5 pt-2 border-t border-slate-200 dark:border-slate-700 space-y-1.5">

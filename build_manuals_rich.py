@@ -54,7 +54,7 @@ DEFAULT_GROUPS = {
     "ssqa": ("Manuals/SSQA", "SSQA"),
     "sop": ("Manuals/SOP", "SOPs (ENG/AMO)"),
 }
-HEADER_BAND = 0.08        # 8% tren/duoi trang: vung header/footer
+HEADER_BAND = 0.14        # 14% tren/duoi trang: vung header/footer lap lai (chi loai dong lap >=30% trang)
 DIAGRAM_MIN_IMAGE_RATIO = 0.08    # anh chiem >=8% dien tich trang
 DIAGRAM_MIN_DRAWINGS = 40         # >=40 net ve vector ngoai bang...
 DIAGRAM_MIN_DRAWING_RATIO = 0.12  # ...phu >=12% trang -> coi la so do
@@ -324,12 +324,14 @@ def extract_page(page, page_no: int, doc_id: str, diagrams_dir: Path,
                 hits += 1
         return hits / len(rows_in) >= 0.65
 
+    skipped_header_rects = []
     tables = []
     if not no_tables and body_drawing_count >= 4:
         try:
             for tab in page.find_tables().tables:
                 tb = tuple(tab.bbox)
                 if tb[3] < page_rect[1] + 0.16 * height or tb[1] > page_rect[3] - 0.12 * height:
+                    skipped_header_rects.append(tb)
                     continue  # bo hop header/footer lap lai tren moi trang
                 rows = [[clean_cell(c) for c in row] for row in tab.extract()]
                 rows = [r for r in rows if any(r)]
@@ -396,6 +398,8 @@ def extract_page(page, page_no: int, doc_id: str, diagrams_dir: Path,
         at_edge = y0 < HEADER_BAND * height or y1 > (1 - HEADER_BAND) * height
         if at_edge and header_footer_key(text) in edge_keys:
             continue
+        if any(overlap_ratio(bbox, sr) > 0.4 for sr in skipped_header_rects):
+            continue  # bo text nam trong hop header/footer da loai
         search_parts.append(text)  # moi text that deu vao chi muc tim kiem
         if any(overlap_ratio(bbox, tr) > 0.6 for tr in table_rects):
             continue  # da nam trong rows cua bang

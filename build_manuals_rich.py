@@ -188,9 +188,125 @@ def is_skippable_front_matter(title: str) -> bool:
     return bool(_SKIP_FRONT_MATTER_RE.match(t))
 
 
+# ------------------------------------------------- heading that / gia (MOPM)
+_NUMBERED_HEADING_RE = re.compile(
+    r"^(\d+(?:\.\d+){1,3})\.?\s+([A-ZÀ-Ỹ0-9][^.!?]{2,100})$")
+_CHAPTER_RE = re.compile(
+    r"^(CHAPTER|PART|APPENDIX|SECTION|CHƯƠNG|PHẦN|PHỤ LỤC)\s+"
+    r"([0-9IVXLCDM]+)\b[^.!?]{0,90}$", re.IGNORECASE)
+_DEFINITION_RE = re.compile(
+    r"^[^:]{2,70}:\s+(means|is|are|the|a|an|refers to)\b", re.IGNORECASE)
+_SENTENCE_END_WORDS = {"a", "an", "the", "by", "to", "of", "for", "with",
+                       "and", "or", "in", "on", "at", "from", "as"}
+
+
+def is_heading_text(text: str, size: float = 0, bold: bool = False,
+                    body_font: float = 0) -> bool:
+    t = normalize_text(text)
+    if not t or len(t) > 120:
+        return False
+    words = t.split()
+    first_alpha = next((c for c in t if c.isalpha()), "")
+    if first_alpha and first_alpha.islower():
+        return False
+    if ". " in t.rstrip("."):
+        return False
+    if _DEFINITION_RE.match(t):
+        return False
+    last_word = re.sub(r"[^A-Za-zÀ-ỹ]", "", words[-1]).lower()
+    if t.endswith((",", ";")) or last_word in _SENTENCE_END_WORDS:
+        return False
+    numbered = _NUMBERED_HEADING_RE.match(t)
+    chapter = _CHAPTER_RE.match(t)
+    if t.endswith(".") and not (numbered or chapter):
+        return False
+    if ":" in t and not (numbered or chapter) and len(words) > 5:
+        return False
+    if chapter:
+        return True
+    if numbered:
+        title = numbered.group(2)
+        return len(title.split()) <= 14 and not title.endswith(".")
+    letters = [c for c in t if c.isalpha()]
+    upper_ratio = (sum(c.isupper() for c in letters) / len(letters)
+                   if letters else 0)
+    if upper_ratio >= 0.7 and 2 <= len(words) <= 12 and len(t) <= 90:
+        return True
+    if body_font and size >= body_font * 1.4 and len(words) <= 10 \
+            and len(t) <= 70 and upper_ratio >= 0.3:
+        return True
+    return False
+
+
+_ADMIN_FRONT_RE = re.compile(
+    r"^(CAAV\s+APPROVAL|APPROVAL(\s+PAGE)?|AUTHORIZATION|"
+    r"LIST\s+OF\s+(DISTRIBUTION|EFFECTIVE\s+(PAGES|CHANGES)|CHANGES)|"
+    r"DISTRIBUTION\s+LIST|RECORD\s+OF\s+(REVISIONS|CHANGES)|"
+    r"REVISION\s+(RECORD|HISTORY)|TABLE\s+OF\s+CONTENTS|CONTENTS|"
+    r"LIST\s+OF\s+(ABBREVIATIONS|DEFINITIONS)|COVER(\s+PAGE)?|"
+    r"MỞ ĐẦU|MO DAU)\b", re.IGNORECASE)
+
+
+def filter_admin_sections(ranges: list[dict]) -> tuple[list[dict], list[dict]]:
+    def is_admin(r):
+        return bool(_ADMIN_FRONT_RE.match(r["title"])) and \
+            not _NUMBERED_HEADING_RE.match(r["title"])
+    first_content = next(
+        (i for i, r in enumerate(ranges)
+         if _CHAPTER_RE.match(r["title"]) or _NUMBERED_HEADING_RE.match(r["title"])
+         or not is_admin(r)),
+        len(ranges))
+    kept = [r for i, r in enumerate(ranges)
+            if not (i < first_content and is_admin(r))]
+    dropped = [r for i, r in enumerate(ranges)
+               if i < first_content and is_admin(r)]
+    return (kept, dropped) if kept else (ranges, [])
+
+
+def _split_long_sections(ranges, toc, content_headings, max_pages):
+    out = []
+    for r in ranges:
+        if r["pageEnd"] - r["pageStart"] + 1 <= max_pages:
+            out.append(r)
+            continue
+        points = []
+        for lvl, title, page in toc or []:
+            title = normalize_text(str(title))
+            if lvl >= 2 and r["pageStart"] < int(page) <= r["pageEnd"] and title:
+                points.append((int(page), title, int(lvl)))
+        if len(points) < 2:
+            chapter_no = None
+            m = _CHAPTER_RE.match(r["title"])
+            if m and m.group(2).isdigit():
+                chapter_no = m.group(2)
+            for title, page in content_headings or []:
+                nm = _NUMBERED_HEADING_RE.match(normalize_text(title))
+                if not nm or not (r["pageStart"] < int(page) <= r["pageEnd"]):
+                    continue
+                if chapter_no and nm.group(1).split(".")[0] != chapter_no:
+                    continue
+                points.append((int(page), normalize_text(title), 2))
+        seen, uniq = set(), []
+        for page, title, lvl in sorted(points):
+            if page not in seen:
+                seen.add(page)
+                uniq.append((page, title, lvl))
+        if len(uniq) < 2:
+            out.append(r)
+            continue
+        starts = [(r["pageStart"], r["title"], r["level"])] + uniq
+        for i, (page, title, lvl) in enumerate(starts):
+            end = starts[i + 1][0] - 1 if i + 1 < len(starts) else r["pageEnd"]
+            if end >= page:
+                out.append({"title": title, "level": lvl,
+                            "pageStart": page, "pageEnd": end})
+    return out
+
+
 # ------------------------------------------------------------------ chia muc
 def section_ranges(toc: list, total_pages: int, toc_level: int = 2,
-                   chunk_pages: int = 10) -> list[dict]:
+                   chunk_pages: int = 10, content_headings: list | None = None,
+                   max_section_pages: int = 40) -> list[dict]:
     """TOC (level,title,page 1-based) -> [{title,level,pageStart,pageEnd}].
     Khong co TOC dung duoc -> chia cum chunk_pages trang. Bao phu moi trang."""
     entries, seen = [], set()
@@ -219,7 +335,8 @@ def section_ranges(toc: list, total_pages: int, toc_level: int = 2,
     for i, e in enumerate(entries):
         e["pageEnd"] = (entries[i + 1]["pageStart"] - 1
                         if i + 1 < len(entries) else total_pages)
-    return [e for e in entries if e["pageEnd"] >= e["pageStart"]]
+    ranges = [e for e in entries if e["pageEnd"] >= e["pageStart"]]
+    return _split_long_sections(ranges, toc, content_headings, max_section_pages)
 
 
 # ------------------------------------------------------------------ tim tai lieu
@@ -407,8 +524,7 @@ def extract_page(page, page_no: int, doc_id: str, diagrams_dir: Path,
                 and not _CAPTION_RE.match(text)):
             diagram_texts.append(text)  # nhan trong so do: an khoi doan van,
             continue                    # nhung da co trong search_parts
-        is_heading = (len(text) <= 140 and body_font
-                      and (size >= body_font * 1.25 or (bold and size >= body_font * 1.05)))
+        is_heading = is_heading_text(text, size, bold, body_font)
         kind = "heading" if is_heading else ("list" if _LIST_RE.match(text) else "paragraph")
         visible.append((bbox[1], {"type": kind, "text": text, "page": page_no}))
 
@@ -479,7 +595,18 @@ def extract_document(fitz, doc: dict, project_root: Path, data_dir: Path,
         edge_keys = repeated_edge_lines(edge_lines)
         body_font = statistics.median(font_sizes) if font_sizes else 0
 
-        ranges = section_ranges(toc, total, toc_level, chunk_pages)
+        # Pass 1b: de muc X.Y trong noi dung de tach chuong dai khi TOC chi co cap 1 (MOPM).
+        content_headings = []
+        for i in range(total):
+            for _bbox, text, size, bold in _page_lines(pdf.load_page(i)):
+                nt = normalize_text(text)
+                if _NUMBERED_HEADING_RE.match(nt) and is_heading_text(text, size, bold, body_font):
+                    content_headings.append((nt, i + 1))
+                    break
+
+        ranges = section_ranges(toc, total, toc_level, chunk_pages, content_headings=content_headings)
+        ranges, admin_ranges = filter_admin_sections(ranges)
+        admin_pages = [p for r in admin_ranges for p in range(r["pageStart"], r["pageEnd"] + 1)]
         sections = []
         for idx, r in enumerate(ranges):
             sections.append({
@@ -493,9 +620,11 @@ def extract_document(fitz, doc: dict, project_root: Path, data_dir: Path,
         n_tables = n_diagrams = 0
         for i in range(total):
             page_no = i + 1
-            section = next(s for s in sections
-                           if s["pageStart"] <= page_no <= s["pageEnd"])
-            if section["_skip"]:
+            if page_no in admin_pages:
+                continue
+            section = next((s for s in sections
+                            if s["pageStart"] <= page_no <= s["pageEnd"]), None)
+            if section is None or section["_skip"]:
                 continue
             result = extract_page(pdf.load_page(i), page_no, doc["id"],
                                   diagrams_dir, diagrams_rel, edge_keys, body_font,
@@ -526,7 +655,10 @@ def extract_document(fitz, doc: dict, project_root: Path, data_dir: Path,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "sections": sections,
         "stats": {"tables": n_tables, "diagrams": n_diagrams,
-                  "empty_text_pages": empty_pages},
+                  "empty_text_pages": empty_pages,
+                  "admin_pages": admin_pages,
+                  "headings": sum(1 for sec in sections for b in sec["blocks"]
+                                  if b["type"] == "heading")},
         "_page_index": page_index,  # tach ra chi muc, khong ghi vao file muc
     }
     data_dir.mkdir(parents=True, exist_ok=True)

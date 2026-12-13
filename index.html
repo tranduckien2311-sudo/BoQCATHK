@@ -3259,10 +3259,11 @@
             }, [tab, docs, activeDocId, docData]);
 
             const manualsLoadStartedRef = useRef(false);
+            const manualsIndexPromiseRef = useRef(null);
 
             // Nạp ngầm manuals_manifest.json & manuals_search_index.json cho 39 quy trình PDF
             useEffect(() => {
-                if (tab !== 'home' || manualsLoadStartedRef.current) return;
+                if ((tab !== 'home' && !aiOpen) || manualsLoadStartedRef.current) return;
                 manualsLoadStartedRef.current = true;
                 let cancelled = false;
 
@@ -3270,7 +3271,7 @@
                     setManualsIndexLoading(true);
                     try {
                         const cache = (typeof caches !== 'undefined') ? await caches.open(PDF_CACHE_NAME).catch(() => null) : null;
-                        const fetchJsonCached = async (url) => {
+                        const fetchJsonNetworkFirst = async (url) => {
                             try {
                                 const res = await fetch(url, { cache: 'no-cache' });
                                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -3284,11 +3285,20 @@
                                 throw netErr;
                             }
                         };
+                        const fetchJsonVersioned = async (url, ver) => {
+                            const savedVer = localStorage.getItem('boqcathk_idx_ver') || '';
+                            if (cache && ver && savedVer === ver) {
+                                const hit = await cache.match(url);
+                                if (hit) return await hit.json();
+                            }
+                            return await fetchJsonNetworkFirst(url);
+                        };
 
-                        const manifest = await fetchJsonCached('./manuals_manifest.json');
+                        const manifest = await fetchJsonNetworkFirst('./manuals_manifest.json');
                         if (cancelled) return;
-                        if (manifest && manifest.generated_at && typeof window !== 'undefined') {
-                            window.__MANUALS_VERSION__ = manifest.generated_at;
+                        const manifestVer = (manifest && manifest.generated_at) ? String(manifest.generated_at) : '';
+                        if (manifestVer && typeof window !== 'undefined') {
+                            window.__MANUALS_VERSION__ = manifestVer;
                         }
                         if (manifest && Array.isArray(manifest.documents)) {
                             manifest.documents.forEach(d => {
@@ -3298,26 +3308,31 @@
                         }
 
                         const [idxData, viOv] = await Promise.all([
-                            fetchJsonCached('./manuals_search_index.json'),
-                            fetchJsonCached('./manuals_vi_overlay.json').catch(() => null)
+                            fetchJsonVersioned('./manuals_search_index.json', manifestVer),
+                            fetchJsonVersioned('./manuals_vi_overlay.json', manifestVer).catch(() => null)
                         ]);
                         if (cancelled) return;
+                        if (manifestVer) {
+                            try { localStorage.setItem('boqcathk_idx_ver', manifestVer); } catch (e) {}
+                        }
                         if (viOv) setManualsViOverlay(viOv);
                         const pages = (idxData && Array.isArray(idxData.pages)) ? idxData.pages : [];
                         for (let i = 0; i < pages.length; i++) {
                             pages[i]._f = foldVietnamese(pages[i].t);
                         }
                         setManualsPages(pages);
+                        return { pages, viOv, manifest };
                     } catch (e) {
                         console.log("Chưa nạp được manuals_search_index.json:", e);
                         manualsLoadStartedRef.current = false;
+                        return null;
                     } finally {
                         if (!cancelled) setManualsIndexLoading(false);
                     }
                 };
-                loadManualsIndex();
+                manualsIndexPromiseRef.current = loadManualsIndex();
                 return () => { cancelled = true; };
-            }, [tab]);
+            }, [tab, aiOpen]);
 
             const homeDocStats = useMemo(() => {
                 let totalArticles = 0;
@@ -3986,18 +4001,34 @@
                         ? `\n\nℹ️ *(Lưu ý: tệp đính kèm "${currentAttachment.name}" chưa được phân tích vì đang ở chế độ 0 API.)*`
                         : '';
                     if (typeof window !== 'undefined' && window.BoQCATHKAssistant) {
-                        const sig = `${(docs || []).length}:${homeDocsVersion}:${(manualsPages || []).length}:${manualsViOverlay ? 1 : 0}`;
+                        let curPages = manualsPages || [];
+                        let curViOv = manualsViOverlay || null;
+                        let curManifest = manualsManifest;
+                        if (curPages.length === 0 && manualsIndexPromiseRef.current) {
+                            setAiLoading(true);
+                            try {
+                                const loaded = await manualsIndexPromiseRef.current;
+                                if (loaded) {
+                                    if (loaded.pages) curPages = loaded.pages;
+                                    if (loaded.viOv) curViOv = loaded.viOv;
+                                    if (loaded.manifest) curManifest = loaded.manifest;
+                                }
+                            } finally {
+                                setAiLoading(false);
+                            }
+                        }
+                        const sig = `${(docs || []).length}:${homeDocsVersion}:${curPages.length}:${curViOv ? 1 : 0}`;
                         if (assistantInitSigRef.current !== sig) {
                             window.BoQCATHKAssistant.init({
                                 GLOBAL_DOCS_STORE: typeof GLOBAL_DOCS_STORE !== 'undefined' ? GLOBAL_DOCS_STORE : {},
-                                manualsPages: manualsPages || [],
-                                viOverlay: manualsViOverlay || null
+                                manualsPages: curPages,
+                                viOverlay: curViOv
                             });
                             assistantInitSigRef.current = sig;
                         }
                         const res = window.BoQCATHKAssistant.search(promptToSend);
                         const docNameMap = new Map((docs || []).map(d => [d.id, d.name]));
-                        const manualDocMap = new Map((manualsManifest?.documents || []).map(md => [md.id, md]));
+                        const manualDocMap = new Map((curManifest?.documents || []).map(md => [md.id, md]));
 
                         const toJumpHit = (h) => {
                             if (h.group === 'manual') {
@@ -8104,7 +8135,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                             </h3>
                                             <div className="text-[10px] text-aviation-200 flex items-center gap-1 mt-0.5">
                                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                                <span className="truncate max-w-[200px]">{aiApiKey ? selectedModel : '⚡ Tra cứu Tức thì (0 API · Cục bộ)'}</span>
+                                                <span className="truncate max-w-[220px]">{aiApiKey ? selectedModel : (manualsIndexLoading ? '⏳ Đang nạp 39 Quy trình...' : `⚡ Tức thì (${manualsPages.length > 0 ? '46 tài liệu' : '7 Pháp quy'})`)}</span>
                                             </div>
                                         </div>
                                     </div>

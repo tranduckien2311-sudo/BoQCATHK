@@ -2034,7 +2034,7 @@
             };
 
             return (
-                <div className="flex flex-col bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden" style={{ height: 'calc(100vh - 140px)' }}>
+                <div className="flex flex-col bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden" style={{ height: 'calc(100vh - 24px)' }}>
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 p-3 bg-slate-50 dark:bg-slate-900/60 no-print">
                         <div className="flex items-center gap-2 flex-wrap min-w-0">
                             {onBack && (
@@ -6349,7 +6349,8 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                             </div>
                         )}
 
-                        {/* HEADER CHÍNH */}
+                        {/* HEADER CHÍNH (ẩn khi đã vào đọc từng Điều/Mục/Quy trình để tiết kiệm không gian) */}
+                        {(tab !== 'single' && tab !== 'manual_rich' && tab !== 'manual_pdf') && (
                         <header className="bg-aviation-800 text-white sticky top-0 z-40 shadow-md no-print">
                             <div className="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
                                 <div className="flex items-center gap-3">
@@ -6494,6 +6495,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                 </div>
                             )}
                         </header>
+                        )}
 
                         {/* MAIN CONTENT */}
                         <main className="max-w-7xl w-full mx-auto px-4 py-4 flex-1">
@@ -7284,8 +7286,16 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                 </div>
                                             )}
 
-                                            <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border flex justify-between items-center shadow-sm no-print">
-                                                <div className="flex items-center gap-2">
+                                            <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border flex flex-wrap justify-between items-center gap-2 shadow-sm no-print">
+                                                <div className="flex items-center gap-2 flex-wrap">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => { setJumpHistory(null); setTab('home'); }}
+                                                        className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold shadow flex items-center gap-1 transition"
+                                                    >
+                                                        <span>↩️</span>
+                                                        <span>Trang chủ</span>
+                                                    </button>
                                                     <span className="text-xs font-bold">{isEnglishDoc ? 'Section:' : 'Số Điều:'}</span>
                                                     <span className="px-3 py-1 text-xs border rounded-lg text-center font-bold text-aviation-600 bg-slate-50 dark:bg-slate-900">
                                                         {currentArticle.code || currentArticle.id}

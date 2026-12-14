@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-14T08:01:32+00:00",
+  "generated_at": "2026-12-14T09:01:57+00:00",
   "total_documents": 39,
-  "total_pages": 10817,
-  "total_pdf_size_mb": 194.36,
+  "total_pages": 10826,
+  "total_pdf_size_mb": 193.47,
   "groups": {
     "engineering": {
       "label": "Manuals - Engineering",
@@ -22,6 +22,119 @@
     }
   },
   "documents": [
+    {
+      "id": "engineering-a320f-amp-iss04rev43-18nov2026",
+      "code": "",
+      "title": "A320F AMP_Iss04Rev43_18Nov2026",
+      "group": "engineering",
+      "group_label": "Manuals - Engineering",
+      "filename": "A320F AMP_Iss04Rev43_18Nov2026.pdf",
+      "path": "./Manuals/Engineering/A320F AMP_Iss04Rev43_18Nov2026.pdf",
+      "path_url": "./Manuals/Engineering/A320F%20AMP_Iss04Rev43_18Nov2026.pdf",
+      "pages": 955,
+      "size_bytes": 7055378,
+      "size_mb": 6.73,
+      "toc": [
+        {
+          "level": 1,
+          "title": "CAAV APPROVAL - VIE",
+          "page": 1
+        },
+        {
+          "level": 1,
+          "title": "CAAV APPROVAL - ENG",
+          "page": 1
+        },
+        {
+          "level": 1,
+          "title": "PREFACE",
+          "page": 3
+        },
+        {
+          "level": 1,
+          "title": "AMP No. VJC/AMP/003",
+          "page": 4
+        },
+        {
+          "level": 1,
+          "title": "Issue 04 Rev. 43",
+          "page": 5
+        },
+        {
+          "level": 1,
+          "title": "COMPANY CERTIFICATION",
+          "page": 6
+        },
+        {
+          "level": 1,
+          "title": "TRANSMITTAL LETTER",
+          "page": 7
+        },
+        {
+          "level": 1,
+          "title": "APPLICABILITY",
+          "page": 7
+        },
+        {
+          "level": 1,
+          "title": "SUMMARY OF CHANGE",
+          "page": 12
+        },
+        {
+          "level": 1,
+          "title": "RECORD OF REVISIONS",
+          "page": 13
+        },
+        {
+          "level": 1,
+          "title": "LIST OF EFFECTIVE PAGES",
+          "page": 17
+        },
+        {
+          "level": 1,
+          "title": "DISTRIBUTION LIST",
+          "page": 19
+        },
+        {
+          "level": 1,
+          "title": "TABLE OF CONTENTS",
+          "page": 20
+        },
+        {
+          "level": 1,
+          "title": "GLOSSARY",
+          "page": 21
+        },
+        {
+          "level": 1,
+          "title": "ABBREVIATIONS",
+          "page": 24
+        },
+        {
+          "level": 1,
+          "title": "Chapter 2:General Introduction",
+          "page": 31
+        },
+        {
+          "level": 1,
+          "title": "Chapter 3:Maintenance ProgramSummary",
+          "page": 66
+        },
+        {
+          "level": 1,
+          "title": "Chapter 4:Reserved",
+          "page": 915
+        },
+        {
+          "level": 1,
+          "title": "Chapter 5:Appendix",
+          "page": 916
+        }
+      ],
+      "empty_text_pages": [
+        1
+      ]
+    },
     {
       "id": "engineering-a320f-seasonal-aircraft-maintenance-program-iss01rev00-01oct2024",
       "code": "",
@@ -112,119 +225,6 @@
         }
       ],
       "empty_text_pages": []
-    },
-    {
-      "id": "engineering-a320f-amp-iss04rev42-01-oct-2026",
-      "code": "",
-      "title": "A320F_AMP_Iss04Rev42_01.OCT.2026",
-      "group": "engineering",
-      "group_label": "Manuals - Engineering",
-      "filename": "A320F_AMP_Iss04Rev42_01.OCT.2026.pdf",
-      "path": "./Manuals/Engineering/A320F_AMP_Iss04Rev42_01.OCT.2026.pdf",
-      "path_url": "./Manuals/Engineering/A320F_AMP_Iss04Rev42_01.OCT.2026.pdf",
-      "pages": 946,
-      "size_bytes": 7988890,
-      "size_mb": 7.62,
-      "toc": [
-        {
-          "level": 1,
-          "title": "CAAV APPROVAL - VIE",
-          "page": 1
-        },
-        {
-          "level": 1,
-          "title": "CAAV APPROVAL - ENG",
-          "page": 1
-        },
-        {
-          "level": 1,
-          "title": "PREFACE",
-          "page": 3
-        },
-        {
-          "level": 1,
-          "title": "AMP No. VJC/AMP/003",
-          "page": 5
-        },
-        {
-          "level": 1,
-          "title": "Issue 04 Rev. 42",
-          "page": 5
-        },
-        {
-          "level": 1,
-          "title": "COMPANY CERTIFICATION",
-          "page": 6
-        },
-        {
-          "level": 1,
-          "title": "TRANSMITTAL LETTER",
-          "page": 7
-        },
-        {
-          "level": 1,
-          "title": "APPLICABILITY",
-          "page": 8
-        },
-        {
-          "level": 1,
-          "title": "SUMMARY OF CHANGE",
-          "page": 12
-        },
-        {
-          "level": 1,
-          "title": "RECORD OF REVISIONS",
-          "page": 13
-        },
-        {
-          "level": 1,
-          "title": "LIST OF EFFECTIVE PAGES",
-          "page": 17
-        },
-        {
-          "level": 1,
-          "title": "DISTRIBUTION LIST",
-          "page": 18
-        },
-        {
-          "level": 1,
-          "title": "TABLE OF CONTENTS",
-          "page": 20
-        },
-        {
-          "level": 1,
-          "title": "GLOSSARY",
-          "page": 21
-        },
-        {
-          "level": 1,
-          "title": "ABBREVIATIONS",
-          "page": 24
-        },
-        {
-          "level": 1,
-          "title": "Chapter 2:General Introduction",
-          "page": 31
-        },
-        {
-          "level": 1,
-          "title": "Chapter 3:Maintenance ProgramSummary",
-          "page": 66
-        },
-        {
-          "level": 1,
-          "title": "Chapter 4:Reserved",
-          "page": 909
-        },
-        {
-          "level": 1,
-          "title": "Chapter 5:Appendix",
-          "page": 910
-        }
-      ],
-      "empty_text_pages": [
-        1
-      ]
     },
     {
       "id": "engineering-a320f-mel-16-oct-2026-temp-08dec26",

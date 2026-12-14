@@ -15,7 +15,7 @@
     <script>
         window.IS_ONLINE_CLIENT_MODE = true;
     </script>
-    <script src="./assistant_engine.js?v=20261214f"></script>
+    <script src="./assistant_engine.js?v=20261214g"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -4123,7 +4123,11 @@
                         };
 
                         if (!res.found) {
-                            replyText = `⚠️ Không tìm thấy đoạn nào đủ liên quan cho "${promptToSend.trim()}" trong dữ liệu hiện có.\nGợi ý: thử từ khóa ngắn hơn hoặc kèm mã/Điều (VD: "Điều 37", "ADD CAT B", "MOPM đánh giá nhà cung cấp").${curPages.length === 0 ? '\n(Lưu ý: chỉ mục 39 quy trình đang nạp hoặc chưa tải xong.)' : ''}`;
+                            if (res.missingDocLabel) {
+                                replyText = `⚠️ Tài liệu **${res.missingDocLabel}** hiện chưa được nạp vào hệ thống (hiện mới có 7 văn bản Pháp quy + 39 Quy trình Engineering/SSQA/SOP/MEL/AMP).\nNếu bạn cần tra trong các tài liệu hiện có, hãy bỏ tên "${res.missingDocLabel.split(' ')[0]}" hoặc nêu tên tài liệu khác (VD: LMM, MME, MOPM).`;
+                            } else {
+                                replyText = `⚠️ Không tìm thấy đoạn nào đủ liên quan cho "${promptToSend.trim()}" trong phạm vi **${res.targetDocs && res.targetDocs.length ? res.targetDocs.map(t => t.title).join(', ') : curScopeLabel}**.\nGợi ý: thử từ khóa ngắn hơn hoặc đổi sang tab khác.${curPages.length === 0 ? '\n(Lưu ý: chỉ mục 39 quy trình đang nạp hoặc chưa tải xong.)' : ''}`;
+                            }
                         } else {
                             const shortSnip = (s) => {
                                 const t = String(s || '').trim();
@@ -4166,7 +4170,10 @@
                                 if (legalBlock) sections.push(legalBlock);
                                 if (manualBlock) sections.push(manualBlock);
                             }
-                            replyText = `⚡ **Kết quả [${curScopeLabel}]:**\n\n${sections.join('\n\n')}\n\n👇 Bấm thẻ bên dưới để mở đúng vị trí:`;
+                            const headerScope = (res.targetDocs && res.targetDocs.length > 0)
+                                ? `🎯 Chỉ tìm trong: ${res.targetDocs.map(t => t.title).join(', ')}`
+                                : curScopeLabel;
+                            replyText = `⚡ **Kết quả [${headerScope}]:**\n\n${sections.join('\n\n')}\n\n👇 Bấm thẻ bên dưới để mở đúng vị trí:`;
                         }
 
                         const msgId = `local_${Date.now()}_${res.queryToken}`;

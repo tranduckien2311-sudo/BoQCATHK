@@ -1154,10 +1154,44 @@
     return 'procedures';
   }
 
+  var MISSING_DOC_PATTERNS = [
+    { label: 'OM (OM-A/B/C/D — Flight Operations)', re: /(?:^|[^a-z0-9])(?:om(?:[\s\-]?[abcd])?|om\s+part\s+[abcd]|operations\s+manual)(?:$|[^a-z0-9])/i }
+  ];
+
   function search(query, options) {
     options = options || {};
     var scope = options.scope || 'all';
+    state.queryToken += 1;
+    var queryToken = state.queryToken;
+    var queryFold = foldText(query);
+    var intents = detectIntents(queryFold);
+
+    // Nhan dien tai lieu nguoi dung mention tren TOAN BO 46 tai lieu (bat ke dang o tab nao).
+    var targetDocs = detectTargetDocs(queryFold);
+    var targetIds = {};
+    targetDocs.forEach(function (t) { targetIds[t.docId] = t; });
+
+    // Neu nguoi dung mention tai lieu chua duoc nap (VD: OM / OM-A/B/C/D) -> bao ro, khong tra rac.
+    if (!targetDocs.length) {
+      for (var mi = 0; mi < MISSING_DOC_PATTERNS.length; mi++) {
+        if (MISSING_DOC_PATTERNS[mi].re.test(queryFold)) {
+          return {
+            query: query, queryToken: queryToken, intents: intents,
+            targetDocs: [], directHits: [], legal: [], manuals: [],
+            missingDocLabel: MISSING_DOC_PATTERNS[mi].label,
+            groups: [
+              { key: 'legal', label: 'Pháp quy', hits: [] },
+              { key: 'manual', label: 'Quy trình nội bộ', hits: [] }
+            ],
+            found: false
+          };
+        }
+      }
+    }
+
     function inScope(chunk) {
+      // Khi nguoi dung mention dich danh tai lieu -> CHI tim trong tai lieu do.
+      if (targetDocs.length > 0) return Boolean(targetIds[chunk.docId]);
       if (scope === 'all') return true;
       if (scope === 'legal') return chunk.group === 'legal';
       if (scope === 'procedures' || scope === 'mel' || scope === 'amp') {
@@ -1165,20 +1199,28 @@
       }
       return true;
     }
-    state.queryToken += 1;
-    var queryToken = state.queryToken;
-    var queryFold = foldText(query);
-    var intents = detectIntents(queryFold);
-    var targetDocs = detectTargetDocs(queryFold).filter(function (t) {
-      if (scope === 'all') return true;
-      if (scope === 'legal') return t.group === 'legal';
-      return t.group === 'manual' && getManualBucket(t.docId) === scope;
-    });
-    var targetIds = {};
-    targetDocs.forEach(function (t) { targetIds[t.docId] = t; });
-    var expanded = expandQuery(queryFold, scope);
-    // Không để alias tài liệu tự nó thành từ khóa nội dung gây nhiễu:
-    // vẫn giữ (trang bìa chứa mã), nhưng boost tài liệu đích mới là chính.
+
+    var effectiveScope = targetDocs.length > 0 ? 'all' : scope;
+    var expanded = expandQuery(queryFold, effectiveScope);
+    // Ha trong so chinh ten tai lieu da mention de khong lan at tu khoa noi dung ben trong tai lieu do.
+    if (targetDocs.length > 0) {
+      var aliasTokens = {};
+      targetDocs.forEach(function (td) {
+        contentTokens(td.alias).forEach(function (t) { aliasTokens[t] = true; });
+      });
+      var hasNonAlias = expanded.some(function (et) {
+        return !et.expanded && et.weight >= 0.5 && !aliasTokens[et.term] &&
+          !targetDocs.some(function (td) { return td.alias === et.term; });
+      });
+      if (hasNonAlias) {
+        expanded = expanded.map(function (et) {
+          if (aliasTokens[et.term] || targetDocs.some(function (td) { return td.alias === et.term; })) {
+            return { term: et.term, weight: 0.1, expanded: et.expanded, origin: et.origin };
+          }
+          return et;
+        });
+      }
+    }
 
     var directHits = state.built
       ? findDirectHits(query, targetDocs).filter(function (h) { return inScope(h); })
@@ -1308,15 +1350,15 @@
     // Chỉ chấm sâu/trích câu cho ứng viên đầu mỗi nhóm.
     var topScore = scored.length ? scored[0].score : 0;
     var threshold = Math.max(topScore * 0.18, 3.2);
-    var perGroupLimit = scope === 'all' ? MAX_PER_GROUP : 4;
+    var perGroupLimit = (scope === 'all' && !targetDocs.length) ? MAX_PER_GROUP : 4;
     function pickGroup(group) {
       return scored.filter(function (s) {
         return s.chunk.group === group && s.score >= threshold;
       }).slice(0, perGroupLimit)
         .map(function (s) { return toHit(s.chunk, s.score, expanded, intents); });
     }
-    var legal = scope === 'all' || scope === 'legal' ? pickGroup('legal') : [];
-    var manuals = scope === 'legal' ? [] : pickGroup('manual');
+    var legal = (targetDocs.length > 0 || scope === 'all' || scope === 'legal') ? pickGroup('legal') : [];
+    var manuals = (targetDocs.length > 0 || scope !== 'legal') ? pickGroup('manual') : [];
     // Quota tối thiểu 1 cho nhóm còn lại nếu đạt ngưỡng: vì hai nhóm
     // xếp hạng tách biệt, quota tự thỏa khi nhóm đó có kết quả đạt
     // ngưỡng; nếu ngưỡng tương đối loại hết một nhóm mà vẫn có ứng

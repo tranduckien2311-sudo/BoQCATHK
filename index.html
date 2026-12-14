@@ -16,6 +16,7 @@
         window.IS_ONLINE_CLIENT_MODE = true;
     </script>
     <script src="./assistant_engine.js?v=20261214i"></script>
+    <script src="./semantic_engine.js?v=20261214a"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -2334,6 +2335,35 @@
             };
 
             const [aiScope, setAiScope] = useState('procedures');
+            const [semanticEnabled, setSemanticEnabled] = useState(false);
+            const [semanticStatus, setSemanticStatus] = useState({ ready: false, loading: false, percent: 0, label: '', error: null });
+            const handleToggleSemantic = async () => {
+                if (semanticEnabled) {
+                    setSemanticEnabled(false);
+                    return;
+                }
+                if (typeof window === 'undefined' || !window.BoQCATHKSemantic) {
+                    notify('⚠️ Chưa nạp được semantic_engine.js');
+                    return;
+                }
+                if (window.BoQCATHKSemantic.isReady()) {
+                    setSemanticStatus({ ready: true, loading: false, percent: 100, label: 'Sẵn sàng', error: null });
+                    setSemanticEnabled(true);
+                    return;
+                }
+                setSemanticStatus({ ready: false, loading: true, percent: 2, label: 'Đang khởi tạo...' });
+                try {
+                    await window.BoQCATHKSemantic.init((p) => {
+                        setSemanticStatus({ ready: false, loading: true, percent: p.percent || 0, label: p.label || '' });
+                    });
+                    setSemanticStatus({ ready: true, loading: false, percent: 100, label: 'Sẵn sàng', error: null });
+                    setSemanticEnabled(true);
+                    notify('🧠 Đã bật Tìm kiếm Ngữ nghĩa (0 API)!');
+                } catch (err) {
+                    setSemanticStatus({ ready: false, loading: false, percent: 0, label: '', error: err?.message || 'Lỗi tải model' });
+                    notify('⚠️ Không tải được model Ngữ nghĩa, tiếp tục dùng tìm kiếm từ khóa: ' + (err?.message || ''));
+                }
+            };
             const defaultWelcomeMsg = () => ({
                 role: 'model',
                 text: 'Xin chào! Tôi là Trợ lý Tra cứu Tức thì (0 API · Cục bộ).\nHãy chọn tab **Luật**, **Quy trình**, **MEL** hoặc **AMP** phía trên rồi gõ câu hỏi (VD: "Quy trình techlog", "Gia hạn ADD CAT B", "Điều 37", "APU generator") để tra cứu chính xác.',
@@ -4070,7 +4100,17 @@
                             });
                             assistantInitSigRef.current = sig;
                         }
-                        const res = window.BoQCATHKAssistant.search(promptToSend, { scope: aiScope });
+                        let res = window.BoQCATHKAssistant.search(promptToSend, { scope: aiScope });
+                        if (semanticEnabled && typeof window !== 'undefined' && window.BoQCATHKSemantic && window.BoQCATHKSemantic.isReady()) {
+                            setAiLoading(true);
+                            try {
+                                res = await window.BoQCATHKSemantic.hybridSearch(promptToSend, res, { scope: aiScope });
+                            } catch (semErr) {
+                                console.log('Semantic fallback to BM25:', semErr);
+                            } finally {
+                                setAiLoading(false);
+                            }
+                        }
                         const docNameMap = new Map((docs || []).map(d => [d.id, d.name]));
                         const manualDocMap = new Map((curManifest?.documents || []).map(md => [md.id, md]));
                         const scopeLabels = {
@@ -4173,7 +4213,8 @@
                             const headerScope = (res.targetDocs && res.targetDocs.length > 0)
                                 ? `🎯 Chỉ tìm trong: ${res.targetDocs.map(t => t.title).join(', ')}`
                                 : curScopeLabel;
-                            replyText = `⚡ **Kết quả [${headerScope}]:**\n\n${sections.join('\n\n')}\n\n👇 Bấm thẻ bên dưới để mở đúng vị trí:`;
+                            const semTag = res.semanticUsed ? ' · 🧠 Ngữ nghĩa' : '';
+                            replyText = `⚡ **Kết quả [${headerScope}${semTag}]:**\n\n${sections.join('\n\n')}\n\n👇 Bấm thẻ bên dưới để mở đúng vị trí:`;
                         }
 
                         const msgId = `local_${Date.now()}_${res.queryToken}`;
@@ -8215,6 +8256,16 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                     <div className="flex items-center gap-1">
                                         <button
                                             type="button"
+                                            onClick={handleToggleSemantic}
+                                            disabled={semanticStatus.loading}
+                                            className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition flex items-center gap-1 ${semanticEnabled ? 'bg-emerald-400 text-slate-900 border-emerald-300 shadow-sm' : 'bg-white/10 text-white border-white/25 hover:bg-white/20'}`}
+                                            title="Bật/tắt Tìm kiếm Ngữ nghĩa đa ngôn ngữ (tải ~115 MB vào Cache lần đầu, 0 API)"
+                                        >
+                                            <span>🧠</span>
+                                            <span>{semanticStatus.loading ? `${semanticStatus.percent}%` : (semanticEnabled ? 'Ngữ nghĩa ON' : 'Ngữ nghĩa')}</span>
+                                        </button>
+                                        <button
+                                            type="button"
                                             onClick={handleClearAiChat}
                                             className="p-1.5 hover:bg-white/10 rounded-lg text-xs"
                                             title="Xóa hội thoại"
@@ -8255,6 +8306,18 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                         </button>
                                     ))}
                                 </div>
+
+                                {semanticStatus.loading && (
+                                    <div className="px-3 py-1.5 bg-indigo-50 dark:bg-indigo-950/60 border-b border-indigo-200 dark:border-indigo-800 text-[10px] text-indigo-800 dark:text-indigo-200 shrink-0 space-y-1">
+                                        <div className="flex items-center justify-between gap-2 font-semibold">
+                                            <span className="truncate">{semanticStatus.label || 'Đang tải model ngữ nghĩa...'}</span>
+                                            <span>{semanticStatus.percent}%</span>
+                                        </div>
+                                        <div className="w-full h-1.5 bg-indigo-200 dark:bg-indigo-900 rounded-full overflow-hidden">
+                                            <div className="h-full bg-indigo-600 dark:bg-indigo-400 transition-all duration-200" style={{ width: `${semanticStatus.percent}%` }}></div>
+                                        </div>
+                                    </div>
+                                )}
 
                                 <div className="flex-1 overflow-y-auto p-3.5 space-y-3 custom-scrollbar text-xs bg-slate-50 dark:bg-slate-950/60">
                                     {aiMessages.map((msg, idx) => {

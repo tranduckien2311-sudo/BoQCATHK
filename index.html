@@ -2335,34 +2335,36 @@
             };
 
             const [aiScope, setAiScope] = useState('procedures');
-            const [semanticEnabled, setSemanticEnabled] = useState(false);
+            const [semanticEnabled, setSemanticEnabled] = useState(true);
             const [semanticStatus, setSemanticStatus] = useState({ ready: false, loading: false, percent: 0, label: '', error: null });
-            const handleToggleSemantic = async () => {
-                if (semanticEnabled) {
-                    setSemanticEnabled(false);
-                    return;
-                }
-                if (typeof window === 'undefined' || !window.BoQCATHKSemantic) {
-                    notify('⚠️ Chưa nạp được semantic_engine.js');
-                    return;
-                }
+            const startSemanticInit = React.useCallback(async (silent = false) => {
+                if (typeof window === 'undefined' || !window.BoQCATHKSemantic) return;
                 if (window.BoQCATHKSemantic.isReady()) {
                     setSemanticStatus({ ready: true, loading: false, percent: 100, label: 'Sẵn sàng', error: null });
-                    setSemanticEnabled(true);
                     return;
                 }
-                setSemanticStatus({ ready: false, loading: true, percent: 2, label: 'Đang khởi tạo...' });
+                if (window.BoQCATHKSemantic.isLoading()) return;
+                setSemanticStatus({ ready: false, loading: true, percent: 2, label: 'Đang nạp bộ hiểu ngữ nghĩa...' });
                 try {
                     await window.BoQCATHKSemantic.init((p) => {
                         setSemanticStatus({ ready: false, loading: true, percent: p.percent || 0, label: p.label || '' });
                     });
                     setSemanticStatus({ ready: true, loading: false, percent: 100, label: 'Sẵn sàng', error: null });
-                    setSemanticEnabled(true);
-                    notify('🧠 Đã bật Tìm kiếm Ngữ nghĩa (0 API)!');
                 } catch (err) {
                     setSemanticStatus({ ready: false, loading: false, percent: 0, label: '', error: err?.message || 'Lỗi tải model' });
-                    notify('⚠️ Không tải được model Ngữ nghĩa, tiếp tục dùng tìm kiếm từ khóa: ' + (err?.message || ''));
+                    if (!silent) notify('⚠️ Chưa tải được model Ngữ nghĩa, đang dùng tìm kiếm từ khóa.');
                 }
+            }, []);
+            useEffect(() => {
+                if (aiOpen && semanticEnabled) startSemanticInit(true);
+            }, [aiOpen, semanticEnabled, startSemanticInit]);
+            const handleToggleSemantic = async () => {
+                if (semanticEnabled) {
+                    setSemanticEnabled(false);
+                    return;
+                }
+                setSemanticEnabled(true);
+                await startSemanticInit(false);
             };
             const defaultWelcomeMsg = () => ({
                 role: 'model',

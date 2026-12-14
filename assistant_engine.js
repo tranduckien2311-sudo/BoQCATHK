@@ -266,7 +266,7 @@
     ['hạ cánh', 'landing'],
     ['đỗ', 'parking', 'parked'],
     ['kéo đẩy', 'towing', 'pushback'],
-    ['nạp nhiên liệu', 'refuelling', 'refueling'],
+    ['nạp nhiên liệu', 'nạp dầu', 'tiếp nhiên liệu', 'tra nạp nhiên liệu', 'tra nạp dầu', 'refuelling', 'refueling', 'fueling', 'fuelling', 'fuel servicing', 'defuelling', 'defueling'],
     ['vệ sinh', 'cleaning'],
     ['sơn', 'paint', 'painting'],
     ['rửa', 'wash', 'washing'],

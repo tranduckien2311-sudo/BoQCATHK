@@ -152,7 +152,7 @@
     ['sửa chữa', 'repair', 'overhaul'],
     ['thay thế', 'replacement', 'replace'],
     ['kiểm định', 'test', 'testing'],
-    ['báo cáo', 'report', 'reporting'],
+    ['báo cáo', 'report', 'reports', 'reporting'],
     ['phê chuẩn', 'authorisation', 'authorization', 'authorised', 'authorized'],
     ['chứng nhận', 'certified', 'certify'],
     ['động cơ', 'engine'],
@@ -736,7 +736,7 @@
     return /[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ]/i.test(String(s || ''));
   }
   function tokenize(folded) {
-    return folded.match(/[a-z0-9]+(?:[-/][a-z0-9]+)*/g) || [];
+    return folded.match(/[a-z0-9]+(?:[.\-/][a-z0-9]+)*/g) || [];
   }
   function contentTokens(folded) {
     return tokenize(folded).filter(function (t) {

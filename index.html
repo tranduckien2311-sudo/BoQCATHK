@@ -3260,14 +3260,14 @@
 
             const manualsLoadStartedRef = useRef(false);
             const manualsIndexPromiseRef = useRef(null);
+            const unmountedRef = useRef(false);
+            useEffect(() => () => { unmountedRef.current = true; }, []);
 
-            // Nạp ngầm manuals_manifest.json & manuals_search_index.json cho 39 quy trình PDF
-            useEffect(() => {
-                if ((tab !== 'home' && !aiOpen) || manualsLoadStartedRef.current) return;
+            const startLoadManualsIndex = React.useCallback((forceRetry = false) => {
+                if (manualsLoadStartedRef.current && !forceRetry) return manualsIndexPromiseRef.current;
                 manualsLoadStartedRef.current = true;
-                let cancelled = false;
 
-                const loadManualsIndex = async () => {
+                const run = async () => {
                     setManualsIndexLoading(true);
                     try {
                         const cache = (typeof caches !== 'undefined') ? await caches.open(PDF_CACHE_NAME).catch(() => null) : null;
@@ -3275,8 +3275,12 @@
                             try {
                                 const res = await fetch(url, { cache: 'no-cache' });
                                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                                if (cache) await cache.put(url, res.clone()).catch(() => {});
-                                return await res.json();
+                                const data = await res.json();
+                                if (cache) {
+                                    const blobRes = new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
+                                    await cache.put(url, blobRes).catch(() => {});
+                                }
+                                return data;
                             } catch (netErr) {
                                 if (cache) {
                                     const hit = await cache.match(url);
@@ -3295,7 +3299,7 @@
                         };
 
                         const manifest = await fetchJsonNetworkFirst('./manuals_manifest.json');
-                        if (cancelled) return;
+                        if (unmountedRef.current) return null;
                         const manifestVer = (manifest && manifest.generated_at) ? String(manifest.generated_at) : '';
                         if (manifestVer && typeof window !== 'undefined') {
                             window.__MANUALS_VERSION__ = manifestVer;
@@ -3311,12 +3315,12 @@
                             fetchJsonVersioned('./manuals_search_index.json', manifestVer),
                             fetchJsonVersioned('./manuals_vi_overlay.json', manifestVer).catch(() => null)
                         ]);
-                        if (cancelled) return;
-                        if (manifestVer) {
+                        if (unmountedRef.current) return null;
+                        const pages = (idxData && Array.isArray(idxData.pages)) ? idxData.pages : [];
+                        if (pages.length > 0 && manifestVer) {
                             try { localStorage.setItem('boqcathk_idx_ver', manifestVer); } catch (e) {}
                         }
                         if (viOv) setManualsViOverlay(viOv);
-                        const pages = (idxData && Array.isArray(idxData.pages)) ? idxData.pages : [];
                         for (let i = 0; i < pages.length; i++) {
                             pages[i]._f = foldVietnamese(pages[i].t);
                         }
@@ -3327,12 +3331,19 @@
                         manualsLoadStartedRef.current = false;
                         return null;
                     } finally {
-                        if (!cancelled) setManualsIndexLoading(false);
+                        if (!unmountedRef.current) setManualsIndexLoading(false);
                     }
                 };
-                manualsIndexPromiseRef.current = loadManualsIndex();
-                return () => { cancelled = true; };
-            }, [tab, aiOpen]);
+                const p = run();
+                manualsIndexPromiseRef.current = p;
+                return p;
+            }, []);
+
+            // Nạp ngầm manuals_manifest.json & manuals_search_index.json cho 39 quy trình PDF
+            useEffect(() => {
+                if ((tab !== 'home' && !aiOpen) || manualsLoadStartedRef.current) return;
+                startLoadManualsIndex(false);
+            }, [tab, aiOpen, startLoadManualsIndex]);
 
             const homeDocStats = useMemo(() => {
                 let totalArticles = 0;
@@ -4004,14 +4015,22 @@
                         let curPages = manualsPages || [];
                         let curViOv = manualsViOverlay || null;
                         let curManifest = manualsManifest;
-                        if (curPages.length === 0 && manualsIndexPromiseRef.current) {
+                        if (curPages.length === 0) {
                             setAiLoading(true);
                             try {
-                                const loaded = await manualsIndexPromiseRef.current;
-                                if (loaded) {
-                                    if (loaded.pages) curPages = loaded.pages;
+                                const p = manualsIndexPromiseRef.current || startLoadManualsIndex(true);
+                                const loaded = p ? await p : null;
+                                if (loaded && loaded.pages && loaded.pages.length > 0) {
+                                    curPages = loaded.pages;
                                     if (loaded.viOv) curViOv = loaded.viOv;
                                     if (loaded.manifest) curManifest = loaded.manifest;
+                                } else {
+                                    const retried = await startLoadManualsIndex(true);
+                                    if (retried) {
+                                        if (retried.pages) curPages = retried.pages;
+                                        if (retried.viOv) curViOv = retried.viOv;
+                                        if (retried.manifest) curManifest = retried.manifest;
+                                    }
                                 }
                             } finally {
                                 setAiLoading(false);

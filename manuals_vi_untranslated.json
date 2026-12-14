@@ -1,0 +1,2078 @@
+[
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s18",
+  "title_en": "CHAPTER 2. SMS REGULATORY REQUIREMENTS",
+  "title_vi_partial": "CHAPTER 2. SMS REGULATORY REQUIREMENTS"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s26",
+  "title_en": "3.4 COMMONALITIES BETWEEN QMS AND SMS IN AUDIT-TRIGGERED HAZARD MANAGEMENT",
+  "title_vi_partial": "3.4 COMMONALITIES BETWEEN QMS và SMS IN đánh giá/kiểm toán-TRIGGERED mối nguy quản lý"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s34",
+  "title_en": "CHAPTER 6. SAFETY ACCOUNTABILITY AND RESPONSIBILITY",
+  "title_vi_partial": "CHAPTER 6. an toàn ACCOUNTABILITY và trách nhiệm"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s37",
+  "title_en": "6.3 CEO/ ACCOUNTABLE EXECUTIVE",
+  "title_vi_partial": "6.3 CEO/ ACCOUNTABLE EXECUTIVE"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s42",
+  "title_en": "6.8 MAINTENANCE SAFETY ACTION GROUP (MSAG)",
+  "title_vi_partial": "6.8 Bảo dưỡng an toàn ACTION GROUP (MSAG)"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s44",
+  "title_en": "CHAPTER 7. SAFETY CULTURE AND NON-PUNITIVE REPORTING POLICY",
+  "title_vi_partial": "CHAPTER 7. an toàn CULTURE và NON-PUNITIVE báo cáo chính sách"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s52",
+  "title_en": "8.2 IDENTIFICATION OF CLEAR POLICY AND OBJECTIVES",
+  "title_vi_partial": "8.2 IDENTIFICATION của CLEAR chính sách và OBJECTIVES"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s56",
+  "title_en": "8.6 MSAG WEEKLY MEETING",
+  "title_vi_partial": "8.6 MSAG WEEKLY MEETING"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s57",
+  "title_en": "8.7 COORDINATION WITH SAFETY AOC FOR REPORT HANDLING",
+  "title_vi_partial": "8.7 COORDINATION WITH an toàn AOC FOR báo cáo HANDLING"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s67",
+  "title_en": "CHAPTER 10. SAFETY PERFORMANCE MONITORING AND MESUREMENT",
+  "title_vi_partial": "CHAPTER 10. an toàn PERFORMANCE MONITORING và MESUREMENT"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s71",
+  "title_en": "10.4 SAFETY PERFORMANCE TARGETS (SPT)",
+  "title_vi_partial": "10.4 An toàn PERFORMANCE TARGETS (SPT)"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s72",
+  "title_en": "10.5 DATA SOURCES FOR SPI MONITORING",
+  "title_vi_partial": "10.5 DATA SOURCES FOR SPI MONITORING"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s74",
+  "title_en": "10.7 INTEGRATION WITH HAZARD AND RISK MANAGEMENT",
+  "title_vi_partial": "10.7 INTEGRATION WITH mối nguy và RISK quản lý"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s75",
+  "title_en": "CHAPTER 11. SAFETY RELATED INVESTIGATIONS AND REMEDIAL ACTIONS",
+  "title_vi_partial": "CHAPTER 11. an toàn RELATED INVESTIGATIONS và REMEDIAL ACTIONS"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s91",
+  "title_en": "14.2 MASTER LIST OF CONTROLLED DOCUMENTS/FORMS",
+  "title_vi_partial": "14.2 MASTER LIST của CONTROLLED DOCUMENTS/FORMS"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s92",
+  "title_en": "14.3 RECORDS/DOCUMENTS MAINTAINED BY SAFETY SECTION",
+  "title_vi_partial": "14.3 RECORDS/DOCUMENTS MAINTAINED BY an toàn SECTION"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s97",
+  "title_en": "15.3 IDENTIFICATION AND DESCRIPTION OF THE CHANGE",
+  "title_vi_partial": "15.3 IDENTIFICATION và DESCRIPTION của THE CHANGE"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s98",
+  "title_en": "15.4 ASSESSMENT OF THE CRITICALITY AND IMPACT",
+  "title_vi_partial": "15.4 ASSESSMENT của THE CRITICALITY và IMPACT"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s99",
+  "title_en": "15.5 EXISTING CONTROLS AND IMPLEMENTATION OF NEW CONTROLS",
+  "title_vi_partial": "15.5 EXISTING CONTROLS và IMPLEMENTATION của NEW CONTROLS"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s100",
+  "title_en": "15.6 CHANGE IMPLEMENTATION AND MONITORING",
+  "title_vi_partial": "15.6 CHANGE IMPLEMENTATION và MONITORING"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s101",
+  "title_en": "15.7 INTEGRATION OF CHANGE MANAGEMENT WITH SAFETY PERFORMANCE MONITORING",
+  "title_vi_partial": "15.7 INTEGRATION của CHANGE quản lý WITH an toàn PERFORMANCE MONITORING"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s102",
+  "title_en": "15.8 CHANGE MANAGEMENT INTERFACE WITH VIETJET AOC",
+  "title_vi_partial": "15.8 CHANGE quản lý INTERFACE WITH VIETJET AOC"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s103",
+  "title_en": "CHAPTER 16. EMERGENCY RESPONSE PLAN",
+  "title_vi_partial": "CHAPTER 16. khẩn cấp RESPONSE PLAN"
+ },
+ {
+  "docId": "engineering-amo-sms-iss01rev02-10aug2026",
+  "sectionId": "s107",
+  "title_en": "16.4 COORDINATION WITH OPERATOR’S ERP",
+  "title_vi_partial": "16.4 COORDINATION WITH người khai thác’S ERP"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s10",
+  "title_en": "0.3 TCAR PART 145 REQUIREMENTS CROSS REFERENCE TO CAAV MOPM",
+  "title_vi_partial": "0.3 TCAR PART 145 REQUIREMENTS CROSS tài liệu tham chiếu TO CAAV MOPM"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s16",
+  "title_en": "1.5 PROCEDURES FOR AMENDMENTS AND CHANGES TO THE CAAT MOPM SUPPLEMENT",
+  "title_vi_partial": "1.5 PROCEDURES FOR AMENDMENTS và CHANGES TO THE CAAT MOPM SUPPLEMENT"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s19",
+  "title_en": "2.1 ACCEPTANCE/INSPECTION OF AIRCRAFT COMPONENTS AND MATERIALS",
+  "title_vi_partial": "2.1 ACCEPTANCE/kiểm tra của tàu bay COMPONENTS và MATERIALS"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s23",
+  "title_en": "2.5 MAINTENANCE DOCUMENTATION IN USE AND ITS COMPLETION",
+  "title_vi_partial": "2.5 Bảo dưỡng DOCUMENTATION IN USE và ITS COMPLETION"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s25",
+  "title_en": "2.7 RECTIFICATION OF DEFECT ARISING DURING BASE MAINTENANCE",
+  "title_vi_partial": "2.7 Khắc phục của hỏng hóc/khuyết tật ARISING DURING bảo dưỡng nội trường"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s29",
+  "title_en": "2.11 CONTROL OF COMPUTER MAINTENANCE RECORDS SYSTEMS",
+  "title_vi_partial": "2.11 Kiểm soát của COMPUTER bảo dưỡng RECORDS SYSTEMS"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s30",
+  "title_en": "2.12 CRITICAL MAINTENANCE TASKS AND ERROR-CAPTURING METHODS",
+  "title_vi_partial": "2.12 CRITICAL bảo dưỡng TASKS và ERROR-CAPTURING METHODS"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s32",
+  "title_en": "2.14 PROCEDURES TO DETECT AND RECTIFY MAINTENANCE ERRORS",
+  "title_vi_partial": "2.14 PROCEDURES TO DETECT và RECTIFY bảo dưỡng ERRORS"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s33",
+  "title_en": "PART 3. MANAGEMENT SYSTEM PROCEDURES",
+  "title_vi_partial": "PART 3. quản lý SYSTEM PROCEDURES"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s40",
+  "title_en": "3.7 IMMEDIATE SAFETY ACTION AND COORDINATION WITH THE OPERATOR’S ERP",
+  "title_vi_partial": "3.7 IMMEDIATE an toàn ACTION và COORDINATION WITH THE người khai thác’S ERP"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s42",
+  "title_en": "3.9 CERTIFYING STAFF AND SUPPORT STAFF QUALIFICATIONS AND TRAINING PROCEDURES",
+  "title_vi_partial": "3.9 Nhân viên xác nhận hoàn thành bảo dưỡng và SUPPORT nhân viên QUALIFICATIONS và đào tạo PROCEDURES"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s47",
+  "title_en": "3.14 CONTROL OF THE PROCESS FOR EXEMPTIONS FROM AIRCRAFT/AIRCRAFT COMPONENT MAINTENANCE TASKS",
+  "title_vi_partial": "3.14 Kiểm soát của THE PROCESS FOR EXEMPTIONS FROM tàu bay/tàu bay thiết bị/thành phần bảo dưỡng TASKS"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s48",
+  "title_en": "3.15 CONCESSION CONTROL FOR DEVIATIONS FROM ORGANISATIONAL PROCEDURES",
+  "title_vi_partial": "3.15 CONCESSION kiểm soát FOR DEVIATIONS FROM ORGANISATIONAL PROCEDURES"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s49",
+  "title_en": "3.16 QUALIFICATION PROCEDURE FOR SPECIALISED ACTIVITIES (NDT)",
+  "title_vi_partial": "3.16 QUALIFICATION quy trình FOR SPECIALISED ACTIVITIES (NDT)"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s50",
+  "title_en": "3.17 MANAGEMENT OF EXTERNAL WORKING TEAMS",
+  "title_vi_partial": "3.17 Quản lý của EXTERNAL WORKING TEAMS"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s52",
+  "title_en": "PART 4. SUPPORTING DOCUMENTS",
+  "title_vi_partial": "PART 4. SUPPORTING DOCUMENTS"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s54",
+  "title_en": "4.2 LIST OF SUBCONTRACTORS AS PER 145.A.75(B):",
+  "title_vi_partial": "4.2 LIST của SUBCONTRACTORS AS PER 145.A.75(B):"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s55",
+  "title_en": "4.3 LIST OF CONTRACTED ORGANISATIONS AS PER 145.A.70(A)16 .",
+  "title_vi_partial": "4.3 LIST của CONTRACTED ORGANISATIONS AS PER 145.A.70(A)16 ."
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s56",
+  "title_en": "4.4 LIST OF MANDATORY OCCURRENCE LISTS AS PER CAAT REQUIREMENTS NO.22:",
+  "title_vi_partial": "4.4 LIST của MANDATORY OCCURRENCE LISTS AS PER CAAT REQUIREMENTS NO.22:"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s57",
+  "title_en": "4.5 LIST OF LINE MAINTENANCE LOCATIONS AS PER 145.A.75(D)",
+  "title_vi_partial": "4.5 LIST của bảo dưỡng ngoại trường LOCATIONS AS PER 145.A.75(D)"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s59",
+  "title_en": "4.7 CONTACT LIST FOR COORDINATION WITH RELEVANT LOCAL DEPARTMENT AND OPERATOR’S ERP - THAI VIETJET",
+  "title_vi_partial": "4.7 CONTACT LIST FOR COORDINATION WITH RELEVANT LOCAL DEPARTMENT và người khai thác’S ERP - THAI VIETJET"
+ },
+ {
+  "docId": "engineering-caat-mopm-supplement-iss04rev00-19may2026",
+  "sectionId": "s60",
+  "title_en": "4.8 LIST OF REQUIRED ERROR CAPTURING METHOD",
+  "title_vi_partial": "4.8 LIST của REQUIRED ERROR CAPTURING METHOD"
+ },
+ {
+  "docId": "engineering-coc-iss01rev00-15oct2026",
+  "sectionId": "s10",
+  "title_en": "II. HỆ THỐNG GIÁ TRỊ CỐT LÕI VÀ HÀNH VI CHUẨN MỰC/ CORE VALUES AND STANDARD BEHAVIOURS",
+  "title_vi_partial": "II. HỆ THỐNG GIÁ TRỊ CỐT LÕI VÀ HÀNH VI CHUẨN MỰC/ CORE VALUES và STANDARD BEHAVIOURS"
+ },
+ {
+  "docId": "engineering-coc-iss01rev00-15oct2026",
+  "sectionId": "s11",
+  "title_en": "III. VAI TRÒ VÀ TRÁCH NHIỆM/ ROLES AND RESPONSIBILITIES",
+  "title_vi_partial": "III. VAI TRÒ VÀ TRÁCH NHIỆM/ ROLES và RESPONSIBILITIES"
+ },
+ {
+  "docId": "engineering-coc-iss01rev00-15oct2026",
+  "sectionId": "s13",
+  "title_en": "V. TRIỂN KHAI, ĐÀO TẠO VÀ DUY TRÌ VĂN HÓA/ IMPLEMENTATION, TRAINING AND SUSTAINING THE CULTURE",
+  "title_vi_partial": "V. TRIỂN KHAI, ĐÀO TẠO VÀ DUY TRÌ VĂN HÓA/ IMPLEMENTATION, đào tạo và SUSTAINING THE CULTURE"
+ },
+ {
+  "docId": "engineering-dap-iss02rev02-29apr2026",
+  "sectionId": "s12",
+  "title_en": "CHAPTER 2 AIRCRAFT DE-ICING / ANTI-ICING OPERATIONS MANAGEMENT",
+  "title_vi_partial": "CHAPTER 2 tàu bay DE-ICING / ANTI-ICING OPERATIONS quản lý"
+ },
+ {
+  "docId": "engineering-emk-fak-storage-usage-iss04rev01-15nov2025",
+  "sectionId": "s10",
+  "title_en": "3. HỘP SƠ CỨU/ HỘP CẤP CỨU/ TÚI BẢO HỘ Y TẾ ĐƯỢC PHÉP SỬ DỤNG TRÊN TÀU BAY VIETJET /SERVICEABLE FAK/ EMK/ UPK TO BE USED ON VJC FLEET",
+  "title_vi_partial": "3. HỘP SƠ CỨU/ HỘP CẤP CỨU/ TÚI BẢO HỘ Y TẾ ĐƯỢC PHÉP SỬ DỤNG TRÊN TÀU BAY VIETJET /SERVICEABLE FAK/ EMK/ UPK TO BE USED ON VJC FLEET"
+ },
+ {
+  "docId": "engineering-emk-fak-storage-usage-iss04rev01-15nov2025",
+  "sectionId": "s11",
+  "title_en": "4. QUY TRÌNH KIỂM TRA/ PHỤC HỒI VÀ CẤP THẺ ĐƯA HỘP SƠ CỨU/ HỘP CẤP CỨU/ TÚI BẢO HỘ Y TẾ VÀO SỬ DỤNG /PROCEDURE FOR INSPECTION / RESTORATION OF FAK/ EMK/ UPK AND RELEASING INTO SERVICE",
+  "title_vi_partial": "4. QUY TRÌNH KIỂM TRA/ PHỤC HỒI VÀ CẤP THẺ ĐƯA HỘP SƠ CỨU/ HỘP CẤP CỨU/ TÚI BẢO HỘ Y TẾ VÀO SỬ DỤNG /quy trình FOR kiểm tra / RESTORATION của FAK/ EMK/ UPK và RELEASING INTO SERVICE"
+ },
+ {
+  "docId": "engineering-emk-fak-storage-usage-iss04rev01-15nov2025",
+  "sectionId": "s12",
+  "title_en": "5. QUY ĐỊNH SỬ DỤNG HỘP SƠ CỨU/ HỘP CẤP CỨU/ TÚI BẢO HỘ Y TẾ TRÊN CHUYẾN BAY /FAK /EMK /UPK USAGE INSTRUCTION",
+  "title_vi_partial": "5. QUY ĐỊNH SỬ DỤNG HỘP SƠ CỨU/ HỘP CẤP CỨU/ TÚI BẢO HỘ Y TẾ TRÊN CHUYẾN BAY /FAK /EMK /UPK USAGE INSTRUCTION"
+ },
+ {
+  "docId": "engineering-emk-fak-storage-usage-iss04rev01-15nov2025",
+  "sectionId": "s13",
+  "title_en": "6. HOÀN TRẢ HỘP SƠ CỨU/ HỘP CẤP CỨU/ TÚI BẢO HỘ Y TẾ ĐÃ QUA SỬ DỤNG VỀ KHO /RETURN UNSERVICEABLE FAK/ EMK/ UPK TO STORE",
+  "title_vi_partial": "6. HOÀN TRẢ HỘP SƠ CỨU/ HỘP CẤP CỨU/ TÚI BẢO HỘ Y TẾ ĐÃ QUA SỬ DỤNG VỀ KHO /RETURN UNSERVICEABLE FAK/ EMK/ UPK TO STORE"
+ },
+ {
+  "docId": "engineering-emk-fak-storage-usage-iss04rev01-15nov2025",
+  "sectionId": "s15",
+  "title_en": "8. QUI TRÌNH THAY ĐỔI DANH MỤC THUỐC ĐƯỢC PHÊ CHUẨN /REVISION OF MEDICINE AND MEDICAL ARTICLE INDEX",
+  "title_vi_partial": "8. QUI TRÌNH THAY ĐỔI DANH MỤC THUỐC ĐƯỢC PHÊ CHUẨN /sửa đổi/phiên bản của MEDICINE và MEDICAL ARTICLE INDEX"
+ },
+ {
+  "docId": "engineering-etlb-manual-iss01rev02-07may2026",
+  "sectionId": "s25",
+  "title_en": "CHAPTER 2 HARDWARE & SOFTWARE",
+  "title_vi_partial": "CHAPTER 2 HARDWARE & SOFTWARE"
+ },
+ {
+  "docId": "engineering-etlb-manual-iss01rev02-07may2026",
+  "sectionId": "s26",
+  "title_en": "2.1 HARDWARE DESCRIPTION & USAGE",
+  "title_vi_partial": "2.1 HARDWARE DESCRIPTION & USAGE"
+ },
+ {
+  "docId": "engineering-etlb-manual-iss01rev02-07may2026",
+  "sectionId": "s27",
+  "title_en": "2.2 SOFTWARE DESCRIPTION & USAGE",
+  "title_vi_partial": "2.2 SOFTWARE DESCRIPTION & USAGE"
+ },
+ {
+  "docId": "engineering-etlb-manual-iss01rev02-07may2026",
+  "sectionId": "s29",
+  "title_en": "2.4 LEAVE DATA ON GROUND",
+  "title_vi_partial": "2.4 LEAVE DATA ON GROUND"
+ },
+ {
+  "docId": "engineering-etlb-manual-iss01rev02-07may2026",
+  "sectionId": "s47",
+  "title_en": "6.3 APPENDIX 3 – TECHNICAL, GROUND STAFF AND PILOT PHRASEOLOGY",
+  "title_vi_partial": "6.3 Phụ lục 3 – TECHNICAL, GROUND nhân viên và PILOT PHRASEOLOGY"
+ },
+ {
+  "docId": "engineering-lmm-iss02rev16-03jun2026",
+  "sectionId": "s15",
+  "title_en": "2.1 DOCUMENTS CARRIED ON BOARD VIETJET AIR AIRCRAFT",
+  "title_vi_partial": "2.1 DOCUMENTS CARRIED ON BOARD VIETJET AIR tàu bay"
+ },
+ {
+  "docId": "engineering-lmm-iss02rev16-03jun2026",
+  "sectionId": "s20",
+  "title_en": "2.6 USE AND COMPLETION OF LINE MAINTENANCE DOCUMENTATIONS",
+  "title_vi_partial": "2.6 USE và COMPLETION của bảo dưỡng ngoại trường DOCUMENTATIONS"
+ },
+ {
+  "docId": "engineering-lmm-iss02rev16-03jun2026",
+  "sectionId": "s23",
+  "title_en": "2.9 AIRCRAFT DENT AND BUCKLE CHART",
+  "title_vi_partial": "2.9 Tàu bay DENT và BUCKLE CHART"
+ },
+ {
+  "docId": "engineering-lmm-iss02rev16-03jun2026",
+  "sectionId": "s24",
+  "title_en": "2.10 DOCUMENTS ALLOCATED TO LINE STATIONS",
+  "title_vi_partial": "2.10 DOCUMENTS ALLOCATED TO LINE STATIONS"
+ },
+ {
+  "docId": "engineering-lmm-iss02rev16-03jun2026",
+  "sectionId": "s26",
+  "title_en": "2.12 AIRCRAFT WORK ORDER/ WORK PACK ISSUANCE AND ACCOMPLISHMENT",
+  "title_vi_partial": "2.12 Tàu bay phiếu công việc (WO)/ WORK PACK ISSUANCE và ACCOMPLISHMENT"
+ },
+ {
+  "docId": "engineering-lmm-iss02rev16-03jun2026",
+  "sectionId": "s29",
+  "title_en": "2.15 CONTROL OF THE USE OF BLANKING AND LOCKING DEVICES",
+  "title_vi_partial": "2.15 Kiểm soát của THE USE của BLANKING và LOCKING DEVICES"
+ },
+ {
+  "docId": "engineering-lmm-iss02rev16-03jun2026",
+  "sectionId": "s36",
+  "title_en": "2.22 LRU ROBBERY (CANNIBALIZATION) AND SWAPPING ON VJC AIRCRAFT",
+  "title_vi_partial": "2.22 LRU ROBBERY (CANNIBALIZATION) và SWAPPING ON VJC tàu bay"
+ },
+ {
+  "docId": "engineering-lmm-iss02rev16-03jun2026",
+  "sectionId": "s37",
+  "title_en": "2.23 RE-CERTIFYING A COMPONENT/ PART REMOVED FROM AIRCRAFT",
+  "title_vi_partial": "2.23 RE-CERTIFYING A thiết bị/thành phần/ PART REMOVED FROM tàu bay"
+ },
+ {
+  "docId": "engineering-lmm-iss02rev16-03jun2026",
+  "sectionId": "s38",
+  "title_en": "2.24 HANDLING AIRCRAFT PARTS AND MATERIAL",
+  "title_vi_partial": "2.24 HANDLING tàu bay PARTS và MATERIAL"
+ },
+ {
+  "docId": "engineering-lmm-iss02rev16-03jun2026",
+  "sectionId": "s39",
+  "title_en": "2.25 RVSM, PBN, CAT II/III, CPDLC, ADS-C, NAT HLA, PBCS MAINTENANCE PROCEDURE",
+  "title_vi_partial": "2.25 RVSM, PBN, CAT II/III, CPDLC, ADS-C, NAT HLA, PBCS bảo dưỡng quy trình"
+ },
+ {
+  "docId": "engineering-lmm-iss02rev16-03jun2026",
+  "sectionId": "s40",
+  "title_en": "2.26 CRITICAL TASK CERTIFICATION",
+  "title_vi_partial": "2.26 CRITICAL TASK CERTIFICATION"
+ },
+ {
+  "docId": "engineering-lmm-iss02rev16-03jun2026",
+  "sectionId": "s44",
+  "title_en": "2.30 GROUND SUPPORT EQUIPMENT (GSE) MAINTENANCE",
+  "title_vi_partial": "2.30 GROUND SUPPORT EQUIPMENT (GSE) bảo dưỡng"
+ },
+ {
+  "docId": "engineering-lsw-iss01rev07-28oct2026",
+  "sectionId": "s9",
+  "title_en": "CHAPTER 2. COMPONENT MAINTENANCE CAPABILITY",
+  "title_vi_partial": "CHAPTER 2. thiết bị/thành phần bảo dưỡng CAPABILITY"
+ },
+ {
+  "docId": "engineering-lsw-iss01rev07-28oct2026",
+  "sectionId": "s12",
+  "title_en": "CHAPTER 5. TEMPORARY OUTSTATION",
+  "title_vi_partial": "CHAPTER 5. TEMPORARY OUTSTATION"
+ },
+ {
+  "docId": "engineering-lsw-iss01rev07-28oct2026",
+  "sectionId": "s13",
+  "title_en": "CHAPTER 6. PART FABRICATION",
+  "title_vi_partial": "CHAPTER 6. PART FABRICATION"
+ },
+ {
+  "docId": "engineering-lsw-iss01rev07-28oct2026",
+  "sectionId": "s14",
+  "title_en": "CHAPTER 7. SPECIALIZED SERVICES",
+  "title_vi_partial": "CHAPTER 7. SPECIALIZED SERVICES"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s22",
+  "title_en": "1.7 NOTIFICATION PROCEDURE TO CAAV REGARDING CHANGES TO THE ORGANISATION ACTIVITIES",
+  "title_vi_partial": "1.7 NOTIFICATION quy trình TO CAAV REGARDING CHANGES TO THE tổ chức ACTIVITIES"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s23",
+  "title_en": "1.8 HCMC OFFICE - FACILITIES LOCATIONS",
+  "title_vi_partial": "1.8 HCMC OFFICE - FACILITIES LOCATIONS"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s31",
+  "title_en": "2.3 TIME AND CONTINUING AIRWORTHINESS WORK RECORDS, RESPONSIBILITIES, RETENTION, AND ACCESS",
+  "title_vi_partial": "2.3 TIME và duy trì đủ điều kiện bay WORK RECORDS, RESPONSIBILITIES, lưu trữ, và ACCESS"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s34",
+  "title_en": "2.6 NON-MANDATORY MODIFICATION PROCEDURE",
+  "title_vi_partial": "2.6 NON-MANDATORY MODIFICATION quy trình"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s42",
+  "title_en": "2.14 DOCUMENTATION AND MAINTENANCE DATA CONTROL AND DISTRIBUTION",
+  "title_vi_partial": "2.14 DOCUMENTATION và bảo dưỡng DATA kiểm soát và DISTRIBUTION"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s43",
+  "title_en": "2.15 CONTROLLING LLP AND HARD TIME COMPONENTS",
+  "title_vi_partial": "2.15 CONTROLLING LLP và HARD TIME COMPONENTS"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s44",
+  "title_en": "2.16 ADDING VARIANT AIRCRAFT AND AIRCRAFT TYPE TO VJC’S FLEET",
+  "title_vi_partial": "2.16 ADDING VARIANT tàu bay và tàu bay TYPE TO VJC’S FLEET"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s51",
+  "title_en": "2.23 MAINTENANCE OF PBN (RNAV and RNP) equipment",
+  "title_vi_partial": "2.23 Bảo dưỡng của PBN (RNAV và RNP) equipment"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s53",
+  "title_en": "2.25 ALL WEATHER OPERATION MAINTENANCE CONTROL PROCEDURE",
+  "title_vi_partial": "2.25 ALL WEATHER OPERATION bảo dưỡng kiểm soát quy trình"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s54",
+  "title_en": "2.26 SPECIAL FLIGHT PERMIT/ FERRY FLIGHT PERMIT",
+  "title_vi_partial": "2.26 SPECIAL FLIGHT PERMIT/ FERRY FLIGHT PERMIT"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s55",
+  "title_en": "2.27 CONTROL AND AUTHORIZE VJC MAINTENANCE INSTRUCTOR",
+  "title_vi_partial": "2.27 Kiểm soát và AUTHORIZE VJC bảo dưỡng INSTRUCTOR"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s56",
+  "title_en": "2.28 EXTENDED DIVERSION TIME OPERATION MAINTENANCE PROCEDURE (EDTO)",
+  "title_vi_partial": "2.28 EXTENDED DIVERSION TIME OPERATION bảo dưỡng quy trình (EDTO)"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s57",
+  "title_en": "2.29 ROBBERY (CANNIBALIZATION) AND SWAPPING",
+  "title_vi_partial": "2.29 ROBBERY (CANNIBALIZATION) và SWAPPING"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s60",
+  "title_en": "2.32 NAT HLA (MNPS) MAINTENANCE PROCEDURE",
+  "title_vi_partial": "2.32 NAT HLA (MNPS) bảo dưỡng quy trình"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s63",
+  "title_en": "3.1 MAINTENANCE QUALITY SYSTEM AND AUDITING ACTIVITIES",
+  "title_vi_partial": "3.1 Bảo dưỡng chất lượng SYSTEM và AUDITING ACTIVITIES"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s68",
+  "title_en": "3.6 MONITORING THAT ALL MAINTENANCE IS CARRIED OUT BY AN APPROPRIATE MAINTENANCE ORGANISATION",
+  "title_vi_partial": "3.6 MONITORING THAT ALL bảo dưỡng IS CARRIED OUT BY AN APPROPRIATE tổ chức bảo dưỡng"
+ },
+ {
+  "docId": "engineering-mme-iss05rev13-tr02-01dec2026",
+  "sectionId": "s71",
+  "title_en": "3.9 AIRCRAFT OR AIRCRAFT COMPONENT MAINTENANCE TASKS CONCESSION/ VARIATION/ EXEMPTION PROCESS CONTROL",
+  "title_vi_partial": "3.9 Tàu bay OR tàu bay thiết bị/thành phần bảo dưỡng TASKS CONCESSION/ VARIATION/ EXEMPTION PROCESS kiểm soát"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s14",
+  "title_en": "2.3 VJC APPROVED MAINTENANCE ORGANIZATION CHART",
+  "title_vi_partial": "2.3 VJC APPROVED tổ chức bảo dưỡng CHART"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s18",
+  "title_en": "2.4.4.3 Standard and Compliance Manager",
+  "title_vi_partial": "2.4.4.3 Standard và Compliance Manager"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s23",
+  "title_en": "2.4.4.11 Battery Shop Supervisor",
+  "title_vi_partial": "2.4.4.11 Battery Shop Supervisor"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s26",
+  "title_en": "2.4.4.16 The Responsible NDT Level III",
+  "title_vi_partial": "2.4.4.16 The Responsible NDT Level III"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s27",
+  "title_en": "2.5 PERSONNEL ROSTER - PROCEDURES FOR MAINTAINING & REVISING",
+  "title_vi_partial": "2.5 Nhân viên ROSTER - PROCEDURES FOR MAINTAINING & REVISING"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s28",
+  "title_en": "2.5.5 Employment Summary Information",
+  "title_vi_partial": "2.5.5 Employment Summary Information"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s30",
+  "title_en": "2.6 OPERATIONS, HOUSING, FACILITIES, EQUIPMENT AND MATERIALS",
+  "title_vi_partial": "2.6 OPERATIONS, HOUSING, FACILITIES, EQUIPMENT và MATERIALS"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s32",
+  "title_en": "2.6.4.2 SGN maintenance station, Tan Son Nhat Airport",
+  "title_vi_partial": "2.6.4.2 SGN bảo dưỡng station, Tan Son Nhat Airport"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s33",
+  "title_en": "2.6.4.2.2 Main Store in SGN",
+  "title_vi_partial": "2.6.4.2.2 Main Store in SGN"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s34",
+  "title_en": "2.6.4.2.3 Branch Store in SGN.",
+  "title_vi_partial": "2.6.4.2.3 Branch Store in SGN."
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s36",
+  "title_en": "2.6.4.2.5 Aircraft Tires Storage area and GSE Parking area",
+  "title_vi_partial": "2.6.4.2.5 Tàu bay Tires lưu kho/bảo quản area và GSE Parking area"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s37",
+  "title_en": "2.6.4.2.6 Workshops (including part fabrication)",
+  "title_vi_partial": "2.6.4.2.6 Workshops (including part fabrication)"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s39",
+  "title_en": "2.6.4.3 VTE Base maintenance (Hangar in Vientiane, Laos)",
+  "title_vi_partial": "2.6.4.3 VTE bảo dưỡng nội trường (nhà chứa tàu bay (hangar) in Vientiane, Laos)"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s40",
+  "title_en": "2.6.4.4 HAN maintenance station, Noi Bai airport",
+  "title_vi_partial": "2.6.4.4 HAN bảo dưỡng station, Noi Bai airport"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s42",
+  "title_en": "2.6.4.4.3 Workshop (Wheel shop - Noi Bai International Airport)",
+  "title_vi_partial": "2.6.4.4.3 Xưởng (bánh xe shop - Noi Bai International Airport)"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s43",
+  "title_en": "2.6.4.5 DAD Line maintenance office and store, Danang airport",
+  "title_vi_partial": "2.6.4.5 DAD bảo dưỡng ngoại trường office và store, Danang airport"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s44",
+  "title_en": "2.6.4.6 CXR Line maintenance office and store, Cam Ranh airport",
+  "title_vi_partial": "2.6.4.6 CXR bảo dưỡng ngoại trường office và store, Cam Ranh airport"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s45",
+  "title_en": "2.6.4.7 HPH Line maintenance office and store, Cat Bi airport",
+  "title_vi_partial": "2.6.4.7 HPH bảo dưỡng ngoại trường office và store, Cat Bi airport"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s46",
+  "title_en": "2.6.4.8 VCA Line maintenance office and store in Can Tho airport",
+  "title_vi_partial": "2.6.4.8 VCA bảo dưỡng ngoại trường office và store in Can Tho airport"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s47",
+  "title_en": "2.6.4.9 PQC Line maintenance office and store in Phu Quoc Airport",
+  "title_vi_partial": "2.6.4.9 PQC bảo dưỡng ngoại trường office và store in Phu Quoc Airport"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s48",
+  "title_en": "2.6.4.10 VII line maintenance office and store in Vinh airport",
+  "title_vi_partial": "2.6.4.10 VII bảo dưỡng ngoại trường office và store in Vinh airport"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s53",
+  "title_en": "2.7.7 Maintenance Away from the Approved Locations",
+  "title_vi_partial": "2.7.7 Bảo dưỡng Away from the Approved Locations"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s54",
+  "title_en": "2.8 CAPABILITY EVALUATION PROCEDURES",
+  "title_vi_partial": "2.8 CAPABILITY EVALUATION PROCEDURES"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s56",
+  "title_en": "2.8.5.2 Quality Assurance Department Assessment",
+  "title_vi_partial": "2.8.5.2 Chất lượng Assurance Department Assessment"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s58",
+  "title_en": "2.9 NOTIFICATION PROCEDURE TO THE AUTHORITY REGARDING CHANGES TO VJC’S ACTIVITIES/ APPROVAL/ LOCATION/ PERSONNEL",
+  "title_vi_partial": "2.9 NOTIFICATION quy trình TO THE AUTHORITY REGARDING CHANGES TO VJC’S ACTIVITIES/ phê duyệt/ LOCATION/ nhân viên"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s61",
+  "title_en": "2.10.10 Implementation and Distribution of New Revision",
+  "title_vi_partial": "2.10.10 Implementation và Distribution của New sửa đổi/phiên bản"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s66",
+  "title_en": "3.1.5 Inspection and Acceptance of Tools and Equipment",
+  "title_vi_partial": "3.1.5 Kiểm tra và Acceptance của Tools và Equipment"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s67",
+  "title_en": "3.1.5.2 Inspection, Acceptance of Tools and Equipment after Calibration, Maintenance and Repair",
+  "title_vi_partial": "3.1.5.2 Kiểm tra, Acceptance của Tools và Equipment after hiệu chuẩn, bảo dưỡng và sửa chữa"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s68",
+  "title_en": "3.1.7 Tools and Equipment Controlling and Transferring",
+  "title_vi_partial": "3.1.7 Tools và Equipment Controlling và Transferring"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s69",
+  "title_en": "3.1.7.2 Distribution and Returning of Tool",
+  "title_vi_partial": "3.1.7.2 Distribution và Returning của Tool"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s70",
+  "title_en": "3.1.7.5 Tool and equipment Transferring",
+  "title_vi_partial": "3.1.7.5 Tool và equipment Transferring"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s72",
+  "title_en": "3.1.8.2 Control of lost tool/ equipment during performance of maintenance",
+  "title_vi_partial": "3.1.8.2 Kiểm soát của lost tool/ equipment during performance của bảo dưỡng"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s73",
+  "title_en": "3.1.10 Alternative Tooling (Tool, Equipment) Equivalence Assessment",
+  "title_vi_partial": "3.1.10 Alternative dụng cụ (Tool, Equipment) Equivalence Assessment"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s74",
+  "title_en": "3.1.10.3 Maintenance Data Not Stating The Possibility To Use Alternative Tooling",
+  "title_vi_partial": "3.1.10.3 Bảo dưỡng Data Not Stating The Possibility To Use Alternative dụng cụ"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s75",
+  "title_en": "3.1.10.6 Acceptance and Validation of Alternate Tooling",
+  "title_vi_partial": "3.1.10.6 Acceptance và Validation của Alternate dụng cụ"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s78",
+  "title_en": "3.2.4.3 Parts and Materials Identification, Tagging",
+  "title_vi_partial": "3.2.4.3 Parts và Materials Identification, Tagging"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s80",
+  "title_en": "3.2.4.5 Shelf-Life, Life limit control of Parts and Materials",
+  "title_vi_partial": "3.2.4.5 Shelf-Life, Life limit kiểm soát của Parts và Materials"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s81",
+  "title_en": "3.2.4.7 Return unused parts",
+  "title_vi_partial": "3.2.4.7 Return unused parts"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s84",
+  "title_en": "3.2.4.14 Packing and shipping of parts for repair/ transfer",
+  "title_vi_partial": "3.2.4.14 Packing và shipping của parts for sửa chữa/ transfer"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s87",
+  "title_en": "3.3.4.5 Final Inspection and Approval for Return to Service",
+  "title_vi_partial": "3.3.4.5 Final kiểm tra và phê duyệt for Return to Service"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s88",
+  "title_en": "3.3.5.6 Final Inspection and Approval for Return to Service",
+  "title_vi_partial": "3.3.5.6 Final kiểm tra và phê duyệt for Return to Service"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s89",
+  "title_en": "3.3.6.3 Fabrication Part number identification",
+  "title_vi_partial": "3.3.6.3 Fabrication Part number identification"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s91",
+  "title_en": "3.3.6.8 First article inspection (FAI)",
+  "title_vi_partial": "3.3.6.8 First article kiểm tra (FAI)"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s92",
+  "title_en": "3.3.6.10 Composition Of The Fabrication File And Archive",
+  "title_vi_partial": "3.3.6.10 Composition Of The Fabrication File And lưu trữ"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s93",
+  "title_en": "3.4 MAINTENANCE AWAY FROM THE APPROVED LOCATIONS",
+  "title_vi_partial": "3.4 Bảo dưỡng AWAY FROM THE APPROVED LOCATIONS"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s94",
+  "title_en": "3.4.4 Procedures for the Work Performed Away From Approved Locations",
+  "title_vi_partial": "3.4.4 Procedures for the Work Performed Away From Approved Locations"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s99",
+  "title_en": "3.6.6.3 Transferring requirements from operator to VJC AMO maintenance personnel",
+  "title_vi_partial": "3.6.6.3 Transferring requirements from người khai thác to VJC AMO bảo dưỡng nhân viên"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s100",
+  "title_en": "3.7 MAINTENANCE DOCUMENTATION IN USE AND ITS COMPLETION/ TECHNICAL RECORD CONTROL",
+  "title_vi_partial": "3.7 Bảo dưỡng DOCUMENTATION IN USE và ITS COMPLETION/ TECHNICAL hồ sơ kiểm soát"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s101",
+  "title_en": "3.7.5 Composition of the Work Package",
+  "title_vi_partial": "3.7.5 Composition của the Work Package"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s104",
+  "title_en": "3.7.7.5 Storage and Retrieval Component Maintenance Records",
+  "title_vi_partial": "3.7.7.5 Lưu kho/bảo quản và Retrieval thiết bị/thành phần bảo dưỡng Records"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s106",
+  "title_en": "3.8.5 Mandatory occurrence to be reported",
+  "title_vi_partial": "3.8.5 Mandatory occurrence to be reported"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s110",
+  "title_en": "3.9 MAN-HOUR PLANNING AND PRODUCTION PLANNING",
+  "title_vi_partial": "3.9 MAN-HOUR kế hoạch và PRODUCTION kế hoạch"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s111",
+  "title_en": "3.9.5 Control of Man-hour Planning vesus Scheduled Maintenance work",
+  "title_vi_partial": "3.9.5 Kiểm soát của Man-hour kế hoạch vesus bảo dưỡng định kỳ work"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s112",
+  "title_en": "3.9.5.2 Hangar Visit Plan Versus Man-Hour Plan",
+  "title_vi_partial": "3.9.5.2 Nhà chứa tàu bay (hangar) Visit Plan Versus Man-Hour Plan"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s113",
+  "title_en": "3.9.5.4 Procedure to manage risks of work force unbalances",
+  "title_vi_partial": "3.9.5.4 Quy trình to manage risks của work force unbalances"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s115",
+  "title_en": "3.9.6.2 Preparation of maintenance tasks/checks",
+  "title_vi_partial": "3.9.6.2 Preparation của bảo dưỡng tasks/checks"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s116",
+  "title_en": "3.10 SUPPLIER EVALUATION AND CONTRACTOR/SUBCONTRACT CONTROL PROCEDURE",
+  "title_vi_partial": "3.10 Nhà cung cấp EVALUATION và CONTRACTOR/SUBCONTRACT kiểm soát quy trình"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s127",
+  "title_en": "4.2.6 Component/ Material Certification",
+  "title_vi_partial": "4.2.6 Thiết bị/thành phần/ Material Certification"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s130",
+  "title_en": "4.2.7.2 Acceptance of Serviceable Item Removed from Aircraft/ Next Higher Assembly (NHA)",
+  "title_vi_partial": "4.2.7.2 Acceptance của Serviceable Item Removed from tàu bay/ Next Higher Assembly (NHA)"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s131",
+  "title_en": "4.2.7.3 Acceptance of part transfer between VJC stores",
+  "title_vi_partial": "4.2.7.3 Acceptance của part transfer between VJC stores"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s138",
+  "title_en": "4.5.7 Notification process (when necessary) to the customer/operator, manufacturer and authority",
+  "title_vi_partial": "4.5.7 Notification process (when necessary) to the customer/người khai thác, manufacturer và authority"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s139",
+  "title_en": "4.6 FINAL INSPECTIONS AND RETURN TO SERVICE",
+  "title_vi_partial": "4.6 FINAL INSPECTIONS và RETURN TO SERVICE"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s141",
+  "title_en": "4.6.5 Impossibility to Sign a Release Certificate:",
+  "title_vi_partial": "4.6.5 Impossibility to Sign a Release giấy chứng nhận:"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s142",
+  "title_en": "4.6.6.1 Issue of CRS after defect rectification – Line maintenance",
+  "title_vi_partial": "4.6.6.1 Issue của CRS after hỏng hóc/khuyết tật khắc phục – bảo dưỡng ngoại trường"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s143",
+  "title_en": "4.6.6.3 Issue of a Certification Certificate for part/component removed serviceable from aircraft or NHA (Line/Base Maintenance)",
+  "title_vi_partial": "4.6.6.3 Issue của a Certification giấy chứng nhận for part/thiết bị/thành phần removed serviceable from tàu bay or NHA (Line/bảo dưỡng nội trường)"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s145",
+  "title_en": "4.6.9 Issuance and completion instruction of CRS after Base maintenance",
+  "title_vi_partial": "4.6.9 Issuance và completion instruction của CRS after bảo dưỡng nội trường"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s151",
+  "title_en": "4.9.5.4 Inspecting and Evaluating Calibration Results",
+  "title_vi_partial": "4.9.5.4 Inspecting và Evaluating hiệu chuẩn Results"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s154",
+  "title_en": "4.10.4.7 Part and Material Incoming Inspection staff (Store Inspector)",
+  "title_vi_partial": "4.10.4.7 Part và Material kiểm tra đầu vào nhân viên (Store Inspector)"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s155",
+  "title_en": "4.10.4.10 Demonstration of 6 months Maintenance Experience in 02 Years",
+  "title_vi_partial": "4.10.4.10 Demonstration của 6 months bảo dưỡng Experience in 02 Years"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s159",
+  "title_en": "4.10.5.5 Continuation assessment for renewal the authorization",
+  "title_vi_partial": "4.10.5.5 Continuation assessment for renewal the phê chuẩn/ủy quyền"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s164",
+  "title_en": "4.10.6.7 Component Certifying Staff (Aviation Repair Specialist)",
+  "title_vi_partial": "4.10.6.7 Thiết bị/thành phần nhân viên xác nhận hoàn thành bảo dưỡng (Aviation sửa chữa Specialist)"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s165",
+  "title_en": "4.10.8 Written Warning, Limitation/Suspension of Authorization Certificate",
+  "title_vi_partial": "4.10.8 Written Warning, Limitation/Suspension của phê chuẩn/ủy quyền giấy chứng nhận"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s167",
+  "title_en": "4.10.10 Temporary Authorization – Dispensation (One-Off Authorization)",
+  "title_vi_partial": "4.10.10 Temporary phê chuẩn/ủy quyền – Dispensation (One-Off phê chuẩn/ủy quyền)"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s168",
+  "title_en": "4.10.11 Maintaining Proficiency/ Continuation Training",
+  "title_vi_partial": "4.10.11 Maintaining Proficiency/ Continuation đào tạo"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s170",
+  "title_en": "4.11.6 Auditor Qualification, Experience and Training",
+  "title_vi_partial": "4.11.6 Auditor Qualification, Experience và đào tạo"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s174",
+  "title_en": "4.12 QUALIFYING MECHANICS AND OTHER STAFF",
+  "title_vi_partial": "4.12 QUALIFYING MECHANICS và OTHER nhân viên"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s189",
+  "title_en": "4.12.4.15 Adequate communication and literacy skills Airworthiness Compliance (AC) Executive",
+  "title_vi_partial": "4.12.4.15 Adequate communication và literacy skills đủ điều kiện bay Compliance (AC) Executive"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s190",
+  "title_en": "4.12.4.17 Technical and Planning (TPS) Duty Manager",
+  "title_vi_partial": "4.12.4.17 Technical và kế hoạch (TPS) Duty Manager"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s191",
+  "title_en": "4.12.4.18 Technical and Planning (TPS) Executive",
+  "title_vi_partial": "4.12.4.18 Technical và kế hoạch (TPS) Executive"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s193",
+  "title_en": "4.12.4.20 Support Mechanic Component (Workshop)",
+  "title_vi_partial": "4.12.4.20 Support Mechanic thiết bị/thành phần (xưởng)"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s194",
+  "title_en": "4.12.5 Qualifying Process for Assessor:",
+  "title_vi_partial": "4.12.5 Qualifying Process for Assessor:"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s195",
+  "title_en": "4.13 ESTABLISHING AND MAINTAINING CURRENT TECHNICAL DATA",
+  "title_vi_partial": "4.13 ESTABLISHING và MAINTAINING CURRENT TECHNICAL DATA"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s197",
+  "title_en": "4.13.6 Procedures for Notification of Maintenance Data inaccuracies and ambiguities to the Type Certificate Holder",
+  "title_vi_partial": "4.13.6 Procedures for Notification của bảo dưỡng Data inaccuracies và ambiguities to the Type giấy chứng nhận Holder"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s198",
+  "title_en": "4.13.7 Maintenance Task Cards, Engineering Orders, Engineering Request, Check Sheet and Checklists",
+  "title_vi_partial": "4.13.7 Bảo dưỡng Task Cards, Engineering Orders, Engineering Request, kiểm tra Sheet và Checklists"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s208",
+  "title_en": "4.15.6 Process of Corrective Actions Following Findings from the Competent Authority",
+  "title_vi_partial": "4.15.6 Process của Corrective Actions Following Findings from the Competent Authority"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s209",
+  "title_en": "4.15.7 Description of the Quality feedback reporting system",
+  "title_vi_partial": "4.15.7 Description của the chất lượng feedback báo cáo system"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s210",
+  "title_en": "4.16 CONCESSION FOR DEVIATION FROM MOPM PROCEDURES",
+  "title_vi_partial": "4.16 CONCESSION FOR DEVIATION FROM MOPM PROCEDURES"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s212",
+  "title_en": "4.17 QUALITY NOTICE, BRIEFING, READ AND ACKNOWLEDGE",
+  "title_vi_partial": "4.17 Chất lượng NOTICE, BRIEFING, READ và ACKNOWLEDGE"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s214",
+  "title_en": "4.18 INVESTIGATION OF OCCURRENCE, INCIDENT RELATED TO HUMAN ERROR",
+  "title_vi_partial": "4.18 INVESTIGATION của OCCURRENCE, sự cố RELATED TO HUMAN ERROR"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s215",
+  "title_en": "4.19 HANDLING OF SUSPECTED UNAPPROVED PARTS",
+  "title_vi_partial": "4.19 HANDLING của SUSPECTED UNAPPROVED PARTS"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s217",
+  "title_en": "4.20 SUPERVISION DURING MAINTENANCE PERFORMANCE",
+  "title_vi_partial": "4.20 SUPERVISION DURING bảo dưỡng PERFORMANCE"
+ },
+ {
+  "docId": "engineering-mopm-iss04rev08-tr03-08jun2026",
+  "sectionId": "s218",
+  "title_en": "CHAPTER 5. SUPPORTING DOCUMENTS",
+  "title_vi_partial": "CHAPTER 5. SUPPORTING DOCUMENTS"
+ },
+ {
+  "docId": "engineering-rcpm-iss02rev05-15nov2025",
+  "sectionId": "s17",
+  "title_en": "07 RCPM_Chapter7_RCPforCat II-IIIMaintenance",
+  "title_vi_partial": "07 RCPM_Chapter7_RCPforCat II-IIIMaintenance"
+ },
+ {
+  "docId": "engineering-rcpm-iss02rev05-15nov2025",
+  "sectionId": "s18",
+  "title_en": "08 RCPM_Chapter8_Reporting Format",
+  "title_vi_partial": "08 RCPM_Chapter8_Reporting Format"
+ },
+ {
+  "docId": "engineering-spo-iss01rev00-01jan2027",
+  "sectionId": "s11",
+  "title_en": "III. BỘ CHỈ SỐ AN TOÀN 2027/ SAFETY PERFORMANCE INDICATOR SET 2027",
+  "title_vi_partial": "III. BỘ CHỈ SỐ AN TOÀN 2027/ an toàn PERFORMANCE INDICATOR SET 2027"
+ },
+ {
+  "docId": "engineering-spo-iss01rev00-01jan2027",
+  "sectionId": "s12",
+  "title_en": "IV. RÀ SOÁT VÀ CẬP NHẬT ĐỊNH KỲ/ PERIODIC REVIEW AND UPDATE",
+  "title_vi_partial": "IV. RÀ SOÁT VÀ CẬP NHẬT ĐỊNH KỲ/ PERIODIC REVIEW và UPDATE"
+ },
+ {
+  "docId": "engineering-tpm-iss04rev05-26sep2025",
+  "sectionId": "s19",
+  "title_en": "CHAPTER 2 JOB QUALIFICATION AND ASSESSMENT",
+  "title_vi_partial": "CHAPTER 2 JOB QUALIFICATION và ASSESSMENT"
+ },
+ {
+  "docId": "engineering-tpm-iss04rev05-26sep2025",
+  "sectionId": "s20",
+  "title_en": "2.1 JOB QUALIFICATION AND ASSESSMENT",
+  "title_vi_partial": "2.1 JOB QUALIFICATION và ASSESSMENT"
+ },
+ {
+  "docId": "engineering-tpm-iss04rev05-26sep2025",
+  "sectionId": "s21",
+  "title_en": "2.2 CREDITING PREVIOUS TRAINING AND PRACTICAL EXPERIENCE",
+  "title_vi_partial": "2.2 CREDITING PREVIOUS đào tạo và PRACTICAL EXPERIENCE"
+ },
+ {
+  "docId": "engineering-tpm-iss04rev05-26sep2025",
+  "sectionId": "s22",
+  "title_en": "2.3 ANNUAL TRAINING PLAN DEVELOPMENT",
+  "title_vi_partial": "2.3 ANNUAL đào tạo PLAN DEVELOPMENT"
+ },
+ {
+  "docId": "engineering-tpm-iss04rev05-26sep2025",
+  "sectionId": "s23",
+  "title_en": "CHAPTER 3 TRAINING COURSE DEFINITION",
+  "title_vi_partial": "CHAPTER 3 đào tạo COURSE DEFINITION"
+ },
+ {
+  "docId": "engineering-tpm-iss04rev05-26sep2025",
+  "sectionId": "s37",
+  "title_en": "3.14 RELATIONSHIP BETWEEN TECHNICAL TRAINING SECTION & VIETJET AVIATION ACADEMY (VJAA)",
+  "title_vi_partial": "3.14 RELATIONSHIP BETWEEN TECHNICAL đào tạo SECTION & VIETJET AVIATION ACADEMY (VJAA)"
+ },
+ {
+  "docId": "engineering-tpm-iss04rev05-26sep2025",
+  "sectionId": "s43",
+  "title_en": "4.3 QUALIFYING MECHANICS AND OTHER STAFF TRAINING MATRIX REQUIREMENTS",
+  "title_vi_partial": "4.3 QUALIFYING MECHANICS và OTHER nhân viên đào tạo MATRIX REQUIREMENTS"
+ },
+ {
+  "docId": "engineering-tpm-iss04rev05-26sep2025",
+  "sectionId": "s44",
+  "title_en": "4.4 AUDITOR, INSPECTOR TRAINING REQUIREMENTS",
+  "title_vi_partial": "4.4 AUDITOR, INSPECTOR đào tạo REQUIREMENTS"
+ },
+ {
+  "docId": "engineering-tpm-iss04rev05-26sep2025",
+  "sectionId": "s49",
+  "title_en": "APPENDIX 3. UPDATE TRAINING RECORDS TO AMOS (APN 146)",
+  "title_vi_partial": "Phụ lục 3. UPDATE đào tạo RECORDS TO AMOS (APN 146)"
+ },
+ {
+  "docId": "engineering-tpm-iss04rev05-26sep2025",
+  "sectionId": "s50",
+  "title_en": "APPENDIX 4. TRAINING PRACTICAL WORKSHEET/ON JOB TRAINING WORKSHEET",
+  "title_vi_partial": "Phụ lục 4. đào tạo PRACTICAL WORKSHEET/ON JOB đào tạo WORKSHEET"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-002-workshop-sop-iss01rev03-20jul2026",
+  "sectionId": "s11",
+  "title_en": "4.0 VJC WORKSHOP FACILITIES & SCOPE OF WORKS",
+  "title_vi_partial": "4.0 VJC xưởng FACILITIES & phạm vi của WORKS"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-002-workshop-sop-iss01rev03-20jul2026",
+  "sectionId": "s13",
+  "title_en": "6.0 MAN-HOUR PRODUCTION PLANNING",
+  "title_vi_partial": "6.0 MAN-HOUR PRODUCTION kế hoạch"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-002-workshop-sop-iss01rev03-20jul2026",
+  "sectionId": "s15",
+  "title_en": "8.0 SPARE PARTS, MATERIALS CONTROL PROCEDURE",
+  "title_vi_partial": "8.0 SPARE PARTS, MATERIALS kiểm soát quy trình"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-002-workshop-sop-iss01rev03-20jul2026",
+  "sectionId": "s17",
+  "title_en": "10.0 COMPONENT MAINTENANCE WORKSHEET ISSUANCE",
+  "title_vi_partial": "10.0 Thiết bị/thành phần bảo dưỡng WORKSHEET ISSUANCE"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-002-workshop-sop-iss01rev03-20jul2026",
+  "sectionId": "s18",
+  "title_en": "11.0 COMPONENT RECEIVING AND PRELIMINARY INSPECTION",
+  "title_vi_partial": "11.0 Thiết bị/thành phần RECEIVING và PRELIMINARY kiểm tra"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-002-workshop-sop-iss01rev03-20jul2026",
+  "sectionId": "s20",
+  "title_en": "13.0 ESTABLISHING AND MAINTAINING CURRENT TECHNICAL DATA",
+  "title_vi_partial": "13.0 ESTABLISHING và MAINTAINING CURRENT TECHNICAL DATA"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-002-workshop-sop-iss01rev03-20jul2026",
+  "sectionId": "s22",
+  "title_en": "15.0 HANDLING OF SUSPECTED UNAPPROVED PARTS",
+  "title_vi_partial": "15.0 HANDLING của SUSPECTED UNAPPROVED PARTS"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-002-workshop-sop-iss01rev03-20jul2026",
+  "sectionId": "s27",
+  "title_en": "20.0 FABRICATE CURTAIN / CARPET PROCEDURE",
+  "title_vi_partial": "20.0 FABRICATE CURTAIN / CARPET quy trình"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-005-store-sop-iss03rev00-20nov2026",
+  "sectionId": "s9",
+  "title_en": "CHAPTER 3. POLICIES AND PROCEDURES",
+  "title_vi_partial": "CHAPTER 3. POLICIES và PROCEDURES"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-006-ndt-sop-iss03rev03-11may2026",
+  "sectionId": "s9",
+  "title_en": "Chapter 1 MANAGEMENT, FACILITIES & PERSONNEL QUALIFICATION",
+  "title_vi_partial": "Chapter 1 quản lý, FACILITIES & nhân viên QUALIFICATION"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-006-ndt-sop-iss03rev03-11may2026",
+  "sectionId": "s10",
+  "title_en": "Chapter 2 WRITTEN PRACTICE",
+  "title_vi_partial": "Chapter 2 WRITTEN PRACTICE"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-006-ndt-sop-iss03rev03-11may2026",
+  "sectionId": "s11",
+  "title_en": "Chapter 3 NDT PROCEDURES",
+  "title_vi_partial": "Chapter 3 NDT PROCEDURES"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026",
+  "sectionId": "s15",
+  "title_en": "3.5 ELECTRICITY AND AIR POWER SAFETY",
+  "title_vi_partial": "3.5 ELECTRICITY và AIR POWER an toàn"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026",
+  "sectionId": "s17",
+  "title_en": "3.7 OXYGEN SYSTEM HANDLING SAFETY",
+  "title_vi_partial": "3.7 OXYGEN SYSTEM HANDLING an toàn"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026",
+  "sectionId": "s18",
+  "title_en": "3.8 HIGH WORKING AREA SAFETY",
+  "title_vi_partial": "3.8 HIGH WORKING AREA an toàn"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026",
+  "sectionId": "s19",
+  "title_en": "3.9 MAINTENANCE CLEANLINESS AND FOD PREVENTION",
+  "title_vi_partial": "3.9 Bảo dưỡng CLEANLINESS và FOD PREVENTION"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026",
+  "sectionId": "s26",
+  "title_en": "4.5 AIRCRAFT REPOSITION WITHIN LAO AIRLINES HANGAR FACILITIES",
+  "title_vi_partial": "4.5 Tàu bay REPOSITION WITHIN LAO AIRLINES nhà chứa tàu bay (hangar) FACILITIES"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026",
+  "sectionId": "s27",
+  "title_en": "4.6 AIRCRAFT DOCUMENT CONTROL (FOR TEMPORARILY REMOVED AIRCRAFT DOCUMENT FROM THE AIRCRAFT)",
+  "title_vi_partial": "4.6 Tàu bay kiểm soát tài liệu (FOR TEMPORARILY REMOVED tàu bay DOCUMENT FROM THE tàu bay)"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026",
+  "sectionId": "s30",
+  "title_en": "4.9 GROUND SERVICES OF LJATS AND GSE/TOOL OF LAO REQUEST PROCEDURE",
+  "title_vi_partial": "4.9 GROUND SERVICES của LJATS và GSE/TOOL của LAO REQUEST quy trình"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026",
+  "sectionId": "s37",
+  "title_en": "4.16 ENVIRONMENTAL AND WEATHER CONDITION MANAGEMENT DURING BASE MAINTENANCE",
+  "title_vi_partial": "4.16 ENVIRONMENTAL và WEATHER CONDITION quản lý DURING bảo dưỡng nội trường"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026",
+  "sectionId": "s40",
+  "title_en": "4.19 MAN-HOUR PLANNING AND PRODUCTION PLANNING",
+  "title_vi_partial": "4.19 MAN-HOUR kế hoạch và PRODUCTION kế hoạch"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026",
+  "sectionId": "s43",
+  "title_en": "4.22 BASE MAINTENANCE ACTIVITIES FOR CUSTOMERS OTHER THAN VIETJET AIR (NON-VJC) AT THE VTE BASE MAINTENANCE",
+  "title_vi_partial": "4.22 Bảo dưỡng nội trường ACTIVITIES FOR CUSTOMERS OTHER THAN VIETJET AIR (NON-VJC) AT THE VTE bảo dưỡng nội trường"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026",
+  "sectionId": "s45",
+  "title_en": "5.2 EMERGENCY RESPONSE PLAN (ERP)",
+  "title_vi_partial": "5.2 Khẩn cấp RESPONSE PLAN (ERP)"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-010-disciplinary-action-procedure-iss01rev00-20may2025",
+  "sectionId": "s15",
+  "title_en": "6.4 REQUEST WARNING LETTER",
+  "title_vi_partial": "6.4 REQUEST WARNING LETTER"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-010-disciplinary-action-procedure-iss01rev00-20may2025",
+  "sectionId": "s16",
+  "title_en": "6.5 REQUEST SUSPENSION LETTER",
+  "title_vi_partial": "6.5 REQUEST SUSPENSION LETTER"
+ },
+ {
+  "docId": "sop-vjc-amo-sop-010-disciplinary-action-procedure-iss01rev00-20may2025",
+  "sectionId": "s17",
+  "title_en": "6.6 FOLLOW-UP AND COMPLETION OF PROCESS",
+  "title_vi_partial": "6.6 FOLLOW-UP và COMPLETION của PROCESS"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-006-interface-procedure-iss02rev01-31jan2023",
+  "sectionId": "s12",
+  "title_en": "4.2 Aircraft Pre-input Inspection And Handover",
+  "title_vi_partial": "4.2 Tàu bay Pre-input kiểm tra And Handover"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-006-interface-procedure-iss02rev01-31jan2023",
+  "sectionId": "s17",
+  "title_en": "4.7 Non-Routine Card/Work process",
+  "title_vi_partial": "4.7 Non-Routine Card/Work process"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-006-interface-procedure-iss02rev01-31jan2023",
+  "sectionId": "s19",
+  "title_en": "4.9 Deferment of scheduled task",
+  "title_vi_partial": "4.9 Deferment của scheduled task"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-006-interface-procedure-iss02rev01-31jan2023",
+  "sectionId": "s26",
+  "title_en": "4.16 Communication exchange between VJC On-site team and AMO",
+  "title_vi_partial": "4.16 Communication exchange between VJC On-site team và AMO"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s13",
+  "title_en": "1.6 TECHNICAL SERVICE MANAGER FUNCTION AND DUTIES",
+  "title_vi_partial": "1.6 TECHNICAL SERVICE MANAGER FUNCTION và DUTIES"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s14",
+  "title_en": "1.7 DEPUTY TECHNICAL SERVICE MANAGER FUNCTION AND DUTIES",
+  "title_vi_partial": "1.7 DEPUTY TECHNICAL SERVICE MANAGER FUNCTION và DUTIES"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s15",
+  "title_en": "1.8 TECHNICAL TRAINING MANAGER FUNCTION AND DUTIES",
+  "title_vi_partial": "1.8 TECHNICAL đào tạo MANAGER FUNCTION và DUTIES"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s16",
+  "title_en": "1.9 PLANNING MANAGER FUNCTION AND DUTIES",
+  "title_vi_partial": "1.9 Kế hoạch MANAGER FUNCTION và DUTIES"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s17",
+  "title_en": "1.10 DEPUTY PLANNING MANAGER FUNCTION AND DUTIES",
+  "title_vi_partial": "1.10 DEPUTY kế hoạch MANAGER FUNCTION và DUTIES"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s18",
+  "title_en": "1.11 SUPPLY & STORE MANAGER FUNCTION AND DUTIES",
+  "title_vi_partial": "1.11 SUPPLY & STORE MANAGER FUNCTION và DUTIES"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s19",
+  "title_en": "1.12 RELIABILITY MANAGER FUNCTION AND DUTIES",
+  "title_vi_partial": "1.12 RELIABILITY MANAGER FUNCTION và DUTIES"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s20",
+  "title_en": "1.13 TECHNICAL SERVICE & PLANNING FUNCTIONS",
+  "title_vi_partial": "1.13 TECHNICAL SERVICE & kế hoạch FUNCTIONS"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s21",
+  "title_en": "1.14 MOC FUNCTION AND RESPONSIBILITIES",
+  "title_vi_partial": "1.14 MOC FUNCTION và RESPONSIBILITIES"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s22",
+  "title_en": "1.15 TECHNICAL PROJECT MANAGER FUNCTION AND RESPONSIBILITIES",
+  "title_vi_partial": "1.15 TECHNICAL PROJECT MANAGER FUNCTION và RESPONSIBILITIES"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s23",
+  "title_en": "PART 2 - ENGINEERING SOP PROCEDURES",
+  "title_vi_partial": "PART 2 - ENGINEERING SOP PROCEDURES"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s26",
+  "title_en": "2.4 ACCOMPLISHMENT AND CONTROL AD AND MANDATORY REQUIREMENT",
+  "title_vi_partial": "2.4 ACCOMPLISHMENT và kiểm soát AD và MANDATORY REQUIREMENT"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s28",
+  "title_en": "2.6 NON-MANDATORY MODIFICATION PROCEDURE",
+  "title_vi_partial": "2.6 NON-MANDATORY MODIFICATION quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s29",
+  "title_en": "2.7 ENGINEERING REQUEST ISSUANCE",
+  "title_vi_partial": "2.7 ENGINEERING REQUEST ISSUANCE"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s34",
+  "title_en": "2.12 NAVIGATION DATABASE UPDATING PROCEDURE",
+  "title_vi_partial": "2.12 NAVIGATION DATABASE UPDATING quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s37",
+  "title_en": "2.15 KANNAD ELT/DONGLE PROGRAMMING PROCEDURE",
+  "title_vi_partial": "2.15 KANNAD ELT/DONGLE PROGRAMMING quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s40",
+  "title_en": "2.18 FDIMU DATA RETRIEVAL PROCEDURE",
+  "title_vi_partial": "2.18 FDIMU DATA RETRIEVAL quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s42",
+  "title_en": "2.20 EGPWS/GPWS TERRAIN DATABASE CONTROL PROCEDURE",
+  "title_vi_partial": "2.20 EGPWS/GPWS TERRAIN DATABASE kiểm soát quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s45",
+  "title_en": "2.23 PROCEDURE TO CONTACT WITH THE MANUFACTURER/OEM FOR TECHNICAL ADVICE/ SUPPORT.",
+  "title_vi_partial": "2.23 Quy trình TO CONTACT WITH THE MANUFACTURER/OEM FOR TECHNICAL ADVICE/ SUPPORT."
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s46",
+  "title_en": "2.24 PROCEDURE FOR UPLOAD LLP, OCCM & HT COMPONENT INTO AMOS",
+  "title_vi_partial": "2.24 Quy trình FOR UPLOAD LLP, OCCM & HT thiết bị/thành phần INTO AMOS"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s47",
+  "title_en": "2.25 ASSESSMENT AND QUALIFICATION PROCESS",
+  "title_vi_partial": "2.25 ASSESSMENT và QUALIFICATION PROCESS"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s48",
+  "title_en": "2.26 PBN (RNP & RNAP) MAINTENANCE PROCEDURE.",
+  "title_vi_partial": "2.26 PBN (RNP & RNAP) bảo dưỡng quy trình."
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s49",
+  "title_en": "2.27 LOCAL MODIFICATION AND ALTERNATE PART EVALUATION CONTROL PROCEDURE",
+  "title_vi_partial": "2.27 LOCAL MODIFICATION và ALTERNATE PART EVALUATION kiểm soát quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s50",
+  "title_en": "2.28 AIRBUS AOT (ALERT OPERATORS TRANSMISSION) EVALUATION AND PERFORMANCE PROCEDURE.",
+  "title_vi_partial": "2.28 AIRBUS AOT (ALERT OPERATORS TRANSMISSION) EVALUATION và PERFORMANCE quy trình."
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s51",
+  "title_en": "2.29 AMOS MAINTENANCE FORECAST CONTROL & MONITORING PROCEDURE",
+  "title_vi_partial": "2.29 AMOS bảo dưỡng FORECAST kiểm soát & MONITORING quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s52",
+  "title_en": "2.30 PROCEDURE TO REMOVE DFDR/CVR FOR PRESERVATION AND INVESTIGATION",
+  "title_vi_partial": "2.30 Quy trình TO REMOVE DFDR/CVR FOR PRESERVATION và INVESTIGATION"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s53",
+  "title_en": "2.31 AMOS WEIGHT AND BALANCE CONTROL & MONITORING PROCEDURE",
+  "title_vi_partial": "2.31 AMOS WEIGHT và BALANCE kiểm soát & MONITORING quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s55",
+  "title_en": "2.33 DFDR/CVR READOUT DATA PROCESSING",
+  "title_vi_partial": "2.33 DFDR/CVR READOUT DATA PROCESSING"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s63",
+  "title_en": "3.5 VJAA AND AOC-TTS COORDINATION PROCEDURE",
+  "title_vi_partial": "3.5 VJAA và AOC-TTS COORDINATION quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026",
+  "sectionId": "s66",
+  "title_en": "PART 4 - IOSA REQUIRED MAINTENANCE CHECKLIST",
+  "title_vi_partial": "PART 4 - IOSA REQUIRED bảo dưỡng CHECKLIST"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-014-technicalprojectprocedure-iss02rev04-10oct2026",
+  "sectionId": "s9",
+  "title_en": "2. WET LEASE OUT PROCEDURE",
+  "title_vi_partial": "2. WET LEASE OUT quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-014-technicalprojectprocedure-iss02rev04-10oct2026",
+  "sectionId": "s10",
+  "title_en": "2.4 DUTY OF TECHNICAL TEAM",
+  "title_vi_partial": "2.4 DUTY của TECHNICAL TEAM"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-014-technicalprojectprocedure-iss02rev04-10oct2026",
+  "sectionId": "s11",
+  "title_en": "2.5 WET LEASE OUT OPERATING PROCEDURE",
+  "title_vi_partial": "2.5 WET LEASE OUT OPERATING quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-014-technicalprojectprocedure-iss02rev04-10oct2026",
+  "sectionId": "s12",
+  "title_en": "2.6 WET LEASE ACCOMPLISHMENT PROCEDURE",
+  "title_vi_partial": "2.6 WET LEASE ACCOMPLISHMENT quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-014-technicalprojectprocedure-iss02rev04-10oct2026",
+  "sectionId": "s17",
+  "title_en": "6. ASSESSMENT AND QUALIFICATION TECH-PROJECT PERSONNEL",
+  "title_vi_partial": "6. ASSESSMENT và QUALIFICATION TECH-PROJECT nhân viên"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-015-parking-storage-maintenance-procedure-iss02rev00-06feb2024",
+  "sectionId": "s13",
+  "title_en": "7. WORK PACKAGE FOR PARKING AND STORAGE",
+  "title_vi_partial": "7. WORK PACKAGE FOR PARKING và lưu kho/bảo quản"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s13",
+  "title_en": "CHAPTER 3. POLICIES AND PROCEDURES",
+  "title_vi_partial": "CHAPTER 3. POLICIES và PROCEDURES"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s16",
+  "title_en": "3.3 PURCHASING (RELEASED ITEMS)",
+  "title_vi_partial": "3.3 PURCHASING (RELEASED ITEMS)"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s17",
+  "title_en": "3.4 PURCHASING COMMERCIAL ITEMS – COMPETITIVE REQUEST FOR QUOTATION METHOD",
+  "title_vi_partial": "3.4 PURCHASING COMMERCIAL ITEMS – COMPETITIVE REQUEST FOR QUOTATION METHOD"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s19",
+  "title_en": "3.7 WARRANTY AND INSURANCE ADMINISTRATION",
+  "title_vi_partial": "3.7 WARRANTY và INSURANCE ADMINISTRATION"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s20",
+  "title_en": "3.9 DISPATCH/ EXPORT (LOGISTICS SECTION)",
+  "title_vi_partial": "3.9 Điều phái/phóng tàu/ EXPORT (LOGISTICS SECTION)"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s21",
+  "title_en": "3.10 RECEIVED – CUSTOMS CLEARANCE (IMPORT)",
+  "title_vi_partial": "3.10 RECEIVED – CUSTOMS CLEARANCE (IMPORT)"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s22",
+  "title_en": "3.11 SCRAPPING OF AIRCRAFT COMPONENT AND OTHER ITEMS",
+  "title_vi_partial": "3.11 SCRAPPING của tàu bay thiết bị/thành phần và OTHER ITEMS"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s25",
+  "title_en": "CHAPTER 4. INTERFACE PROCEDURES AND PROCESS FLOW",
+  "title_vi_partial": "CHAPTER 4. INTERFACE PROCEDURES và PROCESS FLOW"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s26",
+  "title_en": "4.1 SPARE REQUEST INTERFACE",
+  "title_vi_partial": "4.1 SPARE REQUEST INTERFACE"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s27",
+  "title_en": "4.4 SPARE/TOOLS REQUEST (ENGINEERING & PLANNING SECTIONS)",
+  "title_vi_partial": "4.4 SPARE/TOOLS REQUEST (ENGINEERING & kế hoạch SECTIONS)"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s31",
+  "title_en": "4.8 POOL REQUEST ORDER",
+  "title_vi_partial": "4.8 POOL REQUEST ORDER"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s32",
+  "title_en": "4.10 ORDER MODIFIED PROCESS FLOW",
+  "title_vi_partial": "4.10 ORDER MODIFIED PROCESS FLOW"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s34",
+  "title_en": "4.13 CORE UNIT RETURN ORDER (CURO)",
+  "title_vi_partial": "4.13 CORE UNIT RETURN ORDER (CURO)"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s35",
+  "title_en": "4.15 RETURN OF ITEM WITH DISCREPANCY (NON-ACCEPTANCE)",
+  "title_vi_partial": "4.15 RETURN của ITEM WITH DISCREPANCY (NON-ACCEPTANCE)"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s36",
+  "title_en": "4.18 MONITOR SERVICE PROVIDERS",
+  "title_vi_partial": "4.18 MONITOR SERVICE PROVIDERS"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s37",
+  "title_en": "4.20 PART, TOOL MONITORING FOR HEAVY MAINTENANCES AT EXTERNAL AMO",
+  "title_vi_partial": "4.20 PART, TOOL MONITORING FOR HEAVY MAINTENANCES AT EXTERNAL AMO"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s38",
+  "title_en": "4.21 BULK AND LOT PURCHASE",
+  "title_vi_partial": "4.21 BULK và LOT PURCHASE"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s39",
+  "title_en": "4.23 OEM LONG-TERM CONTRACT PURCHASES",
+  "title_vi_partial": "4.23 OEM LONG-TERM hợp đồng PURCHASES"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s40",
+  "title_en": "4.25 SUPPORTING PART AND MATERIAL FOR ENGINE, APU, LDG, VALUE PART MAINTENANCED IN A MAINTENANCE SHOP",
+  "title_vi_partial": "4.25 SUPPORTING PART và MATERIAL FOR động cơ, APU, LDG, VALUE PART MAINTENANCED IN A bảo dưỡng SHOP"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s41",
+  "title_en": "4.26 SOLE SOURCE, INTRA-GROUP, PREPAYMENT, OUTSTATION, NO-ORDER INVOICE PROCUREMENT",
+  "title_vi_partial": "4.26 SOLE SOURCE, INTRA-GROUP, PREPAYMENT, OUTSTATION, NO-ORDER INVOICE PROCUREMENT"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s42",
+  "title_en": "CHAPTER 5. SALES, LOAN, EXCHANGE AND PURCHASE ON BEHALF OF THIRD PARTY OPERATOR PROCEDURE",
+  "title_vi_partial": "CHAPTER 5. SALES, LOAN, EXCHANGE và PURCHASE ON BEHALF của THIRD PARTY người khai thác quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s43",
+  "title_en": "5.1 SPECIFIC ORDER TYPES (ORDER)",
+  "title_vi_partial": "5.1 SPECIFIC ORDER TYPES (ORDER)"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s44",
+  "title_en": "5.3 PROCEDURE OF SALE, LOAN, EXCHANGE, PURCHASE ON BEHALF",
+  "title_vi_partial": "5.3 Quy trình của SALE, LOAN, EXCHANGE, PURCHASE ON BEHALF"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026",
+  "sectionId": "s45",
+  "title_en": "5.4 PROCEDURE OF SALE, LOAN, EXCHANGE TO VJC SUBSIDIARY COMPANY",
+  "title_vi_partial": "5.4 Quy trình của SALE, LOAN, EXCHANGE TO VJC SUBSIDIARY COMPANY"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s15",
+  "title_en": "6.2 Aircraft Maintenance & Engineering Information Systems (AMEIS)",
+  "title_vi_partial": "6.2 Tàu bay bảo dưỡng & Engineering Information Systems (AMEIS)"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s16",
+  "title_en": "6.3 Section/ Department Super-Users (per as 9.1 Section/Department Super-Users)",
+  "title_vi_partial": "6.3 Section/ Department Super-Users (per as 9.1 Section/Department Super-Users)"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s25",
+  "title_en": "7.3 AMOS User Training and Competence Development",
+  "title_vi_partial": "7.3 AMOS User đào tạo và năng lực Development"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s27",
+  "title_en": "7.5 AMOS Application Configuration",
+  "title_vi_partial": "7.5 AMOS Application Configuration"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s28",
+  "title_en": "7.6 AMOS Scheduler Task Management",
+  "title_vi_partial": "7.6 AMOS Scheduler Task quản lý"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s29",
+  "title_en": "7.7 AMOS Interfaces and Integration",
+  "title_vi_partial": "7.7 AMOS Interfaces và Integration"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s32",
+  "title_en": "7.10 AMOS Support Tool",
+  "title_vi_partial": "7.10 AMOS Support Tool"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s33",
+  "title_en": "7.11 AMOS Data Clean-up and Optimization",
+  "title_vi_partial": "7.11 AMOS Data Clean-up và Optimization"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s38",
+  "title_en": "9.1 Appendix 1: AMOS Competence Center Interaction",
+  "title_vi_partial": "9.1 Phụ lục 1: AMOS năng lực Center Interaction"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s39",
+  "title_en": "9.2 Appendix 2: AMOS Competence Center Job Descriptions",
+  "title_vi_partial": "9.2 Phụ lục 2: AMOS năng lực Center Job Descriptions"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s40",
+  "title_en": "9.3 Appendix 3: AMOS Competence Center (ACC) Role Listing",
+  "title_vi_partial": "9.3 Phụ lục 3: AMOS năng lực Center (ACC) Role Listing"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s41",
+  "title_en": "9.4 Appendix 4: AMOS System Problem Resolve Procedure",
+  "title_vi_partial": "9.4 Phụ lục 4: AMOS System Problem Resolve quy trình"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s43",
+  "title_en": "9.6 Appendix 6: AMOS Training Record (Form AMOS-003) or an equivalent form",
+  "title_vi_partial": "9.6 Phụ lục 6: AMOS đào tạo hồ sơ (mẫu biểu AMOS-003) or an equivalent mẫu biểu"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s44",
+  "title_en": "9.7 Appendix 7: Sectional Training Record (Form AMOS-003A) or an equivalent form",
+  "title_vi_partial": "9.7 Phụ lục 7: Sectional đào tạo hồ sơ (mẫu biểu AMOS-003A) or an equivalent mẫu biểu"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s45",
+  "title_en": "9.8 Appendix 8: Data Discrepancies Report (Form AMOS-004) or Coruson",
+  "title_vi_partial": "9.8 Phụ lục 8: Data Discrepancies báo cáo (mẫu biểu AMOS-004) or Coruson"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s46",
+  "title_en": "9.9 Appendix 9: AMOS User Log-in Information (Printed Form AMOS APN 14)",
+  "title_vi_partial": "9.9 Phụ lục 9: AMOS User Log-in Information (Printed mẫu biểu AMOS APN 14)"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s47",
+  "title_en": "9.10 Appendix 10: AMOS Group Log-in Information (Printed Form AMOS APN 15)",
+  "title_vi_partial": "9.10 Phụ lục 10: AMOS Group Log-in Information (Printed mẫu biểu AMOS APN 15)"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s48",
+  "title_en": "9.11 Appendix 11: AMOS User License Information (Printed Form AMOS APN 16)",
+  "title_vi_partial": "9.11 Phụ lục 11: AMOS User giấy phép Information (Printed mẫu biểu AMOS APN 16)"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s50",
+  "title_en": "9.13 Appendix 13: Caution of Data Inconsistency (Form AMOS-006) or Coruson",
+  "title_vi_partial": "9.13 Phụ lục 13: Caution của Data Inconsistency (mẫu biểu AMOS-006) or Coruson"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s51",
+  "title_en": "9.14 Appendix 14: AMOS Adoption Improvement",
+  "title_vi_partial": "9.14 Phụ lục 14: AMOS Adoption Improvement"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s52",
+  "title_en": "9.15 Appendix 15: AMOS User Administration upon receiving a Base Request",
+  "title_vi_partial": "9.15 Phụ lục 15: AMOS User Administration upon receiving a Base Request"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026",
+  "sectionId": "s55",
+  "title_en": "9.18 Appendix 18: AMOS TRAINING CURRICULUM MATRIX",
+  "title_vi_partial": "9.18 Phụ lục 18: AMOS đào tạo CURRICULUM MATRIX"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-022-miss-airbus-sop-iss01rev00-24oct2025",
+  "sectionId": "s14",
+  "title_en": "2.0 CABIN DEFECT/FEEDBACK HANDLING PROCESS",
+  "title_vi_partial": "2.0 Khoang hành khách hỏng hóc/khuyết tật/FEEDBACK HANDLING PROCESS"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-022-miss-airbus-sop-iss01rev00-24oct2025",
+  "sectionId": "s16",
+  "title_en": "2.2 PROCESS FLOW DIAGRAM",
+  "title_vi_partial": "2.2 PROCESS FLOW DIAGRAM"
+ },
+ {
+  "docId": "sop-vjc-eng-sop-022-miss-airbus-sop-iss01rev00-24oct2025",
+  "sectionId": "s19",
+  "title_en": "3.1 CRS IN CHARGE – TECHNICAL DEPARTMENT",
+  "title_vi_partial": "3.1 CRS IN CHARGE – TECHNICAL DEPARTMENT"
+ },
+ {
+  "docId": "ssqa-ehms-iss01rev02-01aug2026",
+  "sectionId": "s7",
+  "title_en": "CHAPTER 1. GIỚI THIỆU CHUNG/ GENERAL INTRODUCTION",
+  "title_vi_partial": "CHAPTER 1. GIỚI THIỆU CHUNG/ quy định chung giới thiệu"
+ },
+ {
+  "docId": "ssqa-ehms-iss01rev02-01aug2026",
+  "sectionId": "s8",
+  "title_en": "CHAPTER 2. TỔ CHỨC & TRÁCH NHIỆM / ORGANIZATIONS & RESPONSIBILITY",
+  "title_vi_partial": "CHAPTER 2. TỔ CHỨC & TRÁCH NHIỆM / ORGANIZATIONS & trách nhiệm"
+ },
+ {
+  "docId": "ssqa-ehms-iss01rev02-01aug2026",
+  "sectionId": "s9",
+  "title_en": "CHAPTER 3. CÁC NGUYÊN TẮC & QUY ĐỊNH THỰC HIỆN/ PRINCIPLES/REGULATIONS OF IMPLEMENTATION",
+  "title_vi_partial": "CHAPTER 3. CÁC NGUYÊN TẮC & QUY ĐỊNH THỰC HIỆN/ PRINCIPLES/REGULATIONS của IMPLEMENTATION"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s19",
+  "title_en": "2.1 SAFETY REQUIREMENTS OF VIETNAM AVIATION REGULATIONS",
+  "title_vi_partial": "2.1 An toàn REQUIREMENTS của VIETNAM AVIATION REGULATIONS"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s20",
+  "title_en": "2.2 OTHER STANDARDS OR REQUIREMENTS",
+  "title_vi_partial": "2.2 OTHER STANDARDS OR REQUIREMENTS"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s28",
+  "title_en": "3.7 EMERGENCY RESPONSE CENTER - ERC",
+  "title_vi_partial": "3.7 Khẩn cấp RESPONSE CENTER - ERC"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s32",
+  "title_en": "4.2 “JUST CULTURE” – NON-PUNITIVE POLICY",
+  "title_vi_partial": "4.2 “JUST CULTURE” – NON-PUNITIVE chính sách"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s34",
+  "title_en": "4.4 POLICY ON HANDLING UNSAFE BEHAVIOURS",
+  "title_vi_partial": "4.4 Chính sách ON HANDLING UNSAFE BEHAVIOURS"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s39",
+  "title_en": "5.4 RESPONSE TO IMMEDIATELY REPORTABLE OR SIGNIFICANT OCCURRENCES",
+  "title_vi_partial": "5.4 RESPONSE TO IMMEDIATELY REPORTABLE OR SIGNIFICANT OCCURRENCES"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s40",
+  "title_en": "5.5 MANDATORY OCCURRENCE REPORT – MOR",
+  "title_vi_partial": "5.5 MANDATORY OCCURRENCE báo cáo – MOR"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s41",
+  "title_en": "5.6 ROLES AND RESPONSIBILITIES IN REPORTING SYSTEM",
+  "title_vi_partial": "5.6 ROLES và RESPONSIBILITIES IN báo cáo SYSTEM"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s51",
+  "title_en": "7.1 SAFETY PERFORMANCE MONITORING AND MEASUREMENT",
+  "title_vi_partial": "7.1 An toàn PERFORMANCE MONITORING và MEASUREMENT"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s53",
+  "title_en": "7.3 LINE OPERATIONS SAFETY AUDIT (LOSA) PROGRAM",
+  "title_vi_partial": "7.3 LINE OPERATIONS an toàn đánh giá/kiểm toán (LOSA) chương trình"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s55",
+  "title_en": "7.5 MAINTENANCE ERROR DECISION AID – MEDA PROGRAM",
+  "title_vi_partial": "7.5 Bảo dưỡng ERROR DECISION AID – MEDA chương trình"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s58",
+  "title_en": "8.1 FLIGHT DATA ANALYSIS PROGRAM POLICY",
+  "title_vi_partial": "8.1 FLIGHT DATA ANALYSIS chương trình chính sách"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s60",
+  "title_en": "8.3 RELATED DEPARTMENTS’ FUNCTIONS AND RESPONSIBILITIES",
+  "title_vi_partial": "8.3 RELATED DEPARTMENTS’ FUNCTIONS và RESPONSIBILITIES"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s61",
+  "title_en": "8.4 FDAP PARAMETERS AND EVENTS",
+  "title_vi_partial": "8.4 FDAP PARAMETERS và EVENTS"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s62",
+  "title_en": "8.5 FLIGHT DATA COLLECTION PROCESS",
+  "title_vi_partial": "8.5 FLIGHT DATA COLLECTION PROCESS"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s63",
+  "title_en": "8.6 ANALYSIS OF FLIGHT DATA",
+  "title_vi_partial": "8.6 ANALYSIS của FLIGHT DATA"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s64",
+  "title_en": "8.7 USE OF FLIGHT DATA ANALYSIS RESULTS",
+  "title_vi_partial": "8.7 USE của FLIGHT DATA ANALYSIS RESULTS"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s67",
+  "title_en": "8.10 REQUIREMENTS FOR FDAP REPORTS AND PUBLICATION",
+  "title_vi_partial": "8.10 REQUIREMENTS FOR FDAP REPORTS và PUBLICATION"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s76",
+  "title_en": "9.8 HANDLING EXTERNAL SAFETY INVESTIGATION REPORTS",
+  "title_vi_partial": "9.8 HANDLING EXTERNAL an toàn INVESTIGATION REPORTS"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s84",
+  "title_en": "12 SMSM_Chapter12_FatigueRiskManagementSystem(FRMS)_R",
+  "title_vi_partial": "12 SMSM_Chapter12_FatigueRiskManagementSystem(FRMS)_R"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s87",
+  "title_en": "12.3 FATIGUE RISK MANAGEMENT PROCESS",
+  "title_vi_partial": "12.3 FATIGUE RISK quản lý PROCESS"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s88",
+  "title_en": "12.4 FRMS SAFETY ASSURANCE PROCESSES",
+  "title_vi_partial": "12.4 FRMS an toàn ASSURANCE PROCESSES"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s89",
+  "title_en": "12.5 FRMS PROMOTION PROCESSES",
+  "title_vi_partial": "12.5 FRMS PROMOTION PROCESSES"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s91",
+  "title_en": "13.1 FORM 14 – MANDATORY OCCURRENCE REPORT (MOR)",
+  "title_vi_partial": "13.1 Mẫu biểu 14 – MANDATORY OCCURRENCE báo cáo (MOR)"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s94",
+  "title_en": "13.4 DANGEROUS GOODS OCCURRENCE REPORT",
+  "title_vi_partial": "13.4 DANGEROUS GOODS OCCURRENCE báo cáo"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s96",
+  "title_en": "14.1 APPENDIX 1: VAR 19 LIST OF MANDATORY OCCURRENCE REPORT",
+  "title_vi_partial": "14.1 Phụ lục 1: VAR 19 LIST của MANDATORY OCCURRENCE báo cáo"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s100",
+  "title_en": "14.5 APPENDIX 5: LIST OF SAFETY PERFORMANCE INDICATORS",
+  "title_vi_partial": "14.5 Phụ lục 5: LIST của an toàn PERFORMANCE INDICATORS"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s101",
+  "title_en": "14.6 APPENDIX 6: COCKPIT LOSA OBSERVATION FORMS",
+  "title_vi_partial": "14.6 Phụ lục 6: COCKPIT LOSA OBSERVATION FORMS"
+ },
+ {
+  "docId": "ssqa-smsm-iss04rev07-29apr2026",
+  "sectionId": "s104",
+  "title_en": "14.9 APPENDIX 9: ACCEPTANCE LIST OF SERVICE PROVIDER’S SMS TRAINING",
+  "title_vi_partial": "14.9 Phụ lục 9: ACCEPTANCE LIST của SERVICE PROVIDER’S SMS đào tạo"
+ }
+]

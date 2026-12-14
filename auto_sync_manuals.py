@@ -57,6 +57,7 @@ def send_windows_notification(title: str, message: str, is_error: bool = False) 
 def scan_onedrive_snapshot(cfg: dict) -> dict[str, dict]:
     onedrive_root = Path(cfg["onedrive_root"])
     excluded = {d.lower() for d in cfg.get("excluded_dirs", [])}
+    excluded_files = [f.lower() for f in cfg.get("excluded_files", [])]
     snapshot: dict[str, dict] = {}
     for folder in cfg.get("source_folders", []):
         src_dir = onedrive_root / folder
@@ -66,6 +67,8 @@ def scan_onedrive_snapshot(cfg: dict) -> dict[str, dict]:
             if not p.is_file():
                 continue
             if any(part.lower() in excluded for part in p.parts):
+                continue
+            if any(pat in p.name.lower() for pat in excluded_files):
                 continue
             try:
                 st = p.stat()

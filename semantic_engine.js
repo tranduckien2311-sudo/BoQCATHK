@@ -265,13 +265,26 @@
 
     var legal = [];
     var manuals = [];
+    var hasTargets = (bm25Result.targetDocs || []).length > 0;
+    var manualDocCount = {};
+    var deferredManuals = [];
     allEntries.forEach(function (e) {
-      if (e.hit.group === 'legal' && (scope === 'all' || scope === 'legal' || (bm25Result.targetDocs || []).length)) {
+      if (e.hit.group === 'legal' && (scope === 'all' || scope === 'legal' || hasTargets)) {
         if (legal.length < limit) legal.push(e.hit);
-      } else if (e.hit.group === 'manual' && (scope !== 'legal' || (bm25Result.targetDocs || []).length)) {
-        if (manuals.length < limit) manuals.push(e.hit);
+      } else if (e.hit.group === 'manual' && (scope !== 'legal' || hasTargets)) {
+        if (manuals.length < limit) {
+          if (hasTargets || !manualDocCount[e.hit.docId]) {
+            manualDocCount[e.hit.docId] = 1;
+            manuals.push(e.hit);
+          } else {
+            deferredManuals.push(e.hit);
+          }
+        }
       }
     });
+    for (var di = 0; di < deferredManuals.length && manuals.length < limit; di++) {
+      manuals.push(deferredManuals[di]);
+    }
 
     return {
       query: bm25Result.query,

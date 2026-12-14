@@ -55,8 +55,6 @@
       aliases: ['mme', 'maintenance management exposition'] },
     { docId: 'engineering-mopm-iss04rev08-tr03-08jun2026', group: 'manual', title: 'MOPM',
       aliases: ['mopm', 'maintenance organisation procedures manual', 'maintenance organization procedures manual'] },
-    { docId: 'engineering-caat-mopm-supplement-iss04rev00-19may2026', group: 'manual', title: 'CAAT MOPM Supplement',
-      aliases: ['caat mopm', 'caat supplement', 'mopm supplement'] },
     { docId: 'engineering-dap-iss02rev02-29apr2026', group: 'manual', title: 'DAP',
       aliases: ['dap'] },
     { docId: 'engineering-tpm-iss04rev05-26sep2025', group: 'manual', title: 'TPM',
@@ -322,6 +320,7 @@
     ['cân bằng trọng tâm', 'trọng lượng và cân bằng', 'weight and balance', 'mass and balance'],
     ['hạng mục phải kiểm tra tăng cường', 'hạng mục kiểm tra bắt buộc', 'required inspection item', 'rii'],
     ['kiểm tra kép', 'kiểm tra độc lập', 'duplicate inspection', 'independent inspection', 'di'],
+    ['công việc trọng yếu', 'nhiệm vụ bảo dưỡng trọng yếu', 'critical task', 'critical tasks', 'critical maintenance task', 'critical maintenance tasks'],
     ['kiểm tra trước chuyến bay', 'pre-flight inspection'],
     ['bảo dưỡng ngoại trường', 'line maintenance'],
     ['bảo dưỡng nội trường', 'base maintenance'],
@@ -1359,10 +1358,29 @@
     var threshold = Math.max(topScore * 0.18, 3.2);
     var perGroupLimit = (scope === 'all' && !targetDocs.length) ? MAX_PER_GROUP : 4;
     function pickGroup(group) {
-      return scored.filter(function (s) {
+      var list = scored.filter(function (s) {
         return s.chunk.group === group && s.score >= threshold;
-      }).slice(0, perGroupLimit)
-        .map(function (s) { return toHit(s.chunk, s.score, expanded, intents); });
+      });
+      // Da dang hoa theo tai lieu: khi khong mention dich danh 1 tai lieu,
+      // uu tien toi da 1-2 ket qua/tai lieu de khong bi 1 cuon chiem het 4 cho.
+      if (!targetDocs.length) {
+        var picked = [];
+        var perDoc = {};
+        for (var i = 0; i < list.length && picked.length < perGroupLimit; i++) {
+          var did = list[i].chunk.docId;
+          if (!perDoc[did]) {
+            perDoc[did] = 1;
+            picked.push(list[i]);
+          }
+        }
+        for (var j = 0; j < list.length && picked.length < perGroupLimit; j++) {
+          if (picked.indexOf(list[j]) === -1) picked.push(list[j]);
+        }
+        list = picked;
+      } else {
+        list = list.slice(0, perGroupLimit);
+      }
+      return list.map(function (s) { return toHit(s.chunk, s.score, expanded, intents); });
     }
     var legal = (targetDocs.length > 0 || scope === 'all' || scope === 'legal') ? pickGroup('legal') : [];
     var manuals = (targetDocs.length > 0 || scope !== 'legal') ? pickGroup('manual') : [];

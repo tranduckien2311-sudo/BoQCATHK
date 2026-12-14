@@ -11,6 +11,9 @@
     "reference document",
     "reference documents"
   ],
+  "excluded_files": [
+    "caat"
+  ],
   "auto_git_push": true,
   "notify_on_change": true
 }

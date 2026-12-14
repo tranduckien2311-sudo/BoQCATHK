@@ -810,10 +810,21 @@
   }
   buildSynonymIndex();
 
+  var GENERIC_FRAME_PHRASES = {
+    'quy trinh': 1, 'quy dinh': 1, 'huong dan': 1, 'noi dung': 1,
+    'yeu cau': 1, 'tieu chuan': 1, 'thu tuc': 1, 'tai lieu': 1
+  };
+  var GENERIC_FRAME_TOKENS = {
+    quy: 1, trinh: 1, dinh: 1, huong: 1, dan: 1, noi: 1, dung: 1,
+    yeu: 1, cau: 1, tieu: 1, chuan: 1, thu: 1, tuc: 1, tai: 1, lieu: 1
+  };
+
   // Trả về [{term, weight, expanded}] — gốc 1.0, mở rộng 0.6, khớp nguyên cụm.
   function expandQuery(queryFold) {
     var q = foldText(queryFold);
     var out = [], seen = {};
+    var qTokens = contentTokens(q);
+    var hasDomainToken = qTokens.some(function (t) { return !GENERIC_FRAME_TOKENS[t]; });
     function add(term, weight, expanded, origin) {
       if (!term || seen[term]) return;
       seen[term] = true;
@@ -824,10 +835,18 @@
       .filter(function (p) { return p.indexOf(' ') !== -1 && phraseInText(p, q); })
       .sort(function (a, b) { return b.length - a.length; });
     phrases.forEach(function (p) {
+      if (hasDomainToken && GENERIC_FRAME_PHRASES[p]) {
+        add(p, 0.15, false, p);
+        return; // khong mo rong "quy trinh" -> "procedure/process" khi da co tu khoa chuyen nganh
+      }
       add(p, 1.0, false, p);
       SYNONYM_INDEX[p].forEach(function (syn) { add(syn, SYNONYM_WEIGHT, true, p); });
     });
-    contentTokens(q).forEach(function (tok) {
+    qTokens.forEach(function (tok) {
+      if (hasDomainToken && GENERIC_FRAME_TOKENS[tok]) {
+        add(tok, 0.15, false, tok);
+        return;
+      }
       add(tok, 1.0, false, tok);
       if (SYNONYM_INDEX[tok]) {
         SYNONYM_INDEX[tok].forEach(function (syn) { add(syn, SYNONYM_WEIGHT, true, tok); });
@@ -1158,14 +1177,19 @@
         var hitCore = coreOrigTokens.some(function (t) { return c.matched[t] || c.matchedOrigins[t]; });
         if (!hitCore) score *= 0.22;
       }
-      // Bonus cụm nguyên văn (gốc + mở rộng).
+      // Bonus cụm nguyên văn (gốc + mở rộng) và khớp tiêu đề mục/Điều.
+      var titleHit = false;
       expanded.forEach(function (et) {
         if (et.term.indexOf(' ') !== -1 && phraseInText(et.term, chunk.fold)) {
-          score += 0.5 * et.weight;
+          score += 1.2 * et.weight;
         }
-        // Khớp tiêu đề/mã: boost cao.
-        if (phraseInText(et.term, chunk.titleFold)) score += 1.2 * et.weight;
+        // Khớp tiêu đề/mã của từ khóa chuyên ngành: boost mạnh để đúng mục đứng #1.
+        if (et.weight >= 0.5 && phraseInText(et.term, chunk.titleFold)) {
+          score += 6.5 * et.weight;
+          titleHit = true;
+        }
       });
+      if (titleHit) score *= 1.45;
       // Tài liệu đích từ alias: boost mạnh nhưng không lọc cứng.
       if (targetIds[chunk.docId]) score *= 4.5;
       else if (targetDocs.some(function (t) {

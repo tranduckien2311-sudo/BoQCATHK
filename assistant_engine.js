@@ -382,6 +382,7 @@
     ['cửa tàu bay', 'passenger door', 'door'],
     ['dây an toàn', 'seat belt', 'seatbelt'],
     ['hệ thống liên lạc', 'interphone', 'pa system', 'vhf', 'hf'],
+    ['c-duct', 'c duct', 'thrust reverser cowl'],
     /* ---- Trích từ CASR-VN Song ngữ Anh-Việt (Phụ lục I & II) ---- */
     ['bác sĩ khám sức khỏe nhân viên hàng không', 'aviation medical examiner'],
     ['bản tóm tắt thỏa thuận', 'summary of the agreement'],
@@ -846,12 +847,23 @@
     var q = foldText(queryFold);
     var out = [], seen = {};
     var qTokens = contentTokens(q);
-    var scopeGeneric = scope === 'mel' ? { mel: 1 } : (scope === 'amp' ? { amp: 1 } : {});
+    var scopeGeneric = scope === 'mel'
+      ? { mel: 1 }
+      : (scope === 'amp' ? { amp: 1, task: 1, card: 1, taskcard: 1, taskcards: 1 } : {});
     var hasDomainToken = qTokens.some(function (t) { return !GENERIC_FRAME_TOKENS[t] && !scopeGeneric[t]; });
     function add(term, weight, expanded, origin) {
       if (!term || seen[term]) return;
       seen[term] = true;
       out.push({ term: term, weight: weight, expanded: !!expanded, origin: origin || term });
+    }
+    // Ghep cum 1 chu cai + tu (vd "c duct" -> "c-duct", "c check" -> "c-check", "o ring" -> "o-ring")
+    var singleLetterRe = /(?:^|[^a-z0-9])([a-z])\s+([a-z]{2,})(?=$|[^a-z0-9])/g;
+    var slm;
+    while ((slm = singleLetterRe.exec(q)) !== null) {
+      var hyph = slm[1] + '-' + slm[2];
+      var spaced = slm[1] + ' ' + slm[2];
+      add(hyph, 1.4, false, spaced);
+      add(spaced, 1.2, false, spaced);
     }
     // Cụm đồng nghĩa dài khớp trước (longest-match), rồi mới tới từ đơn.
     var phrases = Object.keys(SYNONYM_INDEX)

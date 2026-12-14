@@ -792,13 +792,20 @@
   /* ==================== Nhận diện tài liệu đích ==================== */
   // Trả về [{docId, group, title, alias, aliasLength}] longest-match trước;
   // alias ngắn bị alias dài của cùng/khác tài liệu "nuốt" sẽ bị loại.
-  function detectTargetDocs(queryFold) {
+  function detectTargetDocs(queryFold, rawQuery) {
     var q = foldText(queryFold);
+    var raw = rawQuery != null ? String(rawQuery) : null;
     var matches = [];
     DOC_ALIASES.forEach(function (doc) {
       doc.aliases.forEach(function (alias) {
         var a = foldText(alias);
         if (phraseInText(a, q)) {
+          // Alias viet tat ngan (<=4 chu cai ASCII nhu "dap", "coc", "var"):
+          // doi chieu tren ban goc co dau de "càng đáp" KHONG khop nham "DAP".
+          if (raw && a.length <= 4 && /^[a-z]+$/.test(a)) {
+            var rawRe = new RegExp('(?:^|[^A-Za-zÀ-ỹ0-9đĐ])' + escapeRegExp(a) + '(?:$|[^A-Za-zÀ-ỹ0-9đĐ])', 'i');
+            if (!rawRe.test(raw)) return;
+          }
           matches.push({ docId: doc.docId, group: doc.group, title: doc.title,
                          alias: a, aliasLength: a.length });
         }
@@ -1167,7 +1174,7 @@
     var intents = detectIntents(queryFold);
 
     // Nhan dien tai lieu nguoi dung mention tren TOAN BO 46 tai lieu (bat ke dang o tab nao).
-    var targetDocs = detectTargetDocs(queryFold);
+    var targetDocs = detectTargetDocs(queryFold, query);
     var targetIds = {};
     targetDocs.forEach(function (t) { targetIds[t.docId] = t; });
 

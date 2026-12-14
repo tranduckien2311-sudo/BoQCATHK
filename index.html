@@ -3275,11 +3275,9 @@
                             try {
                                 const res = await fetch(url, { cache: 'no-cache' });
                                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                                const cloned = res.clone();
                                 const data = await res.json();
-                                if (cache) {
-                                    const blobRes = new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
-                                    await cache.put(url, blobRes).catch(() => {});
-                                }
+                                if (cache) cache.put(url, cloned).catch(() => {});
                                 return data;
                             } catch (netErr) {
                                 if (cache) {
@@ -4091,35 +4089,49 @@
                         };
 
                         if (!res.found) {
-                            replyText = `⚠️ Không tìm thấy đoạn nào đủ liên quan cho "${promptToSend.trim()}" trong dữ liệu hiện có.\nGợi ý: thử từ khóa ngắn hơn hoặc kèm mã/Điều (VD: "Điều 37", "ADD CAT B", "MOPM đánh giá nhà cung cấp").${(manualsPages || []).length === 0 ? '\n(Lưu ý: chỉ mục 39 quy trình đang nạp hoặc chưa tải xong.)' : ''}`;
+                            replyText = `⚠️ Không tìm thấy đoạn nào đủ liên quan cho "${promptToSend.trim()}" trong dữ liệu hiện có.\nGợi ý: thử từ khóa ngắn hơn hoặc kèm mã/Điều (VD: "Điều 37", "ADD CAT B", "MOPM đánh giá nhà cung cấp").${curPages.length === 0 ? '\n(Lưu ý: chỉ mục 39 quy trình đang nạp hoặc chưa tải xong.)' : ''}`;
                         } else {
+                            const shortSnip = (s) => {
+                                const t = String(s || '').trim();
+                                return t.length > 180 ? t.slice(0, 177) + '...' : t;
+                            };
                             const sections = [];
                             if (res.directHits && res.directHits.length > 0) {
                                 res.directHits.forEach(pushHit);
                                 sections.push('🎯 **Khớp trực tiếp:**\n' + res.directHits.slice(0, 2).map((h, i) => {
                                     const label = h.group === 'manual' ? `${manualDocMap.get(h.docId)?.code || manualDocMap.get(h.docId)?.title || h.docId} · ${h.sectionTitle || 'Tr.' + h.page}` : `${docNameMap.get(h.docId) || h.docId} · ${h.code}${h.title ? ' — ' + h.title : ''}`;
-                                    return `${i + 1}. **[${label}]**\n${h.snippet}`;
+                                    return `${i + 1}. **[${label}]**\n${shortSnip(h.snippet)}`;
                                 }).join('\n\n'));
                             }
-                            if (res.legal && res.legal.length > 0) {
-                                res.legal.forEach(pushHit);
-                                sections.push('📜 **Căn cứ Pháp quy:**\n' + res.legal.map((h, i) => {
+                            const legalBlock = (res.legal && res.legal.length > 0) ? (() => {
+                                res.legal.slice(0, 2).forEach(pushHit);
+                                return '📜 **Căn cứ Pháp quy:**\n' + res.legal.slice(0, 2).map((h, i) => {
                                     const dName = docNameMap.get(h.docId) || h.docId;
-                                    return `${i + 1}. **[${dName} · ${h.code}${h.title ? ' — ' + h.title : ''}]**\n${h.snippet}`;
-                                }).join('\n\n'));
-                            }
-                            if (res.manuals && res.manuals.length > 0) {
-                                res.manuals.forEach(pushHit);
-                                sections.push('📘 **Quy trình nội bộ:**\n' + res.manuals.map((h, i) => {
+                                    return `${i + 1}. **[${dName} · ${h.code}${h.title ? ' — ' + h.title : ''}]**\n${shortSnip(h.snippet)}`;
+                                }).join('\n\n');
+                            })() : '';
+                            const manualBlock = (res.manuals && res.manuals.length > 0) ? (() => {
+                                res.manuals.slice(0, 2).forEach(pushHit);
+                                return '📘 **Quy trình nội bộ:**\n' + res.manuals.slice(0, 2).map((h, i) => {
                                     const md = manualDocMap.get(h.docId);
                                     const mName = md ? (md.code || md.title) : h.docId;
                                     const secLabel = h.sectionTitleVi && h.sectionTitleVi !== h.sectionTitle
                                         ? `${h.sectionTitle} (${h.sectionTitleVi})`
                                         : (h.sectionTitle || 'Tr.' + h.page);
-                                    return `${i + 1}. **[${mName} · ${secLabel} · Tr.${h.page}]**\n${h.snippet}`;
-                                }).join('\n\n'));
+                                    return `${i + 1}. **[${mName} · ${secLabel} · Tr.${h.page}]**\n${shortSnip(h.snippet)}`;
+                                }).join('\n\n');
+                            })() : '';
+
+                            const topLegalScore = (res.legal && res.legal[0]) ? res.legal[0].score : -1;
+                            const topManualScore = (res.manuals && res.manuals[0]) ? res.manuals[0].score : -1;
+                            if (topManualScore >= topLegalScore) {
+                                if (manualBlock) sections.push(manualBlock);
+                                if (legalBlock) sections.push(legalBlock);
+                            } else {
+                                if (legalBlock) sections.push(legalBlock);
+                                if (manualBlock) sections.push(manualBlock);
                             }
-                            replyText = `⚡ **Kết quả tra cứu tức thì (0 API · Cục bộ):**\n\n${sections.join('\n\n')}\n\n👇 Bấm thẻ bên dưới để mở đúng vị trí tài liệu:`;
+                            replyText = `⚡ **Kết quả tra cứu tức thì (${curPages.length > 0 ? '46 tài liệu' : '7 Pháp quy'}):**\n\n${sections.join('\n\n')}\n\n👇 Bấm thẻ bên dưới để mở đúng vị trí:`;
                         }
 
                         const msgId = `local_${Date.now()}_${res.queryToken}`;

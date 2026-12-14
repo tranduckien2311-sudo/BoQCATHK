@@ -1112,22 +1112,44 @@
     return hit;
   }
 
+  function getManualBucket(docId) {
+    var id = String(docId || '').toLowerCase();
+    if (/(?:^|[-_])mel(?:$|[-_])/.test(id)) return 'mel';
+    if (/(?:^|[-_])amp(?:$|[-_])|seasonal-aircraft-maintenance-program/.test(id)) return 'amp';
+    return 'procedures';
+  }
+
   function search(query, options) {
     options = options || {};
+    var scope = options.scope || 'all';
+    function inScope(chunk) {
+      if (scope === 'all') return true;
+      if (scope === 'legal') return chunk.group === 'legal';
+      if (scope === 'procedures' || scope === 'mel' || scope === 'amp') {
+        return chunk.group === 'manual' && getManualBucket(chunk.docId) === scope;
+      }
+      return true;
+    }
     state.queryToken += 1;
     var queryToken = state.queryToken;
     var queryFold = foldText(query);
     var intents = detectIntents(queryFold);
-    var targetDocs = detectTargetDocs(queryFold);
+    var targetDocs = detectTargetDocs(queryFold).filter(function (t) {
+      if (scope === 'all') return true;
+      if (scope === 'legal') return t.group === 'legal';
+      return t.group === 'manual' && getManualBucket(t.docId) === scope;
+    });
     var targetIds = {};
     targetDocs.forEach(function (t) { targetIds[t.docId] = t; });
     var expanded = expandQuery(queryFold);
     // Không để alias tài liệu tự nó thành từ khóa nội dung gây nhiễu:
     // vẫn giữ (trang bìa chứa mã), nhưng boost tài liệu đích mới là chính.
 
-    var directHits = state.built ? findDirectHits(query, targetDocs) : [];
+    var directHits = state.built
+      ? findDirectHits(query, targetDocs).filter(function (h) { return inScope(h); })
+      : [];
 
-    // Ứng viên từ chỉ mục đảo: chỉ chạm chunk chứa từ khóa.
+    // Ứng viên từ chỉ mục đảo: chỉ chạm chunk chứa từ khóa và đúng tab scope.
     var candidates = {}; // chunkId -> {score, positionsByTerm, matchedTerms}
     expanded.forEach(function (et) {
       // Cụm nhiều từ: chấm qua từng token thành phần, cộng bonus cụm ở dưới.
@@ -1140,6 +1162,7 @@
         var w = idf(tok) * et.weight / tokens.length;
         postings.forEach(function (posting, chunkId) {
           var chunk = state.chunks[chunkId];
+          if (!inScope(chunk)) return;
           if (isMultiSyn && !phraseInText(et.term, chunk.fold)) return;
           var c = candidates[chunkId] ||
             (candidates[chunkId] = { score: 0, positionsByTerm: {}, matched: {}, matchedOrigins: {} });
@@ -1235,27 +1258,30 @@
     // Chỉ chấm sâu/trích câu cho ứng viên đầu mỗi nhóm.
     var topScore = scored.length ? scored[0].score : 0;
     var threshold = Math.max(topScore * 0.18, 3.2);
+    var perGroupLimit = scope === 'all' ? MAX_PER_GROUP : 4;
     function pickGroup(group) {
       return scored.filter(function (s) {
         return s.chunk.group === group && s.score >= threshold;
-      }).slice(0, MAX_PER_GROUP)
+      }).slice(0, perGroupLimit)
         .map(function (s) { return toHit(s.chunk, s.score, expanded, intents); });
     }
-    var legal = pickGroup('legal');
-    var manuals = pickGroup('manual');
+    var legal = scope === 'all' || scope === 'legal' ? pickGroup('legal') : [];
+    var manuals = scope === 'legal' ? [] : pickGroup('manual');
     // Quota tối thiểu 1 cho nhóm còn lại nếu đạt ngưỡng: vì hai nhóm
     // xếp hạng tách biệt, quota tự thỏa khi nhóm đó có kết quả đạt
     // ngưỡng; nếu ngưỡng tương đối loại hết một nhóm mà vẫn có ứng
     // viên khớp >=2 từ gốc, giữ lại 1 kết quả tốt nhất của nhóm đó.
-    [['legal', legal], ['manual', manuals]].forEach(function (pair) {
-      if (pair[1].length) return;
-      var fallback = scored.filter(function (s) {
-        return s.chunk.group === pair[0] && s.matchedCount >= 2;
-      })[0];
-      if (fallback) {
-        pair[1].push(toHit(fallback.chunk, fallback.score, expanded, intents));
-      }
-    });
+    if (scope === 'all') {
+      [['legal', legal], ['manual', manuals]].forEach(function (pair) {
+        if (pair[1].length) return;
+        var fallback = scored.filter(function (s) {
+          return s.chunk.group === pair[0] && s.matchedCount >= 2;
+        })[0];
+        if (fallback) {
+          pair[1].push(toHit(fallback.chunk, fallback.score, expanded, intents));
+        }
+      });
+    }
 
     return {
       query: query, queryToken: queryToken, intents: intents,
@@ -1461,6 +1487,7 @@
     summarizeSection: summarizeSection,
     summarizeSectionDetailed: summarizeSectionDetailed,
     evaluateGoldSet: evaluateGoldSet,
+    getManualBucket: getManualBucket,
     _state: state
   };
   global.BoQCATHKAssistant = api;

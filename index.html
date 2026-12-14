@@ -15,7 +15,7 @@
     <script>
         window.IS_ONLINE_CLIENT_MODE = true;
     </script>
-    <script src="./assistant_engine.js?v=20261214b"></script>
+    <script src="./assistant_engine.js?v=20261214c"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -2320,13 +2320,32 @@
             const [aiInput, setAiInput] = useState('');
             const [aiLoading, setAiLoading] = useState(false);
             const [aiAttachment, setAiAttachment] = useState(null);
-            const [aiMessages, setAiMessages] = useState([
-                {
-                    role: 'model',
-                    text: 'Xin chào! Tôi là Trợ lý Tra cứu Tức thì (hoạt động 0 API, tra cứu cục bộ).\nBạn có thể hỏi theo Điều/Mục (VD: "Điều 37", "LMM 2.5", "Mẫu 06A") hoặc hỏi nghiệp vụ (VD: "thời hạn khắc phục ADD", "giấy chứng nhận loại") để nhận trích dẫn và nhảy thẳng tới tài liệu gốc.',
-                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                }
-            ]);
+            const getManualTabBucket = (m) => {
+                const id = String((m && (m.id || m)) || '').toLowerCase();
+                if (/(?:^|[-_])mel(?:$|[-_])/.test(id)) return 'mel';
+                if (/(?:^|[-_])amp(?:$|[-_])|seasonal-aircraft-maintenance-program/.test(id)) return 'amp';
+                return 'procedures';
+            };
+            const matchesHomeCategory = (m, cat) => {
+                if (cat === 'all') return true;
+                if (cat === 'caav') return false;
+                if (cat === 'procedures' || cat === 'mel' || cat === 'amp') return getManualTabBucket(m) === cat;
+                return m && m.group === cat;
+            };
+
+            const [aiScope, setAiScope] = useState('procedures');
+            const defaultWelcomeMsg = () => ({
+                role: 'model',
+                text: 'Xin chào! Tôi là Trợ lý Tra cứu Tức thì (0 API · Cục bộ).\nHãy chọn tab **Luật**, **Quy trình**, **MEL** hoặc **AMP** phía trên rồi gõ câu hỏi (VD: "Quy trình techlog", "Gia hạn ADD CAT B", "Điều 37", "APU generator") để tra cứu chính xác.',
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            const [aiMessages, setAiMessages] = useState([defaultWelcomeMsg()]);
+            const handleClearAiChat = () => {
+                setAiMessages([defaultWelcomeMsg()]);
+                if (lastAiCtxRef) lastAiCtxRef.current = null;
+                setAiInput('');
+                setAiAttachment(null);
+            };
             const chatEndRef = useRef(null);
             const aiFileInputRef = useRef(null);
             const lastAiCtxRef = useRef(null);
@@ -3471,7 +3490,7 @@
                         const pg = manualsPages[i];
                         const mDoc = docsMap.get(pg.d);
                         if (!mDoc) continue;
-                        if (homeCategoryFilter !== 'all' && mDoc.group !== homeCategoryFilter) continue;
+                        if (homeCategoryFilter !== 'all' && !matchesHomeCategory(mDoc, homeCategoryFilter)) continue;
                         if (homeSelectedDocIds.length > 0 && !homeSelectedDocIds.includes(mDoc.id)) continue;
 
                         const hay = pg._f || '';
@@ -4051,9 +4070,16 @@
                             });
                             assistantInitSigRef.current = sig;
                         }
-                        const res = window.BoQCATHKAssistant.search(promptToSend);
+                        const res = window.BoQCATHKAssistant.search(promptToSend, { scope: aiScope });
                         const docNameMap = new Map((docs || []).map(d => [d.id, d.name]));
                         const manualDocMap = new Map((curManifest?.documents || []).map(md => [md.id, md]));
+                        const scopeLabels = {
+                            legal: '📜 Luật',
+                            procedures: '📘 Quy trình',
+                            mel: '📋 MEL',
+                            amp: '🔧 AMP'
+                        };
+                        const curScopeLabel = scopeLabels[aiScope] || 'Tất cả';
 
                         const toJumpHit = (h) => {
                             if (h.group === 'manual') {
@@ -4112,15 +4138,16 @@
                                 }).join('\n\n'));
                             }
                             const legalBlock = (res.legal && res.legal.length > 0) ? (() => {
-                                res.legal.slice(0, 2).forEach(pushHit);
-                                return '📜 **Căn cứ Pháp quy:**\n' + res.legal.slice(0, 2).map((h, i) => {
+                                res.legal.slice(0, 4).forEach(pushHit);
+                                return '📜 **Căn cứ Pháp quy:**\n' + res.legal.slice(0, 4).map((h, i) => {
                                     const dName = docNameMap.get(h.docId) || h.docId;
                                     return `${i + 1}. **[${dName} · ${h.code}${h.title ? ' — ' + h.title : ''}]**\n${shortSnip(h.snippet)}`;
                                 }).join('\n\n');
                             })() : '';
                             const manualBlock = (res.manuals && res.manuals.length > 0) ? (() => {
-                                res.manuals.slice(0, 2).forEach(pushHit);
-                                return '📘 **Quy trình nội bộ:**\n' + res.manuals.slice(0, 2).map((h, i) => {
+                                res.manuals.slice(0, 4).forEach(pushHit);
+                                const mHeading = aiScope === 'mel' ? '📋 **Kết quả MEL:**' : aiScope === 'amp' ? '🔧 **Kết quả AMP:**' : '📘 **Quy trình nội bộ:**';
+                                return mHeading + '\n' + res.manuals.slice(0, 4).map((h, i) => {
                                     const md = manualDocMap.get(h.docId);
                                     const mName = md ? (md.code || md.title) : h.docId;
                                     const secLabel = h.sectionTitleVi && h.sectionTitleVi !== h.sectionTitle
@@ -4139,7 +4166,7 @@
                                 if (legalBlock) sections.push(legalBlock);
                                 if (manualBlock) sections.push(manualBlock);
                             }
-                            replyText = `⚡ **Kết quả tra cứu tức thì (${curPages.length > 0 ? '46 tài liệu' : '7 Pháp quy'}):**\n\n${sections.join('\n\n')}\n\n👇 Bấm thẻ bên dưới để mở đúng vị trí:`;
+                            replyText = `⚡ **Kết quả [${curScopeLabel}]:**\n\n${sections.join('\n\n')}\n\n👇 Bấm thẻ bên dưới để mở đúng vị trí:`;
                         }
 
                         const msgId = `local_${Date.now()}_${res.queryToken}`;
@@ -6617,10 +6644,10 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                 <div className="flex flex-wrap gap-2">
                                                     {[
                                                         { id: 'all', label: `🌐 Tất cả (${docs.length + homeDocStats.totalManualDocs})` },
-                                                        { id: 'caav', label: `📘 Pháp quy & Tài liệu gốc (${docs.length})` },
-                                                        { id: 'engineering', label: `🛠️ Engineering Manuals (${manualsManifest?.groups?.engineering?.documents || 0})` },
-                                                        { id: 'sop', label: `📋 SOPs ENG/AMO (${manualsManifest?.groups?.sop?.documents || 0})` },
-                                                        { id: 'ssqa', label: `🛡️ SSQA (${manualsManifest?.groups?.ssqa?.documents || 0})` },
+                                                        { id: 'caav', label: `📜 Luật (${docs.length})` },
+                                                        { id: 'procedures', label: `📘 Quy trình (${(manualsManifest?.documents || []).filter(m => getManualTabBucket(m) === 'procedures').length})` },
+                                                        { id: 'mel', label: `📋 MEL (${(manualsManifest?.documents || []).filter(m => getManualTabBucket(m) === 'mel').length})` },
+                                                        { id: 'amp', label: `🔧 AMP (${(manualsManifest?.documents || []).filter(m => getManualTabBucket(m) === 'amp').length})` },
                                                     ].map(cat => (
                                                         <button
                                                             key={cat.id}
@@ -6658,7 +6685,7 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                             );
                                                         })}
                                                         {homeCategoryFilter !== 'caav' && (manualsManifest?.documents || [])
-                                                            .filter(m => homeCategoryFilter === 'all' || m.group === homeCategoryFilter)
+                                                            .filter(m => matchesHomeCategory(m, homeCategoryFilter))
                                                             .map(m => {
                                                                 const isSelected = homeSelectedDocIds.includes(m.id);
                                                                 return (
@@ -6755,13 +6782,13 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                                         <div className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
                                                             <div className="flex items-center justify-between flex-wrap gap-2">
                                                                 <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200">
-                                                                    📑 Quy trình & Manuals PDF ({manualsManifest.documents.filter(m => homeCategoryFilter === 'all' || m.group === homeCategoryFilter).length} tài liệu)
+                                                                    {homeCategoryFilter === 'mel' ? '📋 Tài liệu MEL' : homeCategoryFilter === 'amp' ? '🔧 Tài liệu AMP' : '📘 Quy trình & Manuals PDF'} ({manualsManifest.documents.filter(m => matchesHomeCategory(m, homeCategoryFilter)).length} tài liệu)
                                                                 </h3>
                                                                 <span className="text-[11px] text-slate-400">Hiển thị chuẩn 100% bảng biểu & sơ đồ PDF gốc</span>
                                                             </div>
                                                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                                                                 {manualsManifest.documents
-                                                                    .filter(m => homeCategoryFilter === 'all' || m.group === homeCategoryFilter)
+                                                                    .filter(m => matchesHomeCategory(m, homeCategoryFilter))
                                                                     .map(m => (
                                                                         <div
                                                                             key={m.id}
@@ -8179,6 +8206,14 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-1">
+                                        <button
+                                            type="button"
+                                            onClick={handleClearAiChat}
+                                            className="p-1.5 hover:bg-white/10 rounded-lg text-xs"
+                                            title="Xóa hội thoại"
+                                        >
+                                            🗑️
+                                        </button>
                                         <button 
                                             onClick={() => { setTempApiKey(aiApiKey); setShowKeySetting(true); }} 
                                             className="p-1.5 hover:bg-white/10 rounded-lg text-xs" 
@@ -8193,6 +8228,25 @@ YÊU CẦU ĐỊNH DẠNG: Trả về ĐÚNG 1 JSON OBJECT hoặc JSON ARRAY:
                                             ✕
                                         </button>
                                     </div>
+                                </div>
+
+                                {/* 4 TAB PHẠM VI TÌM KIẾM TRỢ LÝ: LUẬT / QUY TRÌNH / MEL / AMP */}
+                                <div className="grid grid-cols-4 gap-1 p-1.5 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 shrink-0">
+                                    {[
+                                        { id: 'legal', label: '📜 Luật' },
+                                        { id: 'procedures', label: '📘 Quy trình' },
+                                        { id: 'mel', label: '📋 MEL' },
+                                        { id: 'amp', label: '🔧 AMP' }
+                                    ].map(t => (
+                                        <button
+                                            key={t.id}
+                                            type="button"
+                                            onClick={() => setAiScope(t.id)}
+                                            className={`py-1.5 px-1 rounded-lg text-[11px] font-bold transition text-center truncate ${aiScope === t.id ? 'bg-aviation-700 text-white shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'}`}
+                                        >
+                                            {t.label}
+                                        </button>
+                                    ))}
                                 </div>
 
                                 <div className="flex-1 overflow-y-auto p-3.5 space-y-3 custom-scrollbar text-xs bg-slate-50 dark:bg-slate-950/60">

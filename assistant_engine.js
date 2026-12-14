@@ -321,7 +321,7 @@
     ['chương trình độ tin cậy', 'reliability programme', 'reliability'],
     ['cân bằng trọng tâm', 'trọng lượng và cân bằng', 'weight and balance', 'mass and balance'],
     ['hạng mục phải kiểm tra tăng cường', 'hạng mục kiểm tra bắt buộc', 'required inspection item', 'rii'],
-    ['kiểm tra kép', 'kiểm tra độc lập', 'duplicate inspection', 'independent inspection'],
+    ['kiểm tra kép', 'kiểm tra độc lập', 'duplicate inspection', 'independent inspection', 'di'],
     ['kiểm tra trước chuyến bay', 'pre-flight inspection'],
     ['bảo dưỡng ngoại trường', 'line maintenance'],
     ['bảo dưỡng nội trường', 'base maintenance'],
@@ -718,7 +718,7 @@
   ('la va cua cho trong tren duoi voi cac nhung mot nhung nay do kia thi ma de duoc co khong ' +
    'the a an and or of to in on for with by at from as is are be shall should may must will ' +
    'khi neu ve theo tai tu den sau truoc giua moi tat ca cac nao ai gi sao the nao bao nhieu ' +
-   'toi ban minh chung ta ho no hay hoac cung da dang se bi duoc lam ra vao len xuong qua lai di ' +
+   'toi ban minh chung ta ho no hay hoac cung da dang se bi duoc lam ra vao len xuong qua lai ' +
    'cach nen chon muon hoi biet ngon nha mai hom dau nhi nhe ha vay chua roi giup xem tim viet ko')
     .split(' ').forEach(function (w) { STOPWORDS[w] = true; });
 

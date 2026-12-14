@@ -360,6 +360,28 @@
     ['phê chuẩn', 'approve', 'approval'],
     ['chấp thuận', 'accept', 'acceptance'],
     ['phê duyệt', 'approve', 'approval'],
+    /* ---- Thuật ngữ cấu kiện / bộ phận tàu bay cho tra cứu MEL & AMP ---- */
+    ['tấm sàn', 'sàn khoang hàng', 'sàn tàu bay', 'floor panel', 'floor panels', 'cargo floor', 'floor', 'flooring', 'lining panel'],
+    ['khoang hàng', 'cargo compartment', 'cargo hold', 'cargo'],
+    ['cửa khoang hàng', 'cargo door'],
+    ['tấm ốp', 'vách ngăn', 'lining', 'liner', 'panel', 'panels'],
+    ['ghế hành khách', 'ghế ngồi', 'ghế', 'passenger seat', 'seat', 'seats'],
+    ['đèn', 'chiếu sáng', 'light', 'lights', 'lighting'],
+    ['van', 'valve', 'valves'],
+    ['bơm', 'pump', 'pumps'],
+    ['cảm biến', 'đầu báo', 'sensor', 'detector', 'smoke detector'],
+    ['phanh', 'brake', 'brakes'],
+    ['lốp', 'bánh xe', 'tire', 'tyre', 'wheel'],
+    ['kính chắn gió', 'cửa sổ', 'windshield', 'window'],
+    ['điều hòa', 'air conditioning', 'pack'],
+    ['nhà vệ sinh', 'buồng vệ sinh', 'lavatory'],
+    ['bếp', 'khu vực bếp', 'galley'],
+    ['ô xy', 'oxy', 'oxygen'],
+    ['bình chữa cháy', 'chữa cháy', 'fire extinguisher', 'fire extinguishing'],
+    ['cửa thoát hiểm', 'emergency exit', 'slide'],
+    ['cửa tàu bay', 'passenger door', 'door'],
+    ['dây an toàn', 'seat belt', 'seatbelt'],
+    ['hệ thống liên lạc', 'interphone', 'pa system', 'vhf', 'hf'],
     /* ---- Trích từ CASR-VN Song ngữ Anh-Việt (Phụ lục I & II) ---- */
     ['bác sĩ khám sức khỏe nhân viên hàng không', 'aviation medical examiner'],
     ['bản tóm tắt thỏa thuận', 'summary of the agreement'],
@@ -696,7 +718,7 @@
    'the a an and or of to in on for with by at from as is are be shall should may must will ' +
    'khi neu ve theo tai tu den sau truoc giua moi tat ca cac nao ai gi sao the nao bao nhieu ' +
    'toi ban minh chung ta ho no hay hoac cung da dang se bi duoc lam ra vao len xuong qua lai di ' +
-   'cach nen chon muon hoi biet ngon nha mai hom dau nhi nhe ha vay chua roi giup xem tim viet')
+   'cach nen chon muon hoi biet ngon nha mai hom dau nhi nhe ha vay chua roi giup xem tim viet ko')
     .split(' ').forEach(function (w) { STOPWORDS[w] = true; });
 
   /* ========================= Chuẩn hóa ========================= */
@@ -820,11 +842,12 @@
   };
 
   // Trả về [{term, weight, expanded}] — gốc 1.0, mở rộng 0.6, khớp nguyên cụm.
-  function expandQuery(queryFold) {
+  function expandQuery(queryFold, scope) {
     var q = foldText(queryFold);
     var out = [], seen = {};
     var qTokens = contentTokens(q);
-    var hasDomainToken = qTokens.some(function (t) { return !GENERIC_FRAME_TOKENS[t]; });
+    var scopeGeneric = scope === 'mel' ? { mel: 1 } : (scope === 'amp' ? { amp: 1 } : {});
+    var hasDomainToken = qTokens.some(function (t) { return !GENERIC_FRAME_TOKENS[t] && !scopeGeneric[t]; });
     function add(term, weight, expanded, origin) {
       if (!term || seen[term]) return;
       seen[term] = true;
@@ -835,16 +858,16 @@
       .filter(function (p) { return p.indexOf(' ') !== -1 && phraseInText(p, q); })
       .sort(function (a, b) { return b.length - a.length; });
     phrases.forEach(function (p) {
-      if (hasDomainToken && GENERIC_FRAME_PHRASES[p]) {
-        add(p, 0.15, false, p);
-        return; // khong mo rong "quy trinh" -> "procedure/process" khi da co tu khoa chuyen nganh
+      if (hasDomainToken && (GENERIC_FRAME_PHRASES[p] || scopeGeneric[p])) {
+        add(p, 0.12, false, p);
+        return; // khong mo rong "quy trinh"/"mel" khi da co tu khoa chuyen nganh
       }
       add(p, 1.0, false, p);
       SYNONYM_INDEX[p].forEach(function (syn) { add(syn, SYNONYM_WEIGHT, true, p); });
     });
     qTokens.forEach(function (tok) {
-      if (hasDomainToken && GENERIC_FRAME_TOKENS[tok]) {
-        add(tok, 0.15, false, tok);
+      if (hasDomainToken && (GENERIC_FRAME_TOKENS[tok] || scopeGeneric[tok])) {
+        add(tok, 0.12, false, tok);
         return;
       }
       add(tok, 1.0, false, tok);
@@ -1141,7 +1164,7 @@
     });
     var targetIds = {};
     targetDocs.forEach(function (t) { targetIds[t.docId] = t; });
-    var expanded = expandQuery(queryFold);
+    var expanded = expandQuery(queryFold, scope);
     // Không để alias tài liệu tự nó thành từ khóa nội dung gây nhiễu:
     // vẫn giữ (trang bìa chứa mã), nhưng boost tài liệu đích mới là chính.
 
@@ -1171,7 +1194,12 @@
           var tfNorm = posting.tf / (posting.tf + 1.2 * (0.25 + 0.75 * lenRatio));
           c.score += w * (0.4 + tfNorm);
           c.positionsByTerm[tok] = posting.positions;
-          if (et.origin) c.matchedOrigins[et.origin] = true;
+          if (et.origin) {
+            c.matchedOrigins[et.origin] = true;
+            if (et.origin.indexOf(' ') !== -1) {
+              et.origin.split(' ').forEach(function (ot) { if (ot) c.matchedOrigins[ot] = true; });
+            }
+          }
           if (!et.expanded) c.matched[tok] = true;
           else c.synMatched = (c.synMatched || 0) + 1;
         });
@@ -1218,6 +1246,16 @@
       else if (targetDocs.some(function (t) {
         return phraseInText(t.alias, chunk.titleFold);
       })) score *= 2.5; // docId thật khác bảng alias (vd SOP) nhưng mã khớp tiêu đề
+      // Rieng tab MEL: ha diem trang Preamble/Definitions/TOC/General Info, uu tien trang MEL item that.
+      if (scope === 'mel' && intents.indexOf('definition') === -1) {
+        var head260 = chunk.fold.slice(0, 280);
+        var isMelBoilerplate = /\b00\s*-\s*preamble\b|\b00-07\s*-\s*definitions\b|\bpreliminary pages\b|\btable of contents\b|\bgeneral information\b|\babbreviation\s+term\b/.test(head260);
+        if (isMelBoilerplate) {
+          score *= 0.15;
+        } else if (/\b\d{2}-\d{2}-\d{2}[a-z]?\b/.test(chunk.fold) && /\b(?:dispatch|repair interval|number installed|remarks or exceptions|inoperative)\b/.test(chunk.fold)) {
+          score *= 1.45;
+        }
+      }
       // Proximity (cap trong hàm).
       var prox = proximityBonus(c.positionsByTerm);
       score += score * prox;

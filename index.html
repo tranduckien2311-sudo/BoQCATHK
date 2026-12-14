@@ -15,7 +15,7 @@
     <script>
         window.IS_ONLINE_CLIENT_MODE = true;
     </script>
-    <script src="./assistant_engine.js"></script>
+    <script src="./assistant_engine.js?v=20261214"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -3309,12 +3309,20 @@
                             setManualsManifest(manifest);
                         }
 
-                        const [idxData, viOv] = await Promise.all([
-                            fetchJsonVersioned('./manuals_search_index.json', manifestVer),
+                        const [p1, p2, p3, p4, viOv] = await Promise.all([
+                            fetchJsonVersioned('./manuals_index_part_1.json', manifestVer),
+                            fetchJsonVersioned('./manuals_index_part_2.json', manifestVer),
+                            fetchJsonVersioned('./manuals_index_part_3.json', manifestVer),
+                            fetchJsonVersioned('./manuals_index_part_4.json', manifestVer),
                             fetchJsonVersioned('./manuals_vi_overlay.json', manifestVer).catch(() => null)
                         ]);
                         if (unmountedRef.current) return null;
-                        const pages = (idxData && Array.isArray(idxData.pages)) ? idxData.pages : [];
+                        const pages = [
+                            ...((p1 && Array.isArray(p1.pages)) ? p1.pages : []),
+                            ...((p2 && Array.isArray(p2.pages)) ? p2.pages : []),
+                            ...((p3 && Array.isArray(p3.pages)) ? p3.pages : []),
+                            ...((p4 && Array.isArray(p4.pages)) ? p4.pages : [])
+                        ];
                         if (pages.length > 0 && manifestVer) {
                             try { localStorage.setItem('boqcathk_idx_ver', manifestVer); } catch (e) {}
                         }

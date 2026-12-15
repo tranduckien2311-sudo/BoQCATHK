@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-14T09:01:57+00:00",
+  "generated_at": "2026-12-15T02:02:11+00:00",
   "total_documents": 39,
   "total_pages": 10826,
-  "total_pdf_size_mb": 193.47,
+  "total_pdf_size_mb": 198.16,
   "groups": {
     "engineering": {
       "label": "Manuals - Engineering",
@@ -32,8 +32,8 @@
       "path": "./Manuals/Engineering/A320F AMP_Iss04Rev43_18Nov2026.pdf",
       "path_url": "./Manuals/Engineering/A320F%20AMP_Iss04Rev43_18Nov2026.pdf",
       "pages": 955,
-      "size_bytes": 7055378,
-      "size_mb": 6.73,
+      "size_bytes": 11971410,
+      "size_mb": 11.42,
       "toc": [
         {
           "level": 1,
@@ -43,7 +43,7 @@
         {
           "level": 1,
           "title": "CAAV APPROVAL - ENG",
-          "page": 1
+          "page": 2
         },
         {
           "level": 1,
@@ -52,12 +52,12 @@
         },
         {
           "level": 1,
-          "title": "AMP No. VJC/AMP/003",
+          "title": "Issue 04 Rev. 43",
           "page": 4
         },
         {
           "level": 1,
-          "title": "Issue 04 Rev. 43",
+          "title": "Issue Date 18.Nov.2026",
           "page": 5
         },
         {
@@ -73,7 +73,7 @@
         {
           "level": 1,
           "title": "APPLICABILITY",
-          "page": 7
+          "page": 8
         },
         {
           "level": 1,

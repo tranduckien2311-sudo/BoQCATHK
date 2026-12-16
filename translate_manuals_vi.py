@@ -84,7 +84,17 @@ GLOSSARY: dict[str, str] = {
     "emergency medical kit": "bộ dụng cụ y tế khẩn cấp (EMK)",
     "first aid kit": "bộ sơ cứu (FAK)",
     "prevention and control of floods and storms procedure":
-        "quy trình phòng chống bão lũ",
+        "quy trình phòng chống bão lụt",
+    "floods and storms": "bão lụt",
+    "supplier evaluation": "đánh giá nhà cung cấp",
+    "duplicate inspection": "kiểm tra kép",
+    "training record": "hồ sơ đào tạo",
+    "training records": "hồ sơ đào tạo",
+    "training effectiveness": "hiệu quả đào tạo",
+    "electrostatic": "tĩnh điện",
+    "wet lease": "cho thuê ướt",
+    "repair control": "kiểm soát sửa chữa",
+    "aircraft on ground": "tàu bay nằm đất (AOG)",
     # Cong viec bao duong
     "scheduled maintenance": "bảo dưỡng định kỳ",
     "unscheduled maintenance": "bảo dưỡng không định kỳ",
@@ -268,7 +278,7 @@ SEED_DOCS: dict[str, tuple[str, list[str]]] = {
     "engineering-emk-fak-storage-usage-iss04rev01-15nov2025":
         ("Lưu kho và sử dụng bộ dụng cụ y tế khẩn cấp / bộ sơ cứu (EMK/FAK)",
          ["dụng cụ y tế khẩn cấp (EMK)", "bộ sơ cứu (FAK)", "lưu kho"]),
-    "engineering-a320f-amp-iss04rev42-01-oct-2026":
+    "engineering-a320f-amp-iss04rev43-18nov2026":
         ("Chương trình bảo dưỡng tàu bay A320F (AMP)", ["chương trình bảo dưỡng", "A320F", "AMP"]),
     "engineering-a330f-amp-iss01rev12-04may2026":
         ("Chương trình bảo dưỡng tàu bay A330F (AMP)", ["chương trình bảo dưỡng", "A330F", "AMP"]),
@@ -282,7 +292,7 @@ SEED_DOCS: dict[str, tuple[str, list[str]]] = {
         ("Chương trình bảo dưỡng tàu bay A320F theo mùa",
          ["bảo dưỡng theo mùa", "A320F"]),
     "engineering-preventionandcontroloffloodsandstormsprocedure-iss01rev00-jul2015":
-        ("Quy trình phòng chống bão lũ", ["phòng chống bão lũ", "bão", "lũ lụt"]),
+        ("Quy trình phòng chống bão lụt", ["phòng chống bão lụt", "phòng chống bão lũ", "bão", "lũ lụt"]),
     "ssqa-qm-iss06rev05-22sep2026":
         ("Sổ tay chất lượng (QM)", ["chất lượng", "đánh giá/kiểm toán", "QM"]),
     "ssqa-smsm-iss04rev07-29apr2026":
@@ -290,13 +300,25 @@ SEED_DOCS: dict[str, tuple[str, list[str]]] = {
          ["quản lý an toàn", "đánh giá rủi ro", "SMSM"]),
     "ssqa-ehms-iss01rev02-01aug2026": ("EHMS", ["EHMS", "môi trường", "sức khỏe"]),
 }
-for _sop in ["VJC-AMO-SOP-001", "VJC-AMO-SOP-002", "VJC-AMO-SOP-005",
-             "VJC-AMO-SOP-006", "VJC-AMO-SOP-008", "VJC-AMO-SOP-009",
-             "VJC-AMO-SOP-010", "VJC-ENG-SOP-006", "VJC-ENG-SOP-007",
-             "VJC-ENG-SOP-014", "VJC-ENG-SOP-015", "VJC-ENG-SOP-016",
-             "VJC-ENG-SOP-018", "VJC-ENG-SOP-019", "VJC-ENG-SOP-020",
-             "VJC-ENG-SOP-022"]:
-    SEED_DOCS[_sop] = (f"Quy trình {_sop}", [_sop, "quy trình"])
+for _sop_id, _sop_code in [
+    ("sop-vjc-amo-sop-001-line-maintenance-sop-iss01rev05-28jul2026", "VJC-AMO-SOP-001"),
+    ("sop-vjc-amo-sop-002-workshop-sop-iss01rev03-20jul2026", "VJC-AMO-SOP-002"),
+    ("sop-vjc-amo-sop-005-store-sop-iss03rev00-20nov2026", "VJC-AMO-SOP-005"),
+    ("sop-vjc-amo-sop-006-ndt-sop-iss03rev03-11may2026", "VJC-AMO-SOP-006"),
+    ("sop-vjc-amo-sop-008-trainingworkorderissuanceprocedure-iss01rev02-20oct2025", "VJC-AMO-SOP-008"),
+    ("sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026", "VJC-AMO-SOP-009"),
+    ("sop-vjc-amo-sop-010-disciplinary-action-procedure-iss01rev00-20may2025", "VJC-AMO-SOP-010"),
+    ("sop-vjc-eng-sop-006-interface-procedure-iss02rev01-31jan2023", "VJC-ENG-SOP-006"),
+    ("sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026", "VJC-ENG-SOP-007"),
+    ("sop-vjc-eng-sop-014-technicalprojectprocedure-iss02rev04-10oct2026", "VJC-ENG-SOP-014"),
+    ("sop-vjc-eng-sop-015-parking-storage-maintenance-procedure-iss02rev00-06feb2024", "VJC-ENG-SOP-015"),
+    ("sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026", "VJC-ENG-SOP-016"),
+    ("sop-vjc-eng-sop-018-moc-procedure-iss01rev04-tr02-20may2026", "VJC-ENG-SOP-018"),
+    ("sop-vjc-eng-sop-019-maintenancewatchsop-iss01rev00-11oct2022", "VJC-ENG-SOP-019"),
+    ("sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026", "VJC-ENG-SOP-020"),
+    ("sop-vjc-eng-sop-022-miss-airbus-sop-iss01rev00-24oct2025", "VJC-ENG-SOP-022"),
+]:
+    SEED_DOCS[_sop_id] = (f"Quy trình {_sop_code}", [_sop_code, "quy trình"])
 
 
 def fold(s: str) -> str:
@@ -362,7 +384,7 @@ def build_overlay(root: Path) -> tuple[dict, list[dict]]:
             docs[doc_id] = {
                 "title_vi": seed[0] if seed else "",
                 "keywords_vi": list(seed[1]) if seed else [],
-                "sections": {}, "pages": {},
+                "sections": {}, "sectionsByTitle": {}, "pages": {},
             }
         return docs[doc_id]
 
@@ -387,8 +409,13 @@ def build_overlay(root: Path) -> tuple[dict, list[dict]]:
                     b.get("text", "") for b in sec.get("blocks", [])
                     if isinstance(b, dict))
                 kws = keywords_for((sec.get("title", "") + " " + text)[:20000])
-                entry["sections"][sec.get("id", "")] = {
+                sec_id = sec.get("id", "")
+                sec_title = sec.get("title", "")
+                entry["sections"][sec_id] = {
                     "title_vi": title_vi, "keywords_vi": kws}
+                t_key = re.sub(r"\s+", " ", fold(sec_title)).strip()
+                if t_key and t_key not in entry["sectionsByTitle"]:
+                    entry["sectionsByTitle"][t_key] = sec_id
                 if review:
                     untranslated.append({"docId": doc_id,
                                          "sectionId": sec.get("id", ""),

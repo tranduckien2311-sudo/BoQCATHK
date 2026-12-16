@@ -62,11 +62,160 @@ MAX_DIAGRAM_PX = 1800
 
 
 # ------------------------------------------------------------------ text utils
-def normalize_text(raw: str) -> str:
-    """Giong muse-3: NFC, bo soft-hyphen, noi tu gach noi cuoi dong, gop space."""
-    t = unicodedata.normalize("NFC", raw or "")
-    t = t.replace("\u00ad", "").replace("\u00a0", " ")
-    t = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", t)
+_LIGATURES = {
+    "\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl",
+    "\ufb03": "ffi", "\ufb04": "ffl", "\ufb05": "st", "\ufb06": "st",
+}
+
+_PUA_STATIC_MAP = {
+    "\ue002": "[+]", "\ue003": "[Δ]", "\ue004": "[×]",
+    "\uf020": " ",   "\uf0b3": "≥",   "\uf0b0": "°",
+    "\uf0ce": "∈",   "\uf0e5": "∑",   "\uf022": "∀",   "\uf0cd": "⊆",
+    "\uf0e0": "→",   "\uf0f0": "•",   "\uf053": "☑",   "\uf054": "☑",
+    "\uf0fe": "☑",   "\uf0a8": "☐",   "\uf078": "☒",   "\uf0fc": "✓",
+    "\uf0fd": "☒",   "\uf050": "✓",   "\uf0ab": "★",   "\uf0a7": "•",
+    "\uf0d8": "•",   "\uf0b2": "•",   "\uf06c": "•",   "\uf071": "•",
+    "\uf0a0": "•",   "\uf0b7": "•",   "\uf052": "☀",   "\uf083": "•",
+}
+
+_COMPOUND_PREFIXES = {
+    "pre", "post", "non", "re", "co", "sub", "inter", "intra", "anti", "multi",
+    "self", "cross", "over", "under", "auto", "semi", "bi", "tri", "mini",
+    "micro", "macro", "mid", "off", "on", "in", "out", "up", "down", "all",
+    "full", "half", "high", "low", "long", "short", "single", "double", "dual",
+    "two", "three", "four", "five", "one", "first", "second", "third",
+    "take", "check", "no", "go", "push", "walk", "turn", "stand", "shut",
+    "start", "pick", "set", "back", "follow", "carry", "hand", "drop", "pull",
+    "cut", "break", "build", "run", "fly", "air", "ground", "cabin", "flight",
+    "crew", "fuel", "time", "real", "end", "side", "front", "rear", "left",
+    "right", "top", "bottom", "dry", "wet", "hot", "cold", "day", "night",
+    "year", "month", "week", "hour", "to", "by", "well", "ill", "far", "near",
+    "pilot", "decision", "performance", "caav", "en", "de",
+    "e", "x", "u", "t", "v", "a", "b", "c", "g", "n", "s",
+}
+
+_COMPOUND_PAIRS = {
+    ("pre", "flight"), ("post", "flight"), ("in", "flight"), ("on", "board"),
+    ("off", "duty"), ("on", "duty"), ("take", "off"), ("check", "in"),
+    ("check", "out"), ("no", "show"), ("go", "around"), ("push", "back"),
+    ("walk", "around"), ("turn", "around"), ("shut", "down"), ("start", "up"),
+    ("stand", "by"), ("follow", "up"), ("carry", "on"), ("hand", "over"),
+    ("back", "up"), ("set", "up"), ("pick", "up"), ("cut", "off"),
+    ("run", "up"), ("de", "icing"), ("de", "ice"), ("anti", "icing"),
+    ("anti", "ice"), ("re", "entry"), ("re", "calculate"), ("re", "check"),
+    ("re", "issue"), ("re", "qualification"), ("re", "training"),
+    ("co", "pilot"), ("co", "ordinate"), ("co", "ordinates"),
+    ("co", "ordination"), ("non", "normal"), ("non", "standard"),
+    ("non", "precision"), ("non", "revenue"), ("non", "conform"),
+    ("self", "contained"), ("self", "assessment"), ("cross", "check"),
+    ("cross", "wind"), ("x", "ray"), ("e", "mail"), ("u", "turn"),
+    ("to", "sector"), ("sector", "to"), ("day", "to"), ("up", "to"),
+    ("face", "to"), ("one", "way"), ("two", "way"), ("real", "time"),
+    ("long", "term"), ("short", "term"), ("long", "range"), ("short", "range"),
+    ("high", "speed"), ("low", "speed"), ("high", "altitude"), ("low", "altitude"),
+    ("all", "weather"), ("air", "to"), ("ground", "to"), ("ship", "to"),
+    ("by", "the"), ("the", "book"), ("semi", "permanent"), ("semi", "annual"),
+    ("en", "route"), ("pilot", "in"), ("decision", "making"),
+    ("performance", "based"), ("caav", "approved"),
+}
+
+_INLINE_SPLIT_WORDS = {
+    ("under", "standing"): "understanding",
+    ("de", "pending"): "depending",
+    ("re", "quired"): "required",
+    ("re", "quirement"): "requirement",
+    ("re", "quirements"): "requirements",
+    ("mainte", "nance"): "maintenance",
+    ("certifi", "cate"): "certificate",
+    ("qualifica", "tion"): "qualification",
+    ("manda", "tory"): "mandatory",
+    ("docu", "ment"): "document",
+    ("emer", "gency"): "emergency",
+    ("proce", "dure"): "procedure",
+    ("proce", "dures"): "procedures",
+    ("informa", "tion"): "information",
+    ("opera", "tion"): "operation",
+    ("opera", "tions"): "operations",
+    ("equip", "ment"): "equipment",
+    ("responsi", "bility"): "responsibility",
+    ("regula", "tion"): "regulation",
+    ("regula", "tions"): "regulations",
+}
+
+_REMAINING_PUA_RE = re.compile(r"[\ue000-\uf8ff]")
+
+
+def clean_pua_text(raw: str, doc_name: str = "") -> str:
+    """Chuan hoa Unicode NFC, ligature, NBSP, PUA an toan (bao gom U+F0A3/U+F020/U+E002..E004)."""
+    if not raw:
+        return ""
+    t = raw.replace("\u00ad", "").replace("\u00a0", " ")
+    for sp in ("\u2002", "\u2003", "\u2004", "\u2005", "\u2006", "\u2007",
+               "\u2008", "\u2009", "\u200a", "\u202f", "\u205f", "\u3000"):
+        if sp in t:
+            t = t.replace(sp, " ")
+    for lig, rep in _LIGATURES.items():
+        if lig in t:
+            t = t.replace(lig, rep)
+    if "\uf0a3" in t:
+        is_sup = bool(re.match(r"^SUP\s+A3[23]0", doc_name, re.I))
+        if is_sup:
+            t = t.replace("\uf0a3", "☐")
+        else:
+            def _rep_f0a3(m: re.Match) -> str:
+                before = t[max(0, m.start() - 30):m.start()].replace("\uf020", " ").rstrip()
+                if "\uf053" in before or "☑" in before or before.endswith("/"):
+                    return "☐"
+                return "≤"
+            t = re.sub(r"\uf0a3", _rep_f0a3, t)
+    if "\uf0b7-" in t:
+        t = t.replace("\uf0b7-", "• ")
+    for ch, rep in _PUA_STATIC_MAP.items():
+        if ch in t:
+            t = t.replace(ch, rep)
+    if _REMAINING_PUA_RE.search(t):
+        t = _REMAINING_PUA_RE.sub("•", t)
+    return unicodedata.normalize("NFC", t)
+
+
+def _should_keep_hyphen(left: str, right: str) -> bool:
+    """True neu left-right la tu ghep hang khong that (giu dau '-'), False neu la tu don bi cat doi."""
+    ll, rl = left.lower(), right.lower()
+    if (ll, rl) in _INLINE_SPLIT_WORDS:
+        return False
+    if (ll, rl) in _COMPOUND_PAIRS:
+        return True
+    if (left.isupper() and len(left) >= 2) or (right.isupper() and len(right) >= 2):
+        return True
+    if not (left.isalpha() and right.isalpha()):
+        return True
+    if ll in _COMPOUND_PREFIXES and len(rl) >= 2:
+        return True
+    return False
+
+
+def dehyphenate_text(t: str) -> str:
+    """Noi tu gach noi qua xuong dong an toan (khong pha tu ghep nhu anti-icing/de-icing)."""
+    def _join_nl(m: re.Match) -> str:
+        left, right = m.group(1), m.group(2)
+        return f"{left}-{right}" if _should_keep_hyphen(left, right) else f"{left}{right}"
+    t = re.sub(r"([A-Za-zÀ-ỹ]{2,})-\s*\n\s*([A-Za-zÀ-ỹ]{2,})", _join_nl, t)
+    # Sua tu don bi tach gach noi + space ngay trong dong (vd: under- standing, de- pending)
+    def _join_inline(m: re.Match) -> str:
+        left, right = m.group(1), m.group(2)
+        key = (left.lower(), right.lower())
+        if key in _INLINE_SPLIT_WORDS:
+            fixed = _INLINE_SPLIT_WORDS[key]
+            return fixed.capitalize() if left[0].isupper() else fixed
+        return m.group(0)
+    t = re.sub(r"\b([A-Za-z]{2,})-\s+([a-z]{3,})\b", _join_inline, t)
+    return t
+
+
+def normalize_text(raw: str, doc_name: str = "") -> str:
+    """NFC, chuan hoa PUA, noi tu gach noi an toan, gop space."""
+    t = clean_pua_text(raw or "", doc_name)
+    t = dehyphenate_text(t)
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -80,11 +229,12 @@ def slugify(stem: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", fold(stem)).strip("-") or "document"
 
 
-def clean_cell(raw) -> str:
-    """O bang: None -> '', giu xuong dong trong o, gon khoang trang tung dong."""
+def clean_cell(raw, doc_name: str = "") -> str:
+    """O bang: None -> '', chuan hoa PUA, giu xuong dong trong o, gon khoang trang tung dong."""
     if raw is None:
         return ""
-    lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in str(raw).splitlines()]
+    cleaned = clean_pua_text(str(raw), doc_name)
+    lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in cleaned.splitlines()]
     return "\n".join(ln for ln in lines if ln)
 
 
@@ -164,20 +314,47 @@ def repeated_edge_lines(pages_edge_lines: list[list[str]]) -> set[str]:
 
 _SKIP_FRONT_MATTER_RE = re.compile(
     r"^(?:"
-    r"(?:caav\s+|manual\s+)?approval(?:\s+page)?|"
+    r"(?:caav\s+|manual\s+)?approval(?:\s+page|\s+sheet)?|"
     r"check\s*(?:&|and)\s*approval(?:\s+page)?|"
     r"authori[sz]ation(?:\s+page)?|"
     r"company\s+certification|"
-    r"record\s+of\s+(?:revisions|temporary\s+revisions|changes|amendments)|"
-    r"revision\s+history|amendment\s+record|"
-    r"list\s+of\s+(?:effective\s+(?:pages|sections(?:/subsections)?|documentary\s+units)|changes|revisions|highlights|distribution|amendments)|"
+    r"record\s+of\s+(?:revisions?|temporary\s+revisions?|changes?|amendments?)|"
+    r"revision\s+(?:history|record|highlights?)|amendment\s+(?:record|list)|"
+    r"list\s+of\s+(?:effective\s+(?:pages?|sections?(?:/subsections?)?|documentary\s+units?)|changes?|revisions?|highlights?|distr[iu]bution|amendments?|insert\w*)|"
     r"distribution\s+list|"
     r"(?:general\s+)?summary\s+of\s+(?:change|changes|highlights)|"
-    r"(?:authoring\s+major|other\s+authoring|effectivity|automatic|revision|temporary\s+revision)\s+highlights|"
-    r"transmittal\s+letter|filing\s+instructions|table\s+of\s+contents|"
-    r"front\s+matter|front\s+page|preliminary\s+pages|preamble|preface|"
-    r"intentionally\s+left\s+blank"
+    r"(?:authoring\s+major|other\s+authoring|effectivity|automatic|revision|temporary\s+revision)\s+highlights?|"
+    r"transmittal\s+letter|filing\s+instructions|table\s+of\s+contents?|contents|"
+    r"front\s+matter|front\s+page|preliminary\s+pages|prea[mb]{2}le|preface|foreword|disclaimer|"
+    r"i?ntent?ion[a-z]{0,4}(?:ly)?(?:\s+left)?\s+blank(?:\s+page)?|"
+    r"kiểm\s+tra\s+và\s+phê\s+duyệt|bảng\s+phân\s+phối|mục\s+lục|danh\s+mục\s+trang\s+hiệu\s+lực"
     r")\b",
+    re.IGNORECASE,
+)
+
+_FILENAME_BOOKMARK_RE = re.compile(
+    r"(?:^0?\d+[_\s]+[A-Za-z0-9]+_|Chapter0?\d+_[A-Za-z]|Part0?\d+_[A-Za-z]|"
+    r"Front\s*Matter|Appendices?_R$|_[Rr]$|_TR\d+$)",
+    re.IGNORECASE,
+)
+
+_AIRCRAFT_CODE_RE = re.compile(
+    r"^(?:A3[123458]0(?:-\d{3})?(?:-(?:NEO|CEO|ACF|LR|XLR)(?:/(?:NEO|CEO|ACF))?)?|"
+    r"A321(?:-(?:NEO|CEO|ACF|LR|XLR)(?:/(?:NEO|CEO|ACF))?)?|"
+    r"B7[345678]\d(?:-\d{3})?|ATR\s*72(?:-\d{3})?)(?:\s*/\s*A3\d0\S*)?$",
+    re.IGNORECASE,
+)
+_ICAO_IATA_LINE_RE = re.compile(r"^(?:[A-Z]{4}|[A-Z]{3}/[A-Z]{4}|[A-Z]{4}/[A-Z]{3})$")
+_VJC_CODE_LINE_RE = re.compile(r"^VJC-[A-Z0-9-]+$")
+_ATA_MEL_LINE_RE = re.compile(r"^(?:ATA|MEL|CDL|DDG)\s*[\d\-A-Za-z]+$")
+_SHORT_TABLE_LABEL_RE = re.compile(
+    r"^(?:YES|NO|N/A|NIL|NONE|TBD|REMARKS?|TOTAL|ITEM|NO\.|DATE|REV|PAGE|"
+    r"AIRCRAFT\s+TYPE|DESCRIPTION|ACTION|STATUS|SIGNATURE|NAME|TITLE|CODE|REF\.?)$",
+    re.IGNORECASE,
+)
+_INTENTIONAL_BLANK_RE = re.compile(
+    r"^(?:this\s+page\s+(?:is\s+)?)?i?ntent?ion[a-z]{0,4}(?:ly)?\s+(?:left\s+)?blank(?:\s+page)?\.?$|"
+    r"^trang\s+trống\s+có\s+chủ\s+đích\.?$",
     re.IGNORECASE,
 )
 
@@ -188,9 +365,23 @@ def is_skippable_front_matter(title: str) -> bool:
     return bool(_SKIP_FRONT_MATTER_RE.match(t))
 
 
+def heading_level(text: str, size: float = 0, body_font: float = 0) -> int:
+    """Suy ra cap do heading (1..4) de frontend highlight va phan cap ro rang."""
+    t = normalize_text(text)
+    if _CHAPTER_RE.match(t):
+        return 1
+    m = _NUMBERED_HEADING_RE.match(t)
+    if m:
+        parts = [p for p in m.group(1).split(".") if p]
+        return min(4, max(1, len(parts)))
+    if body_font and size >= body_font * 1.45:
+        return 1
+    return 2
+
+
 # ------------------------------------------------- heading that / gia (MOPM)
 _NUMBERED_HEADING_RE = re.compile(
-    r"^(\d+(?:\.\d+){1,3})\.?\s+([A-ZÀ-Ỹ0-9][^.!?]{2,100})$")
+    r"^(\d+(?:\.\d+){1,4})\.?\s+([A-ZÀ-Ỹ0-9][^.!?]{2,110})$")
 _CHAPTER_RE = re.compile(
     r"^(CHAPTER|PART|APPENDIX|SECTION|CHƯƠNG|PHẦN|PHỤ LỤC)\s+"
     r"([0-9IVXLCDM]+)\b[^.!?]{0,90}$", re.IGNORECASE)
@@ -204,6 +395,11 @@ def is_heading_text(text: str, size: float = 0, bold: bool = False,
                     body_font: float = 0) -> bool:
     t = normalize_text(text)
     if not t or len(t) > 120:
+        return False
+    # Cam heading gia tu ma tau, ma ICAO/IATA, ma VJC, ma ATA/MEL, o bang ngan
+    if (_AIRCRAFT_CODE_RE.match(t) or _ICAO_IATA_LINE_RE.match(t)
+            or _VJC_CODE_LINE_RE.match(t) or _ATA_MEL_LINE_RE.match(t)
+            or _SHORT_TABLE_LABEL_RE.match(t) or _INTENTIONAL_BLANK_RE.match(t)):
         return False
     words = t.split()
     first_alpha = next((c for c in t if c.isalpha()), "")
@@ -226,24 +422,29 @@ def is_heading_text(text: str, size: float = 0, bold: bool = False,
         return True
     if numbered:
         title = numbered.group(2)
+        if _AIRCRAFT_CODE_RE.match(title):
+            return False
         return len(title.split()) <= 14 and not title.endswith(".")
     letters = [c for c in t if c.isalpha()]
     upper_ratio = (sum(c.isupper() for c in letters) / len(letters)
                    if letters else 0)
-    if upper_ratio >= 0.7 and 2 <= len(words) <= 12 and len(t) <= 90:
+    # Chi chap nhan ALL-CAPS khong danh so khi du dai (>= 3 tu hoac bold/co chu lon) de tranh o bang
+    if upper_ratio >= 0.8 and 3 <= len(words) <= 12 and len(t) <= 90 and (bold or (body_font and size >= body_font * 1.05)):
         return True
-    if body_font and size >= body_font * 1.4 and len(words) <= 10 \
+    if body_font and size >= body_font * 1.4 and 2 <= len(words) <= 10 \
             and len(t) <= 70 and upper_ratio >= 0.3:
         return True
     return False
 
 
 _ADMIN_FRONT_RE = re.compile(
-    r"^(CAAV\s+APPROVAL|APPROVAL(\s+PAGE)?|AUTHORIZATION|"
-    r"LIST\s+OF\s+(DISTRIBUTION|EFFECTIVE\s+(PAGES|CHANGES)|CHANGES)|"
-    r"DISTRIBUTION\s+LIST|RECORD\s+OF\s+(REVISIONS|CHANGES)|"
-    r"REVISION\s+(RECORD|HISTORY)|TABLE\s+OF\s+CONTENTS|CONTENTS|"
-    r"LIST\s+OF\s+(ABBREVIATIONS|DEFINITIONS)|COVER(\s+PAGE)?|"
+    r"^(CAAV\s+APPROVAL|APPROVAL(\s+PAGE|\s+SHEET)?|AUTHORI[SZ]ATION(\s+PAGE)?|"
+    r"CHECK\s*(&|AND)\s*APPROVAL|COMPANY\s+CERTIFICATION|"
+    r"LIST\s+OF\s+(DISTR[IU]BUTION|EFFECTIVE\s+(PAGES?|CHANGES?)|CHANGES?|REVISIONS?|HIGHLIGHTS?|AMENDMENTS?)|"
+    r"DISTRIBUTION\s+LIST|RECORD\s+OF\s+(TEMPORARY\s+)?(REVISIONS?|CHANGES?|AMENDMENTS?)|"
+    r"REVISION\s+(RECORD|HISTORY|HIGHLIGHTS?)|TABLE\s+OF\s+CONTENTS?|CONTENTS|"
+    r"LIST\s+OF\s+(ABBREVIATIONS|DEFINITIONS)|COVER(\s+PAGE)?|TITLE\s+PAGE|FRONT\s+MATTER|"
+    r"PREA[MB]{2}LE|PREFACE|FOREWORD|DISCLAIMER|"
     r"MỞ ĐẦU|MO DAU)\b", re.IGNORECASE)
 
 
@@ -251,15 +452,24 @@ def filter_admin_sections(ranges: list[dict]) -> tuple[list[dict], list[dict]]:
     def is_admin(r):
         return bool(_ADMIN_FRONT_RE.match(r["title"])) and \
             not _NUMBERED_HEADING_RE.match(r["title"])
-    first_content = next(
-        (i for i, r in enumerate(ranges)
-         if _CHAPTER_RE.match(r["title"]) or _NUMBERED_HEADING_RE.match(r["title"])
-         or not is_admin(r)),
-        len(ranges))
-    kept = [r for i, r in enumerate(ranges)
-            if not (i < first_content and is_admin(r))]
-    dropped = [r for i, r in enumerate(ranges)
-               if i < first_content and is_admin(r)]
+
+    # Bo qua bookmark bia (trang 1-4) neu phia sau van con chuoi muc admin
+    first_content = 0
+    for i, r in enumerate(ranges):
+        if _CHAPTER_RE.match(r["title"]) or _NUMBERED_HEADING_RE.match(r["title"]):
+            first_content = i
+            break
+        if is_admin(r):
+            first_content = i + 1
+            continue
+        # Neu la bookmark bia o dau tai lieu (pageStart <= 4) va phia sau co muc admin -> van la frontmatter
+        if r["pageStart"] <= 4 and any(is_admin(nxt) for nxt in ranges[i + 1:i + 5]):
+            first_content = i + 1
+            continue
+        first_content = i
+        break
+    kept = [r for i, r in enumerate(ranges) if i >= first_content]
+    dropped = [r for i, r in enumerate(ranges) if i < first_content]
     return (kept, dropped) if kept else (ranges, [])
 
 
@@ -311,9 +521,18 @@ def section_ranges(toc: list, total_pages: int, toc_level: int = 2,
     Khong co TOC dung duoc -> chia cum chunk_pages trang. Bao phu moi trang."""
     entries, seen = [], set()
     for lvl, title, page in toc or []:
-        page = min(max(1, int(page)), total_pages)
+        page = int(page)
+        if page <= 0:
+            page = 1
+        page = min(page, total_pages)
         title = normalize_text(str(title))
         if lvl > toc_level or not title or (title, page) in seen:
+            continue
+        # Loai bookmark ten file ghep PDF neu cung trang da co tieu de that
+        if _FILENAME_BOOKMARK_RE.search(title) and any(
+            int(p2) == page and not _FILENAME_BOOKMARK_RE.search(normalize_text(str(t2)))
+            for _l2, t2, p2 in (toc or [])
+        ):
             continue
         seen.add((title, page))
         entries.append({"title": title, "level": int(lvl), "pageStart": page})
@@ -370,20 +589,178 @@ def discover_documents(project_root: Path, sync_config: Path | None) -> list[dic
 
 
 # ------------------------------------------------------------------ trich 1 trang
-_CAPTION_RE = re.compile(r"^(figure|fig\.|table|hình|bảng|sơ đồ|luu do|lưu đồ)\b",
-                         re.IGNORECASE)
-_LIST_RE = re.compile(r"^([•·▪\-*]|\d+[.)]|[a-z][.)])\s+")
+_CAPTION_RE = re.compile(r"^(?:Figure|Fig\.|Table|TABLE|FIGURE|Hình|Bảng|Sơ đồ|Lưu đồ)\s+\d")
+_LIST_RE = re.compile(
+    r"^(?:\[[+Δ×]\]\s+|[•●○▪▫■□◆◇►▶‣⁃−]\s*|[-–—*]\s+|\(?[a-z]\)\s+|\(?[ivxlcdm]{1,4}\)\s+|\(?\d{1,3}\)\s+|\d{1,3}\.\s+|[ivxlcdm]{1,4}\.\s+|[a-z]\.\s+)",
+    re.IGNORECASE,
+)
+_SUB_LIST_RE = re.compile(r"^(?:[•●○▪▫■□◆◇►▶‣⁃−\-*]\s+|\(?[a-z]\)\s+|\(?[ivxlcdm]{1,4}\)\s+|[ivxlcdm]{1,4}\.\s+|[a-z]\.\s+)", re.IGNORECASE)
+_ISOLATED_BULLET_RE = re.compile(
+    r"^(?:\[[+Δ×]\]|[•●○▪▫■□◆◇►▶‣⁃–—−\-*]|\(?[a-z]\)|\(?[ivxlcdm]{1,4}\)|\(?\d{1,3}\)|\d{1,3}\.|[ivxlcdm]{1,4}\.|[a-z]\.)$",
+    re.IGNORECASE,
+)
+_STANDALONE_SEC_NUM_RE = re.compile(
+    r"^(?:(?:CHAPTER|PART|SECTION|APPENDIX)\s+[0-9A-Z]+(?:\.[0-9]+)*\.?|\d+(?:\.\d+){1,5}\.?)$",
+    re.IGNORECASE,
+)
+_HARD_BARRIER_START_RE = re.compile(
+    r"^(?:WARNING\b|CAUTION\b|NOTE\s*[:\d]|Note\s*:|Notes?\s*:|IMPORTANT\b|REMARK\s*:|"
+    r"Reference\s*:|Ref\s*:|References\s*:|"
+    r"(?:Table|TABLE|Figure|FIGURE|Fig\.|Chart|Diagram)\s+\d+|"
+    r"(?:CHAPTER|PART|SECTION)\s+\d+|APPENDIX\s+[A-Z0-9]|"
+    r"(?:Attachment|Form)\s+[A-Z0-9]|"
+    r"\d+(?:\.\d+){1,5}\s+[A-Z])"
+)
+_CONTINUATION_END_WORDS = {
+    "of", "the", "a", "an", "and", "or", "for", "to", "in", "on", "at", "by",
+    "with", "from", "into", "onto", "upon", "per", "via", "as", "is", "are",
+    "was", "were", "be", "been", "being", "shall", "should", "must", "may",
+    "can", "will", "would", "that", "which", "who", "whose", "under", "over",
+    "between", "among", "during", "before", "after", "within", "without",
+    "through", "regarding", "including", "excluding", "concerning", "following",
+    "according", "accordance", "refer", "see", "such", "other", "all", "any",
+    "each", "every", "both", "their", "its", "this", "these", "those",
+    "technical", "engineering", "aviation", "flight", "cabin", "ground",
+    "maintenance", "safety", "quality", "security", "operations", "operational",
+    "aircraft", "company", "vietjet", "general", "special", "minimum", "maximum",
+    "standard", "approved", "applicable", "relevant", "associated", "required",
+    "designated", "authorized", "responsible", "competent", "national",
+    "international", "civil", "commercial", "emergency", "dangerous",
+    "manual", "manuals", "training", "line", "base", "chief", "senior",
+    "director", "manager", "department", "division", "section", "unit",
+    "authority", "authorities", "committee", "board", "office", "system",
+    "program", "programme", "procedure", "procedures", "policy", "control",
+    "management", "service", "services", "support", "record", "records",
+    "report", "reports", "form", "forms", "document", "documents",
+    "certificate", "license", "licence", "approval", "inspection", "audit",
+    "và", "hoặc", "của", "tại", "trong", "về", "theo", "nhằm", "để", "cho",
+}
 
 
-def _page_lines(page):
-    """[(bbox, text, max_font_size, bold)] tu get_text('dict')."""
+def _join_two_lines(pt: str, ct: str) -> str:
+    """Noi 2 dong van xuoi voi quy tac gach noi hang khong an toan."""
+    m_left = re.search(r"([A-Za-zÀ-ỹ]{2,})-$", pt)
+    m_right = re.match(r"^([A-Za-zÀ-ỹ]{2,})", ct)
+    if m_left and m_right:
+        left, right = m_left.group(1), m_right.group(1)
+        if _should_keep_hyphen(left, right):
+            return pt + ct
+        return pt[:-1] + ct
+    return f"{pt} {ct}"
+
+
+def merge_page_blocks(visible: list[tuple[float, dict]], body_font: float = 0) -> list[tuple[float, dict]]:
+    """
+    Gop sach cac dong tho tren 1 trang (KHONG cham table/diagram):
+      1. Gop 2-line split heading ('1.4.1' + 'Cabin Exit Inoperative').
+      2. Gop nhan bullet/so dung co lap ('a)', '1)', '•', '[+]') voi dong sau -> block 'list'.
+      3. Noi doan van xuoi/bullet bi ngat dong cung thanh doan lien mach, giu ngat that.
+    """
+    if not visible:
+        return []
+    # Pass A: gop split heading & nhan bullet co lap
+    step1: list[tuple[float, dict]] = []
+    i = 0
+    n = len(visible)
+    while i < n:
+        y, blk = visible[i]
+        txt = blk["text"].strip()
+        if not txt or _INTENTIONAL_BLANK_RE.match(txt):
+            i += 1
+            continue
+        # 1. Split heading: dong so muc dung rieng + dong tieu de phia sau
+        if i + 1 < n and _STANDALONE_SEC_NUM_RE.match(txt):
+            ny, nblk = visible[i + 1]
+            ntxt = nblk["text"].strip()
+            if (ntxt and len(ntxt) <= 100 and not ntxt.endswith(".")
+                    and not _ISOLATED_BULLET_RE.match(ntxt)
+                    and not _AIRCRAFT_CODE_RE.match(ntxt)
+                    and ntxt[0].isupper()):
+                combined = f"{txt} {ntxt}"
+                lvl = heading_level(combined, max(blk.get("_size", 0), nblk.get("_size", 0)), body_font)
+                step1.append((y, {
+                    "type": "heading",
+                    "level": lvl,
+                    "text": dehyphenate_text(combined),
+                    "page": blk["page"],
+                }))
+                i += 2
+                continue
+        # 2. Nhan bullet/so dung co lap + dong van xuoi phia sau
+        if i + 1 < n and _ISOLATED_BULLET_RE.match(txt):
+            ny, nblk = visible[i + 1]
+            ntxt = nblk["text"].strip()
+            if (ntxt and not _ISOLATED_BULLET_RE.match(ntxt)
+                    and nblk["type"] != "heading"
+                    and not _STANDALONE_SEC_NUM_RE.match(ntxt)):
+                combined = f"{txt} {ntxt}"
+                new_blk = {
+                    "type": "list",
+                    "text": dehyphenate_text(combined),
+                    "page": blk["page"],
+                }
+                if _SUB_LIST_RE.match(combined):
+                    new_blk["subList"] = True
+                step1.append((y, new_blk))
+                i += 2
+                continue
+        clean_blk = {k: v for k, v in blk.items() if not k.startswith("_")}
+        clean_blk["text"] = dehyphenate_text(txt)
+        if clean_blk["type"] == "list" and _SUB_LIST_RE.match(clean_blk["text"]):
+            clean_blk["subList"] = True
+        step1.append((y, clean_blk))
+        i += 1
+
+    # Pass B: noi dong van xuoi / bullet bi wrap cung
+    merged: list[tuple[float, dict]] = []
+    for y, curr in step1:
+        if not merged:
+            merged.append((y, curr))
+            continue
+        py, prev = merged[-1]
+        if (prev["type"] in ("paragraph", "list")
+                and curr["type"] == "paragraph"
+                and not _HARD_BARRIER_START_RE.match(curr["text"])
+                and not _LIST_RE.match(curr["text"])
+                and not _CAPTION_RE.match(curr["text"])):
+            pt = prev["text"].rstrip()
+            ct = curr["text"].lstrip()
+            if pt and ct:
+                last_word = re.sub(r"[^A-Za-zÀ-ỹ]", "", pt.split()[-1]).lower() if pt.split() else ""
+                ends_sentence = bool(re.search(r"[.!?:;\"”]$", pt))
+                ends_hyphen = bool(re.search(r"[A-Za-zÀ-ỹ]{2,}-$", pt)) and bool(re.match(r"^[A-Za-zÀ-ỹ]{2,}", ct))
+                ends_comma_slash = pt.endswith((",", "/", "(", "–", "-"))
+                starts_lower = bool(re.match(r"^[a-zà-ỹ,\)\.;:]", ct))
+                starts_title_cont = (
+                    not ends_sentence
+                    and (ends_comma_slash or last_word in _CONTINUATION_END_WORDS)
+                    and bool(re.match(r"^[A-ZÀ-Ỹ0-9]", ct))
+                    and not _AIRCRAFT_CODE_RE.match(ct)
+                )
+                should_join = (
+                    ends_hyphen
+                    or starts_lower
+                    or starts_title_cont
+                    or (not ends_sentence and len(pt) >= 42 and not ct.isupper())
+                )
+                if should_join:
+                    prev["text"] = dehyphenate_text(_join_two_lines(pt, ct))
+                    continue
+        merged.append((y, curr))
+    return merged
+
+
+def _page_lines(page, doc_name: str = ""):
+    """[(bbox, text, max_font_size, bold)] tu get_text('dict'), da chuan hoa PUA."""
     out = []
     for block in page.get_text("dict").get("blocks", []):
         if block.get("type") != 0:
             continue
         for line in block.get("lines", []):
             spans = line.get("spans", [])
-            text = "".join(s.get("text", "") for s in spans).strip()
+            raw_text = "".join(s.get("text", "") for s in spans)
+            text = clean_pua_text(raw_text, doc_name).strip()
+            text = re.sub(r"[ \t]+", " ", text)
             if not text:
                 continue
             out.append((tuple(line["bbox"]), text,
@@ -394,7 +771,7 @@ def _page_lines(page):
 
 def extract_page(page, page_no: int, doc_id: str, diagrams_dir: Path,
                  diagrams_rel: str, edge_keys: set[str], body_font: float,
-                 no_tables: bool = False) -> dict:
+                 no_tables: bool = False, doc_name: str = "") -> dict:
     """Tra {blocks, search_text, kinds, is_empty}. Block sap theo y tren trang."""
     page_rect = tuple(page.rect)
     page_area = rect_area(page_rect) or 1.0
@@ -450,7 +827,7 @@ def extract_page(page, page_no: int, doc_id: str, diagrams_dir: Path,
                 if tb[3] < page_rect[1] + 0.16 * height or tb[1] > page_rect[3] - 0.12 * height:
                     skipped_header_rects.append(tb)
                     continue  # bo hop header/footer lap lai tren moi trang
-                rows = [[clean_cell(c) for c in row] for row in tab.extract()]
+                rows = [[clean_cell(c, doc_name) for c in row] for row in tab.extract()]
                 rows = [r for r in rows if any(r)]
                 while rows and _is_header_banner_row(rows[0]):
                     rows.pop(0)
@@ -495,7 +872,8 @@ def extract_page(page, page_no: int, doc_id: str, diagrams_dir: Path,
     image_ratio = sum(rect_area(r) for r in image_rects) / page_area
     drawing_union = union_rect(drawing_rects)
     drawing_ratio = rect_area(drawing_union) / page_area if drawing_union else 0.0
-    long_prose_count = sum(1 for _, txt, _, _ in _page_lines(page) if len(txt) >= 55)
+    page_lines_cached = _page_lines(page, doc_name)
+    long_prose_count = sum(1 for _, txt, _, _ in page_lines_cached if len(txt) >= 55)
     has_diagram = (
         image_ratio >= DIAGRAM_MIN_IMAGE_RATIO
         or (len(drawing_rects) >= 8 and drawing_ratio >= 0.10 and long_prose_count < 8)
@@ -510,13 +888,15 @@ def extract_page(page, page_no: int, doc_id: str, diagrams_dir: Path,
 
     # --- dong text: loai header/footer, text trong bang, text trong so do
     visible, diagram_texts, search_parts = [], [], []
-    for bbox, text, size, bold in _page_lines(page):
+    for bbox, text, size, bold in page_lines_cached:
         y0, y1 = bbox[1] - page_rect[1], bbox[3] - page_rect[1]
         at_edge = y0 < HEADER_BAND * height or y1 > (1 - HEADER_BAND) * height
         if at_edge and header_footer_key(text) in edge_keys:
             continue
         if any(overlap_ratio(bbox, sr) > 0.4 for sr in skipped_header_rects):
             continue  # bo text nam trong hop header/footer da loai
+        if _INTENTIONAL_BLANK_RE.match(text):
+            continue
         search_parts.append(text)  # moi text that deu vao chi muc tim kiem
         if any(overlap_ratio(bbox, tr) > 0.6 for tr in table_rects):
             continue  # da nam trong rows cua bang
@@ -525,10 +905,24 @@ def extract_page(page, page_no: int, doc_id: str, diagrams_dir: Path,
             diagram_texts.append(text)  # nhan trong so do: an khoi doan van,
             continue                    # nhung da co trong search_parts
         is_heading = is_heading_text(text, size, bold, body_font)
-        kind = "heading" if is_heading else ("list" if _LIST_RE.match(text) else "paragraph")
-        visible.append((bbox[1], {"type": kind, "text": text, "page": page_no}))
+        if is_heading:
+            visible.append((bbox[1], {
+                "type": "heading",
+                "level": heading_level(text, size, body_font),
+                "text": text,
+                "page": page_no,
+                "_size": size,
+            }))
+        else:
+            kind = "list" if _LIST_RE.match(text) else "paragraph"
+            visible.append((bbox[1], {
+                "type": kind,
+                "text": text,
+                "page": page_no,
+                "_size": size,
+            }))
 
-    blocks = list(visible)
+    blocks = merge_page_blocks(visible, body_font)
     for bbox, rows in tables:
         blocks.append((bbox[1], {"type": "table", "page": page_no, "rows": rows}))
         search_parts.extend(c for row in rows for c in row if c)
@@ -573,7 +967,7 @@ def extract_document(fitz, doc: dict, project_root: Path, data_dir: Path,
     if not force and out_path.is_file():
         try:
             old = json.loads(out_path.read_text(encoding="utf-8"))
-            if old.get("source_fingerprint") == fp:
+            if old.get("source_fingerprint") == fp and old.get("version", 1) >= 2:
                 print(f"  = Bo qua (chua doi): {doc['id']}")
                 return old
         except Exception:
@@ -628,7 +1022,7 @@ def extract_document(fitz, doc: dict, project_root: Path, data_dir: Path,
                 continue
             result = extract_page(pdf.load_page(i), page_no, doc["id"],
                                   diagrams_dir, diagrams_rel, edge_keys, body_font,
-                                  no_tables=no_tables)
+                                  no_tables=no_tables, doc_name=src.name)
             section["blocks"].extend(result["blocks"])
             section["_search"].append(result["search_text"])
             n_tables += sum(1 for b in result["blocks"] if b["type"] == "table")
@@ -648,7 +1042,7 @@ def extract_document(fitz, doc: dict, project_root: Path, data_dir: Path,
             kept_sections.append(s)
     sections = kept_sections
     data = {
-        "version": 1, "doc_id": doc["id"], "code": doc.get("code", ""),
+        "version": 2, "doc_id": doc["id"], "code": doc.get("code", ""),
         "title": doc.get("title", src.stem), "group": doc.get("group", ""),
         "group_label": doc.get("group_label", ""), "path_url": doc.get("path_url", ""),
         "pages": total, "source_fingerprint": fp,
@@ -715,9 +1109,105 @@ def _worker_extract(task: tuple) -> tuple[str, dict | None, str | None]:
         return doc["id"], None, str(exc)
 
 
+def upgrade_existing_document(data: dict) -> dict:
+    """Nang cap nhanh manuals_data/<doc_id>.json tu v1 len v2 ma khong can chay lai find_tables/PNG."""
+    if data.get("version", 1) >= 2:
+        return data
+    doc_name = data.get("title", "") or data.get("doc_id", "")
+    sections = data.get("sections", [])
+    # Loc lai admin frontmatter (neu ban v1 de lot typo/bia)
+    kept_secs, dropped_secs = filter_admin_sections(sections)
+    extra_admin = [p for r in dropped_secs for p in range(r.get("pageStart", 1), r.get("pageEnd", 0) + 1)]
+    new_sections = []
+    for sec in kept_secs:
+        if is_skippable_front_matter(sec.get("title", "")):
+            continue
+        sec["title"] = normalize_text(sec.get("title", ""), doc_name)
+        # Gom block theo trang de merge sach tung trang, giu nguyen vi tri table/diagram
+        new_blocks = []
+        run_text = []
+        run_page = None
+
+        def _flush_run():
+            nonlocal run_text, run_page
+            if not run_text:
+                return
+            merged = merge_page_blocks([(float(idx), b) for idx, b in enumerate(run_text)], body_font=10.0)
+            new_blocks.extend(b for _, b in merged)
+            run_text = []
+            run_page = None
+
+        for b in sec.get("blocks", []):
+            btype = b.get("type")
+            page_no = b.get("page", sec.get("pageStart", 1))
+            if btype == "table":
+                _flush_run()
+                rows = [[clean_cell(c, doc_name) for c in row] for row in b.get("rows", [])]
+                rows = [r for r in rows if any(r)]
+                if rows:
+                    new_blocks.append({**b, "rows": rows})
+            elif btype == "diagram":
+                _flush_run()
+                nb = dict(b)
+                if "searchText" in nb:
+                    nb["searchText"] = normalize_text(nb["searchText"], doc_name)
+                new_blocks.append(nb)
+            else:
+                if run_page is not None and page_no != run_page:
+                    _flush_run()
+                run_page = page_no
+                txt = clean_pua_text(b.get("text", ""), doc_name).strip()
+                txt = re.sub(r"[ \t]+", " ", txt)
+                if not txt or _INTENTIONAL_BLANK_RE.match(txt):
+                    continue
+                if btype == "heading" and is_heading_text(txt, size=11, bold=True, body_font=10):
+                    run_text.append({
+                        "type": "heading",
+                        "level": heading_level(txt, size=11, body_font=10),
+                        "text": txt,
+                        "page": page_no,
+                        "_size": 11.0,
+                    })
+                else:
+                    kind = "list" if _LIST_RE.match(txt) else "paragraph"
+                    run_text.append({
+                        "type": kind,
+                        "text": txt,
+                        "page": page_no,
+                        "_size": 10.0,
+                    })
+        _flush_run()
+        sec["blocks"] = new_blocks
+        # Tai tao searchText sach cho section
+        s_parts = []
+        for b in new_blocks:
+            if b["type"] == "table":
+                s_parts.extend(c for row in b.get("rows", []) for c in row if c)
+            elif b["type"] == "diagram":
+                if b.get("searchText"):
+                    s_parts.append(b["searchText"])
+            else:
+                s_parts.append(b.get("text", ""))
+        sec["searchText"] = normalize_text(" ".join(s_parts), doc_name)
+        if sec["blocks"] or sec["searchText"]:
+            new_sections.append(sec)
+
+    stats = dict(data.get("stats", {}))
+    admin_pages = sorted(set(stats.get("admin_pages", [])) | set(extra_admin))
+    stats["admin_pages"] = admin_pages
+    stats["headings"] = sum(1 for s in new_sections for b in s.get("blocks", []) if b.get("type") == "heading")
+    return {
+        **data,
+        "version": 2,
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "sections": new_sections,
+        "stats": stats,
+    }
+
+
 def build(project_root: Path, sync_config: Path | None, only: str, force: bool,
           toc_level: int, chunk_pages: int, update_search_index: bool,
-          no_tables: bool = False) -> int:
+          no_tables: bool = False, upgrade_existing: bool = False) -> int:
     try:
         import fitz
     except ImportError:
@@ -737,7 +1227,24 @@ def build(project_root: Path, sync_config: Path | None, only: str, force: bool,
     data_dir = project_root / "manuals_data"
     diagrams_rel = "Manuals/Diagrams"
     all_pages, done, failed = [], 0, []
-    if len(docs) > 1:
+    if upgrade_existing:
+        for doc in docs:
+            out_path = data_dir / f"{doc['id']}.json"
+            if not out_path.is_file():
+                failed.append(doc["id"])
+                continue
+            old = json.loads(out_path.read_text(encoding="utf-8"))
+            upgraded = upgrade_existing_document(old)
+            if old.get("version", 1) < 2:
+                tmp = out_path.with_suffix(".json.tmp")
+                tmp.write_text(json.dumps(upgraded, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                tmp.replace(out_path)
+                print(f"  [v1->v2] {doc['id']}: {len(upgraded.get('sections', []))} muc")
+            else:
+                print(f"  [v2 ok]  {doc['id']}")
+            done += 1
+            all_pages.extend(page_index_from_data(upgraded))
+    elif len(docs) > 1:
         from concurrent.futures import ProcessPoolExecutor
         import os
         workers = min(3, os.cpu_count() or 2, len(docs))
@@ -821,9 +1328,32 @@ def build(project_root: Path, sync_config: Path | None, only: str, force: bool,
             backup.write_bytes(target.read_bytes())
         target.write_text(json.dumps(rich_index, ensure_ascii=False,
                                      separators=(",", ":")), encoding="utf-8")
-        print("Da cap nhat manuals_search_index.json (ban cu: "
-              "manuals_search_index.backup.json). Schema d/p/c/t giu nguyen "
-              "nen manuals_search.js / Trang chu van chay.")
+        # Dong bo luon 4 file manuals_index_part_1..4.json cho GitHub Pages
+        total_parts = 4
+        n_pages = len(all_pages)
+        chunk = (n_pages + total_parts - 1) // total_parts if n_pages else 1
+        for part_idx in range(total_parts):
+            part_pages = all_pages[part_idx * chunk : (part_idx + 1) * chunk]
+            part_obj = {
+                "version": 2,
+                "generated_at": generated_at,
+                "part": part_idx + 1,
+                "total_parts": total_parts,
+                "pages": part_pages,
+            }
+            part_path = project_root / f"manuals_index_part_{part_idx + 1}.json"
+            part_path.write_text(json.dumps(part_obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        # Cap nhat generated_at trong manuals_manifest.json de trinh duyet tu lam moi cache
+        manifest_path = project_root / "manuals_manifest.json"
+        if manifest_path.is_file():
+            try:
+                m_obj = json.loads(manifest_path.read_text(encoding="utf-8"))
+                m_obj["generated_at"] = generated_at
+                manifest_path.write_text(json.dumps(m_obj, ensure_ascii=False, indent=2), encoding="utf-8")
+            except Exception:
+                pass
+        print("Da cap nhat manuals_search_index.json + manuals_index_part_1..4.json + manuals_manifest.json "
+              "(ban cu: manuals_search_index.backup.json).")
     if failed:
         print("Loi/khong thay file: " + ", ".join(failed))
     return 0 if done == len(docs) else 1
@@ -832,6 +1362,24 @@ def build(project_root: Path, sync_config: Path | None, only: str, force: bool,
 # ------------------------------------------------------------------ self-test
 def self_test() -> int:
     assert normalize_text("mainte-\nnance  manual") == "maintenance manual"
+    assert normalize_text("anti-\nicing and de-\nicing") == "anti-icing and de-icing"
+    assert normalize_text("under- standing and de- pending") == "understanding and depending"
+    assert clean_pua_text("\uf0a3\uf02012 months", "FCTP.pdf") == "≤ 12 months"
+    assert clean_pua_text("\uf0a3 30m", "SUP A320.pdf") == "☐ 30m"
+    assert clean_pua_text("\ue002 New item", "ISM.pdf") == "[+] New item"
+    assert not is_heading_text("A321-NEO/CEO")
+    assert not is_heading_text("VVTS")
+    assert not is_heading_text("VJC-ENG-SOP-007")
+    merged = merge_page_blocks([
+        (10.0, {"type": "paragraph", "text": "1.4.1", "page": 72, "_size": 11}),
+        (20.0, {"type": "paragraph", "text": "Cabin Exit Inoperative", "page": 72, "_size": 11}),
+        (30.0, {"type": "paragraph", "text": "a)", "page": 72, "_size": 10}),
+        (40.0, {"type": "paragraph", "text": "Review of Technical", "page": 72, "_size": 10}),
+        (50.0, {"type": "paragraph", "text": "Publications, Manuals,", "page": 72, "_size": 10}),
+        (60.0, {"type": "paragraph", "text": "Drawings and Charts.", "page": 72, "_size": 10}),
+    ], body_font=10)
+    assert merged[0][1]["type"] == "heading" and merged[0][1]["level"] == 3 and merged[0][1]["text"] == "1.4.1 Cabin Exit Inoperative"
+    assert merged[1][1]["type"] == "list" and merged[1][1]["text"] == "a) Review of Technical Publications, Manuals, Drawings and Charts."
     assert clean_cell(None) == "" and clean_cell(" A  B \n C ") == "A B\nC"
     assert rows_to_html([["<b>", "x&y"], ["1", "2"]]) == (
         "<table><thead><tr><th>&lt;b&gt;</th><th>x&amp;y</th></tr></thead>"
@@ -873,6 +1421,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--chunk-pages", type=int, default=10)
     ap.add_argument("--update-search-index", action="store_true")
     ap.add_argument("--no-tables", action="store_true")
+    ap.add_argument("--upgrade-existing", action="store_true",
+                    help="Nang cap nhanh manuals_data/*.json v1 len v2 khong can quet lai PDF")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
     if args.self_test:
@@ -880,7 +1430,8 @@ def main(argv: list[str] | None = None) -> int:
     root = Path(args.project_root)
     sync = Path(args.sync_config) if args.sync_config else root / "sync_config.json"
     return build(root, sync, args.only, args.force, args.toc_level,
-                 args.chunk_pages, args.update_search_index, no_tables=args.no_tables)
+                 args.chunk_pages, args.update_search_index, no_tables=args.no_tables,
+                 upgrade_existing=args.upgrade_existing)
 
 
 if __name__ == "__main__":

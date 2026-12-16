@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  var CACHE_NAME = 'boqcathk-semantic-v1';
+  var CACHE_NAME = 'boqcathk-semantic-v2';
   var TRANSFORMERS_CDN = 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
 
   var state = {

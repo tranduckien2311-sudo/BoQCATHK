@@ -153,12 +153,14 @@ def main() -> int:
     # 2. Git add / commit / push
     if cfg.get("auto_git_push", True):
         subprocess.run(
-            ["git", "add", "Manuals/", "manuals_data/", "manuals_manifest.json", "manuals_search_index.json"],
+            ["git", "add", "Manuals/", "manuals_data/", "manuals_manifest.json", "manuals_search_index.json",
+             "manuals_index_part_1.json", "manuals_index_part_2.json", "manuals_index_part_3.json", "manuals_index_part_4.json"],
             cwd=str(project_root),
             check=False,
         )
         st_res = subprocess.run(
-            ["git", "status", "--porcelain", "Manuals/", "manuals_data/", "manuals_manifest.json", "manuals_search_index.json"],
+            ["git", "status", "--porcelain", "Manuals/", "manuals_data/", "manuals_manifest.json", "manuals_search_index.json",
+             "manuals_index_part_1.json", "manuals_index_part_2.json", "manuals_index_part_3.json", "manuals_index_part_4.json"],
             cwd=str(project_root),
             capture_output=True,
             text=True,

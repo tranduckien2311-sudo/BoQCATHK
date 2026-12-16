@@ -15,8 +15,8 @@
     <script>
         window.IS_ONLINE_CLIENT_MODE = true;
     </script>
-    <script src="./assistant_engine.js?v=20261214k"></script>
-    <script src="./semantic_engine.js?v=20261214b"></script>
+    <script src="./assistant_engine.js?v=20261216c"></script>
+    <script src="./semantic_engine.js?v=20261216a"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -25,8 +25,10 @@
                 extend: {
                     colors: {
                         aviation: {
-                            50: '#f0f7ff', 100: '#e0effe', 500: '#0284c7',
-                            600: '#0369a1', 700: '#075985', 800: '#0c4a6e', 900: '#0a3654'
+                            50: '#f0f7ff', 100: '#e0effe', 200: '#bae6fd',
+                            300: '#7dd3fc', 400: '#38bdf8', 500: '#0284c7',
+                            600: '#0369a1', 700: '#075985', 800: '#0c4a6e',
+                            900: '#0a3654', 950: '#082f49'
                         }
                     }
                 }
@@ -1713,9 +1715,10 @@
         async function loadManualRich(docId) {
             const ver = (typeof window !== 'undefined' && window.__MANUALS_VERSION__) || '';
             const mem = richMemoryCache.get(docId);
-            if (mem && (!ver || mem._ver === ver)) return mem;
+            const verStr = ver ? String(ver) : '';
+            if (mem && (mem.version || 1) >= 2 && (!verStr || String(mem._ver || '') === verStr)) return mem;
             const cached = await richIdb('readonly', (s) => s.get(docId));
-            if (cached && (!ver || cached._ver === ver)) {
+            if (cached && (cached.version || 1) >= 2 && (!verStr || String(cached._ver || '') === verStr)) {
                 richMemoryCache.set(docId, cached);
                 return cached;
             }
@@ -1723,11 +1726,16 @@
                 const res = await fetch(`./manuals_data/${encodeURIComponent(docId)}.json`, { cache: 'no-cache' });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
-                if (ver) data._ver = ver;
+                if (verStr) data._ver = verStr;
+                if (richMemoryCache.size >= 8) {
+                    const firstKey = richMemoryCache.keys().next().value;
+                    if (firstKey) richMemoryCache.delete(firstKey);
+                }
                 richMemoryCache.set(docId, data);
                 richIdb('readwrite', (s) => s.put(data, docId));
                 return data;
             } catch (err) {
+                // Offline fallback: neu IDB chi con ban v1, van render v1 thay vi trang trang
                 if (cached) {
                     richMemoryCache.set(docId, cached);
                     return cached;
@@ -1739,31 +1747,67 @@
         function HighlightedText({ text, query }) {
             const q = foldVietnamese(query);
             if (!q || !text) return <>{text}</>;
-            const folded = foldVietnamese(text);
+            const raw = String(text);
+            // Xay dung anh xa vi tri ky tu goc -> chuoi fold de khong lech slice khi co \n hoac nhieu khoang trang
+            const normChars = [];
+            const origIdx = [];
+            let prevSpace = true;
+            for (let i = 0; i < raw.length; i++) {
+                const ch = raw[i];
+                if (/\s/.test(ch)) {
+                    if (!prevSpace) {
+                        normChars.push(' ');
+                        origIdx.push(i);
+                        prevSpace = true;
+                    }
+                    continue;
+                }
+                prevSpace = false;
+                const f = ch.toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                for (let k = 0; k < f.length; k++) {
+                    normChars.push(f[k]);
+                    origIdx.push(i);
+                }
+            }
+            const folded = normChars.join('').trimEnd();
             const parts = [];
-            let at = 0;
+            let atNorm = 0;
+            let lastOrig = 0;
             for (;;) {
-                const hit = folded.indexOf(q, at);
+                const hit = folded.indexOf(q, atNorm);
                 if (hit < 0) break;
-                if (hit > at) parts.push(text.slice(at, hit));
+                const startOrig = origIdx[hit];
+                const endNorm = hit + q.length - 1;
+                const endOrig = (endNorm < origIdx.length ? origIdx[endNorm] + 1 : raw.length);
+                if (startOrig > lastOrig) parts.push(raw.slice(lastOrig, startOrig));
                 parts.push(
-                    <mark key={hit} className="bg-amber-300/80 dark:bg-amber-500/60 text-slate-900 dark:text-white px-0.5 rounded-xs">
-                        {text.slice(hit, hit + q.length)}
+                    <mark key={hit} className="bg-amber-300/80 dark:bg-amber-500/60 text-slate-900 dark:text-white px-0.5 rounded-sm">
+                        {raw.slice(startOrig, endOrig)}
                     </mark>
                 );
-                at = hit + q.length;
+                lastOrig = endOrig;
+                atNorm = hit + q.length;
             }
-            if (!parts.length) return <>{text}</>;
-            if (at < text.length) parts.push(text.slice(at));
+            if (!parts.length) return <>{raw}</>;
+            if (lastOrig < raw.length) parts.push(raw.slice(lastOrig));
             return <>{parts}</>;
         }
 
         function RichBlock({ block, query, onZoom }) {
             if (block.type === 'heading') {
+                const lvl = Number(block.level) || 2;
+                const Tag = lvl <= 1 ? 'h2' : (lvl === 2 ? 'h3' : (lvl === 3 ? 'h4' : 'h5'));
+                const cls = lvl <= 1
+                    ? 'mt-5 mb-2 font-extrabold text-[15.5px] text-aviation-900 dark:text-aviation-100 bg-aviation-50/90 dark:bg-aviation-950/60 px-3 py-1.5 rounded-lg border-l-4 border-aviation-600 shadow-sm dark:[&_mark]:bg-amber-400/40'
+                    : lvl === 2
+                    ? 'mt-4 mb-1.5 font-bold text-[14px] text-slate-900 dark:text-white bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1 rounded border-l-4 border-aviation-500 dark:[&_mark]:bg-amber-400/40'
+                    : lvl === 3
+                    ? 'mt-3 mb-1 font-bold text-[13.5px] text-slate-800 dark:text-slate-100 pl-2.5 py-0.5 border-l-[3px] border-amber-500/80 bg-amber-50/50 dark:bg-amber-950/20 rounded-r dark:[&_mark]:bg-amber-400/40'
+                    : 'mt-2.5 mb-1 font-semibold text-[13px] text-slate-700 dark:text-slate-200 pl-3 border-l-2 border-slate-400 dark:border-slate-500 dark:[&_mark]:bg-amber-400/40';
                 return (
-                    <h3 className="mt-4 mb-1.5 font-bold text-slate-900 dark:text-white text-[14px] bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1 rounded border-l-4 border-aviation-600">
+                    <Tag className={cls}>
                         <HighlightedText text={block.text} query={query} />
-                    </h3>
+                    </Tag>
                 );
             }
             if (block.type === 'table') {
@@ -1910,7 +1954,7 @@
                 const isBoilerplateLine = (txt) => {
                     const t = String(txt || '').trim();
                     if (!t) return true;
-                    if (/^INTENTIONAL(?:LY)?(?:\s+LEFT)?\s+BLANK(?:\s+PAGE)?\.?$/i.test(t)) return true;
+                    if (/^(?:THIS\s+PAGE\s+(?:IS\s+)?)?I?NTENT?ION[A-Z]{0,4}(?:LY)?(?:\s+LEFT)?\s+BLANK(?:\s+PAGE)?\.?$/i.test(t)) return true;
                     if (/^Iss\s*\d+\s*\/\s*Rev\s*\d+(?:\s*\d{1,2}\s+[A-Za-z]{3}\s+\d{4})?$/i.test(t)) return true;
                     if (/^\d{1,2}\s+[A-Za-z]{3}\s+\d{4}$/.test(t)) return true;
                     if (/^(?:Page\s*)?\d{1,4}(?:\s*-\s*\d{1,4})?$/i.test(t)) return true;
@@ -1931,15 +1975,17 @@
                     .map(b => {
                         if (b.type === 'paragraph' || b.type === 'list') {
                             const txt = String(b.text || '').trim();
-                            if (listMarkerRe.test(txt)) {
-                                return { ...b, type: 'list', subList: subListMarkerRe.test(txt) };
-                            }
-                            if (b.type === 'list') {
-                                return { ...b, type: 'paragraph' };
+                            if (b.type === 'list' || listMarkerRe.test(txt)) {
+                                return { ...b, type: 'list', subList: Boolean(b.subList) || subListMarkerRe.test(txt) };
                             }
                         }
                         return b;
                     });
+
+                // Du lieu v2 da duoc noi dong & gop bullet chuan o Python pipeline -> giu nguyen cau truc sach
+                if (data && (data.version || 1) >= 2) {
+                    return filtered;
+                }
 
                 const merged = [];
                 for (let i = 0; i < filtered.length; i++) {
@@ -1965,7 +2011,7 @@
                     merged.push(curr);
                 }
                 return merged;
-            }, [section]);
+            }, [section, data]);
 
             if (error) {
                 return (
@@ -3621,7 +3667,7 @@
 
                 try {
                     const cache = await caches.open(PDF_CACHE_NAME);
-                    for (const metaUrl of ['./manuals_manifest.json', './manuals_search_index.json']) {
+                    for (const metaUrl of ['./manuals_manifest.json', './manuals_index_part_1.json', './manuals_index_part_2.json', './manuals_index_part_3.json', './manuals_index_part_4.json', './manuals_vi_overlay.json']) {
                         if (!(await cache.match(metaUrl))) {
                             const r = await fetch(metaUrl);
                             if (r.ok) await cache.put(metaUrl, r);
@@ -4103,7 +4149,7 @@
                             assistantInitSigRef.current = sig;
                         }
                         let res = window.BoQCATHKAssistant.search(promptToSend, { scope: aiScope });
-                        if (semanticEnabled && typeof window !== 'undefined' && window.BoQCATHKSemantic && window.BoQCATHKSemantic.isReady()) {
+                        if (semanticEnabled && !res.missingDocLabel && !res.outOfScope && typeof window !== 'undefined' && window.BoQCATHKSemantic && window.BoQCATHKSemantic.isReady()) {
                             setAiLoading(true);
                             try {
                                 res = await window.BoQCATHKSemantic.hybridSearch(promptToSend, res, { scope: aiScope });

@@ -17,7 +17,8 @@
   'use strict';
 
   /* ============================== Hằng số ============================== */
-  var SYNONYM_WEIGHT = 0.6;        // trọng số từ mở rộng đồng nghĩa
+  var SYNONYM_WEIGHT = 0.6;        // trọng số từ mở rộng đồng nghĩa (từ đơn)
+  var PHRASE_SYNONYM_WEIGHT = 0.85; // trọng số cụm thuật ngữ chuyên ngành >= 2 từ
   var DIACRITIC_BONUS_CAP = 0.15;  // bonus khớp đúng dấu tối đa +15% điểm đoạn
   var MAX_PER_GROUP = 3;
   var MAX_TABLE_DOCS = 2;
@@ -75,7 +76,9 @@
       aliases: ['spo'] },
     { docId: 'engineering-emk-fak-storage-usage-iss04rev01-15nov2025', group: 'manual', title: 'EMK/FAK',
       aliases: ['emk', 'fak', 'emk/fak', 'emergency medical kit', 'first aid kit'] },
-    { docId: 'engineering-a320f-amp-iss04rev42-01-oct-2026', group: 'manual', title: 'A320F AMP',
+    { docId: 'engineering-caat-mopm-supplement-iss04rev00-19may2026', group: 'manual', title: 'CAAT MOPM Supplement',
+      aliases: ['caat mopm supplement', 'caat mopm', 'caat supplement'] },
+    { docId: 'engineering-a320f-amp-iss04rev43-18nov2026', group: 'manual', title: 'A320F AMP',
       aliases: ['a320f amp', 'a320 amp', 'amp a320', 'amp a320f'] },
     { docId: 'engineering-a330f-amp-iss01rev12-04may2026', group: 'manual', title: 'A330F AMP',
       aliases: ['a330f amp', 'a330 amp', 'amp a330', 'amp a330f'] },
@@ -88,7 +91,7 @@
       aliases: ['seasonal maintenance', 'seasonal aircraft maintenance program', 'bao duong theo mua'] },
     { docId: 'engineering-preventionandcontroloffloodsandstormsprocedure-iss01rev00-jul2015', group: 'manual',
       title: 'Prevention and Control of Floods and Storms Procedure',
-      aliases: ['floods and storms', 'phong chong bao lu', 'bao lu', 'storm procedure'] },
+      aliases: ['floods and storms', 'phong chong bao lu', 'bao lu', 'phong chong bao lut', 'bao lut', 'chong bao', 'phong chong bao', 'storm procedure'] },
     { docId: 'ssqa-qm-iss06rev05-22sep2026', group: 'manual', title: 'QM (SSQA)',
       aliases: ['qm', 'quality manual', 'so tay chat luong'] },
     { docId: 'ssqa-smsm-iss04rev07-29apr2026', group: 'manual', title: 'SMSM (SSQA)',
@@ -96,22 +99,22 @@
     { docId: 'ssqa-ehms-iss01rev02-01aug2026', group: 'manual', title: 'EHMS (SSQA)',
       aliases: ['ehms'] },
     /* 16 SOP */
-    { docId: 'sop-vjc-amo-sop-001-line-maintenance-sop-iss01rev05-28jul2026', group: 'manual', title: 'VJC-AMO-SOP-001', aliases: ['vjc-amo-sop-001', 'amo sop 001', 'amo-sop-001'] },
-    { docId: 'sop-vjc-amo-sop-002-workshop-sop-iss01rev03-20jul2026', group: 'manual', title: 'VJC-AMO-SOP-002', aliases: ['vjc-amo-sop-002', 'amo sop 002', 'amo-sop-002'] },
-    { docId: 'sop-vjc-amo-sop-005-store-sop-iss03rev00-20nov2026', group: 'manual', title: 'VJC-AMO-SOP-005', aliases: ['vjc-amo-sop-005', 'amo sop 005', 'amo-sop-005'] },
+    { docId: 'sop-vjc-amo-sop-001-line-maintenance-sop-iss01rev05-28jul2026', group: 'manual', title: 'VJC-AMO-SOP-001', aliases: ['vjc-amo-sop-001', 'amo sop 001', 'amo-sop-001', 'sop-001', 'sop 001'] },
+    { docId: 'sop-vjc-amo-sop-002-workshop-sop-iss01rev03-20jul2026', group: 'manual', title: 'VJC-AMO-SOP-002', aliases: ['vjc-amo-sop-002', 'amo sop 002', 'amo-sop-002', 'sop-002', 'sop 002'] },
+    { docId: 'sop-vjc-amo-sop-005-store-sop-iss03rev00-20nov2026', group: 'manual', title: 'VJC-AMO-SOP-005', aliases: ['vjc-amo-sop-005', 'amo sop 005', 'amo-sop-005', 'sop-005', 'sop 005'] },
     { docId: 'sop-vjc-amo-sop-006-ndt-sop-iss03rev03-11may2026', group: 'manual', title: 'VJC-AMO-SOP-006', aliases: ['vjc-amo-sop-006', 'amo sop 006', 'amo-sop-006'] },
-    { docId: 'sop-vjc-amo-sop-008-trainingworkorderissuanceprocedure-iss01rev02-20oct2025', group: 'manual', title: 'VJC-AMO-SOP-008', aliases: ['vjc-amo-sop-008', 'amo sop 008', 'amo-sop-008'] },
-    { docId: 'sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026', group: 'manual', title: 'VJC-AMO-SOP-009', aliases: ['vjc-amo-sop-009', 'amo sop 009', 'amo-sop-009'] },
-    { docId: 'sop-vjc-amo-sop-010-disciplinary-action-procedure-iss01rev00-20may2025', group: 'manual', title: 'VJC-AMO-SOP-010', aliases: ['vjc-amo-sop-010', 'amo sop 010', 'amo-sop-010'] },
+    { docId: 'sop-vjc-amo-sop-008-trainingworkorderissuanceprocedure-iss01rev02-20oct2025', group: 'manual', title: 'VJC-AMO-SOP-008', aliases: ['vjc-amo-sop-008', 'amo sop 008', 'amo-sop-008', 'sop-008', 'sop 008'] },
+    { docId: 'sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026', group: 'manual', title: 'VJC-AMO-SOP-009', aliases: ['vjc-amo-sop-009', 'amo sop 009', 'amo-sop-009', 'sop-009', 'sop 009'] },
+    { docId: 'sop-vjc-amo-sop-010-disciplinary-action-procedure-iss01rev00-20may2025', group: 'manual', title: 'VJC-AMO-SOP-010', aliases: ['vjc-amo-sop-010', 'amo sop 010', 'amo-sop-010', 'sop-010', 'sop 010'] },
     { docId: 'sop-vjc-eng-sop-006-interface-procedure-iss02rev01-31jan2023', group: 'manual', title: 'VJC-ENG-SOP-006', aliases: ['vjc-eng-sop-006', 'eng sop 006', 'eng-sop-006'] },
-    { docId: 'sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026', group: 'manual', title: 'VJC-ENG-SOP-007', aliases: ['vjc-eng-sop-007', 'eng sop 007', 'eng-sop-007'] },
-    { docId: 'sop-vjc-eng-sop-014-technicalprojectprocedure-iss02rev04-10oct2026', group: 'manual', title: 'VJC-ENG-SOP-014', aliases: ['vjc-eng-sop-014', 'eng sop 014', 'eng-sop-014'] },
-    { docId: 'sop-vjc-eng-sop-015-parking-storage-maintenance-procedure-iss02rev00-06feb2024', group: 'manual', title: 'VJC-ENG-SOP-015', aliases: ['vjc-eng-sop-015', 'eng sop 015', 'eng-sop-015'] },
-    { docId: 'sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026', group: 'manual', title: 'VJC-ENG-SOP-016', aliases: ['vjc-eng-sop-016', 'eng sop 016', 'eng-sop-016'] },
-    { docId: 'sop-vjc-eng-sop-018-moc-procedure-iss01rev04-tr02-20may2026', group: 'manual', title: 'VJC-ENG-SOP-018', aliases: ['vjc-eng-sop-018', 'eng sop 018', 'eng-sop-018'] },
-    { docId: 'sop-vjc-eng-sop-019-maintenancewatchsop-iss01rev00-11oct2022', group: 'manual', title: 'VJC-ENG-SOP-019', aliases: ['vjc-eng-sop-019', 'eng sop 019', 'eng-sop-019'] },
-    { docId: 'sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026', group: 'manual', title: 'VJC-ENG-SOP-020', aliases: ['vjc-eng-sop-020', 'eng sop 020', 'eng-sop-020'] },
-    { docId: 'sop-vjc-eng-sop-022-miss-airbus-sop-iss01rev00-24oct2025', group: 'manual', title: 'VJC-ENG-SOP-022', aliases: ['vjc-eng-sop-022', 'eng sop 022', 'eng-sop-022'] }
+    { docId: 'sop-vjc-eng-sop-007-engineeringsop-iss05rev13-18nov2026', group: 'manual', title: 'VJC-ENG-SOP-007', aliases: ['vjc-eng-sop-007', 'eng sop 007', 'eng-sop-007', 'sop-007', 'sop 007'] },
+    { docId: 'sop-vjc-eng-sop-014-technicalprojectprocedure-iss02rev04-10oct2026', group: 'manual', title: 'VJC-ENG-SOP-014', aliases: ['vjc-eng-sop-014', 'eng sop 014', 'eng-sop-014', 'sop-014', 'sop 014'] },
+    { docId: 'sop-vjc-eng-sop-015-parking-storage-maintenance-procedure-iss02rev00-06feb2024', group: 'manual', title: 'VJC-ENG-SOP-015', aliases: ['vjc-eng-sop-015', 'eng sop 015', 'eng-sop-015', 'sop-015', 'sop 015', 'parking and storage', 'parking storage', 'parking & storage'] },
+    { docId: 'sop-vjc-eng-sop-016-supply-procedure-iss03rev00-18nov2026', group: 'manual', title: 'VJC-ENG-SOP-016', aliases: ['vjc-eng-sop-016', 'eng sop 016', 'eng-sop-016', 'sop-016', 'sop 016'] },
+    { docId: 'sop-vjc-eng-sop-018-moc-procedure-iss01rev04-tr02-20may2026', group: 'manual', title: 'VJC-ENG-SOP-018', aliases: ['vjc-eng-sop-018', 'eng sop 018', 'eng-sop-018', 'sop-018', 'sop 018'] },
+    { docId: 'sop-vjc-eng-sop-019-maintenancewatchsop-iss01rev00-11oct2022', group: 'manual', title: 'VJC-ENG-SOP-019', aliases: ['vjc-eng-sop-019', 'eng sop 019', 'eng-sop-019', 'sop-019', 'sop 019'] },
+    { docId: 'sop-vjc-eng-sop-020-amos-procedure-iss02rev01-01jul2026', group: 'manual', title: 'VJC-ENG-SOP-020', aliases: ['vjc-eng-sop-020', 'eng sop 020', 'eng-sop-020', 'sop-020', 'sop 020'] },
+    { docId: 'sop-vjc-eng-sop-022-miss-airbus-sop-iss01rev00-24oct2025', group: 'manual', title: 'VJC-ENG-SOP-022', aliases: ['vjc-eng-sop-022', 'eng sop 022', 'eng-sop-022', 'sop-022', 'sop 022'] }
   ];
 
   /* ================= Đồng nghĩa Việt–Anh chuyên ngành =================
@@ -127,6 +130,8 @@
     ['hồ sơ', 'record', 'records'],
     ['kiểm tra', 'inspection', 'check', 'inspect'],
     ['khắc phục', 'rectification', 'rectify', 'corrective action'],
+    ['thời hạn khắc phục', 'rectification interval', 'repair interval', 'rectification intervals', 'repair intervals'],
+    ['giấy phép', 'license', 'licence', 'licenses', 'licences'],
     ['khuyết tật', 'defect', 'defects'],
     ['chậm chuyến', 'delay', 'delayed'],
     ['tàu bay', 'aircraft', 'aeroplane', 'airplane'],
@@ -134,6 +139,16 @@
     ['chứng chỉ', 'certificate', 'certification'],
     ['đào tạo', 'training', 'train'],
     ['đánh giá', 'audit', 'assessment', 'evaluate', 'evaluation'],
+    ['đánh giá nhà cung cấp', 'supplier evaluation', 'supplier audit', 'vendor evaluation', 'vendor audit'],
+    ['hồ sơ đào tạo', 'training record', 'training records'],
+    ['hiệu quả đào tạo', 'training effectiveness'],
+    ['kiểm tra hàng ngày', 'daily check'],
+    ['an toàn tĩnh điện', 'electrostatic safety', 'electrostatic'],
+    ['chống tĩnh điện', 'kiểm soát tĩnh điện', 'tĩnh điện', 'electrostatic', 'esd', 'esds'],
+    ['kiểm soát sửa chữa', 'repair control'],
+    ['thuê ướt', 'cho thuê ướt', 'thuê tàu bay có tổ bay', 'cho thuê tàu bay có tổ bay', 'thuê tàu bay ướt', 'wet lease', 'wet lease out', 'wet lease in', 'acmi'],
+    ['thuê khô', 'cho thuê khô', 'thuê tàu bay không có tổ bay', 'cho thuê tàu bay không có tổ bay', 'thuê tàu bay khô', 'dry lease', 'dry lease out', 'dry lease in'],
+    ['nhân viên kỹ thuật tàu bay', 'nhân viên bảo dưỡng tàu bay', 'aircraft maintenance engineer', 'aircraft maintenance personnel', 'maintenance personnel'],
     ['nhà cung cấp', 'supplier', 'vendor'],
     ['phụ tùng', 'spare part', 'spare parts', 'component', 'components'],
     ['thời hạn', 'deadline', 'interval', 'period'],
@@ -163,7 +178,7 @@
     ['dầu', 'oil'],
     ['điện', 'electrical', 'electric'],
     ['thủy lực', 'hydraulic'],
-    ['khí nén', 'pneumatic'],
+    ['khí nén', 'pneumatic', 'air power'],
     ['hạng mục', 'item', 'items'],
     ['định kỳ', 'periodic', 'periodically', 'scheduled'],
     ['không định kỳ', 'unscheduled', 'non-routine'],
@@ -188,7 +203,8 @@
     ['tiêu chuẩn', 'standard', 'standards'],
     ['hướng dẫn', 'guidance', 'instruction', 'instructions'],
     ['sổ tay', 'manual', 'handbook'],
-    ['tài liệu', 'document', 'documentation'],
+    ['tài liệu', 'document', 'documents', 'documentation'],
+    ['mang theo trên tàu bay', 'carried on board', 'on board'],
     ['bản sửa đổi', 'revision', 'amendment'],
     ['ấn bản', 'issue', 'edition'],
     ['trang', 'page'],
@@ -235,8 +251,8 @@
     ['nguyên nhân gốc', 'root cause'],
     ['hành động khắc phục', 'corrective action'],
     ['hành động phòng ngừa', 'preventive action'],
-    ['không phù hợp', 'non-conformance', 'nonconformance', 'finding'],
-    ['phát hiện', 'finding', 'observation'],
+    ['phát hiện không phù hợp', 'không phù hợp', 'non-conformance', 'nonconformance', 'finding', 'findings', 'discrepancy'],
+    ['phát hiện', 'finding', 'findings', 'observation'],
     ['tuân thủ', 'compliance', 'comply', 'compliant'],
     ['giám sát', 'oversight', 'monitoring', 'supervision'],
     ['cơ quan thẩm quyền', 'competent authority', 'authority'],
@@ -264,7 +280,7 @@
     ['hạ cánh', 'landing'],
     ['đỗ', 'parking', 'parked'],
     ['kéo đẩy', 'towing', 'pushback'],
-    ['nạp nhiên liệu', 'nạp dầu', 'tiếp nhiên liệu', 'tra nạp nhiên liệu', 'tra nạp dầu', 'refuelling', 'refueling', 'fueling', 'fuelling', 'fuel servicing', 'defuelling', 'defueling'],
+    ['bơm xăng', 'đổ xăng', 'nạp nhiên liệu', 'nạp dầu', 'tiếp nhiên liệu', 'tra nạp nhiên liệu', 'tra nạp dầu', 'refuelling', 'refueling', 'fueling', 'fuelling', 'fuel servicing', 'defuelling', 'defueling'],
     ['vệ sinh', 'cleaning'],
     ['sơn', 'paint', 'painting'],
     ['rửa', 'wash', 'washing'],
@@ -319,7 +335,7 @@
     ['chương trình độ tin cậy', 'reliability programme', 'reliability'],
     ['cân bằng trọng tâm', 'trọng lượng và cân bằng', 'weight and balance', 'mass and balance'],
     ['hạng mục phải kiểm tra tăng cường', 'hạng mục kiểm tra bắt buộc', 'required inspection item', 'rii'],
-    ['kiểm tra kép', 'kiểm tra độc lập', 'duplicate inspection', 'independent inspection', 'di'],
+    ['kiểm tra kép', 'kiểm tra độc lập', 'duplicate inspection', 'independent inspection'],
     ['công việc trọng yếu', 'nhiệm vụ bảo dưỡng trọng yếu', 'critical task', 'critical tasks', 'critical maintenance task', 'critical maintenance tasks'],
     ['kiểm tra trước chuyến bay', 'pre-flight inspection'],
     ['bảo dưỡng ngoại trường', 'line maintenance'],
@@ -327,7 +343,7 @@
     ['bảo dưỡng phòng ngừa', 'preventive maintenance'],
     ['bảo dưỡng chuyên dụng', 'specialised maintenance'],
     ['phụ tùng nghi ngờ nguồn gốc', 'suspected unapproved part', 'sup'],
-    ['tháo phụ tùng từ tàu bay khác', 'cannibalisation', 'cannibalization', 'robbery'],
+    ['phụ tùng lấy từ tàu khác', 'lấy phụ tùng từ tàu khác', 'lấy từ tàu khác', 'tháo từ tàu khác', 'tháo phụ tùng từ tàu khác', 'tháo phụ tùng từ tàu bay khác', 'cannibalisation', 'cannibalization', 'robbery'],
     ['tàu bay dừng khai thác', 'tàu bay nằm đất', 'aircraft on ground', 'aog'],
     ['khai thác tầm bay mở rộng', 'kéo dài thời gian chuyển hướng', 'extended diversion time operations', 'edto', 'etops'],
     ['giảm phân cách cao độ tối thiểu', 'phân cách cao tối thiểu', 'rvsm'],
@@ -341,7 +357,7 @@
     ['tài liệu hoạch định bảo dưỡng', 'maintenance planning document', 'mpd'],
     ['tài liệu kiểm soát bảo dưỡng', 'maintenance control manual', 'mcm'],
     ['chương trình bảo dưỡng tàu bay', 'aircraft maintenance programme', 'amp'],
-    ['giám đốc điều hành', 'accountable manager', 'am'],
+    ['giám đốc điều hành', 'tổng giám đốc', 'accountable manager', 'accountable executive'],
     ['người phụ trách chính', 'nominated person', 'post holder'],
     ['giám sát viên an toàn', 'aviation safety inspector'],
     ['tổ chức thiết kế được phê chuẩn', 'design organisation approval', 'doa'],
@@ -382,6 +398,21 @@
     ['dây an toàn', 'seat belt', 'seatbelt'],
     ['hệ thống liên lạc', 'interphone', 'pa system', 'vhf', 'hf'],
     ['c-duct', 'c duct', 'thrust reverser cowl'],
+    /* ---- Bổ sung đồng nghĩa chuyên ngành & ngôn ngữ nói (V2 + V3) ---- */
+    ['chim va chạm', 'chim đâm', 'va chạm chim', 'bird strike', 'birdstrike'],
+    ['sét đánh', 'bị sét đánh', 'sét đánh trúng', 'lightning strike'],
+    ['vật thể lạ', 'fod', 'foreign object debris', 'foreign object damage'],
+    ['kho cách ly', 'khu vực cách ly', 'cách ly vật tư', 'quarantine', 'quarantine store', 'quarantine area'],
+    ['bàn giao ca trực', 'bàn giao ca', 'shift handover', 'shift hand over'],
+    ['văn hóa công bằng', 'không trừng phạt', 'báo cáo không trừng phạt', 'just culture', 'non-punitive', 'non punitive'],
+    ['chống ăn mòn', 'phòng chống ăn mòn', 'ăn mòn cấu trúc', 'cpcp', 'corrosion prevention', 'corrosion prevention and control'],
+    ['dung sai gia hạn', 'dung sai chu kỳ', 'permitted variation', 'variation', 'tolerance'],
+    ['hạn sử dụng', 'hết hạn sử dụng', 'quá hạn sử dụng', 'shelf life', 'shelf-life', 'expired material', 'expiry', 'expiration'],
+    ['hộp đen', 'thiết bị ghi dữ liệu chuyến bay', 'ghi dữ liệu chuyến bay', 'fdr', 'dfdr', 'flight data recorder'],
+    ['thiết bị ghi âm buồng lái', 'ghi âm buồng lái', 'cvr', 'cockpit voice recorder'],
+    ['mua sắm phụ tùng', 'mua phụ tùng', 'mua sắm vật tư', 'cung ứng phụ tùng', 'procurement', 'purchasing', 'supply'],
+    ['nhà thầu phụ', 'tổ chức bảo dưỡng bên ngoài', 'nhà cung cấp dịch vụ thuê ngoài', 'nhà cung cấp bên ngoài', 'external service provider', 'external provider', 'external maintenance organization', 'outsourced', 'subcontractor'],
+    ['công tắc cảm biến', 'cảm biến cửa', 'proximity switch'],
     /* ---- Trích từ CASR-VN Song ngữ Anh-Việt (Phụ lục I & II) ---- */
     ['bác sĩ khám sức khỏe nhân viên hàng không', 'aviation medical examiner'],
     ['bản tóm tắt thỏa thuận', 'summary of the agreement'],
@@ -714,10 +745,11 @@
   ];
 
   var STOPWORDS = {};
-  ('la va cua cho trong tren duoi voi cac nhung mot nhung nay do kia thi ma de duoc co khong ' +
+  ('la va cua cho trong tren duoi voi cac nhung mot nay do kia thi ma de duoc co khong ' +
    'the a an and or of to in on for with by at from as is are be shall should may must will ' +
-   'khi neu ve theo tai tu den sau truoc giua moi tat ca cac nao ai gi sao the nao bao nhieu ' +
-   'toi ban minh chung ta ho no hay hoac cung da dang se bi duoc lam ra vao len xuong qua lai ' +
+   'what how when where who which why does do did can could would about this that these those your my our their it its ' +
+   'khi neu ve theo tai tu den sau truoc giua moi tat ca nao ai gi sao the nao nhieu ' +
+   'toi ban minh chung ta ho no hay hoac cung da dang se bi lam ra vao len xuong qua lai di ' +
    'cach nen chon muon hoi biet ngon nha mai hom dau nhi nhe ha vay chua roi giup xem tim viet ko')
     .split(' ').forEach(function (w) { STOPWORDS[w] = true; });
 
@@ -744,31 +776,63 @@
     });
   }
   function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-  // Khớp cụm nguyên từ theo ranh giới từ trên bản không dấu.
+  // Khớp cụm nguyên từ theo ranh giới từ trên bản không dấu (có cache RegExp).
+  var PHRASE_RE_CACHE = Object.create(null);
   function phraseInText(phraseFold, textFold) {
     if (!phraseFold || !textFold) return false;
-    var re = new RegExp('(^|[^a-z0-9])' + escapeRegExp(phraseFold) + '([^a-z0-9]|$)');
+    var re = PHRASE_RE_CACHE[phraseFold];
+    if (!re) {
+      re = new RegExp('(^|[^a-z0-9])' + escapeRegExp(phraseFold) + '([^a-z0-9]|$)');
+      PHRASE_RE_CACHE[phraseFold] = re;
+    }
     return re.test(textFold);
+  }
+
+  // Trích token ghép cat-a..d từ "CAT A B C D", "Category B", "Repair Interval C", "Rectification Interval B"
+  function extractCatTokens(folded) {
+    if (!folded) return [];
+    var found = {};
+    var re = /(?:^|[^a-z0-9])(?:cat(?:egory)?\.?|(?:repair|rectification)\s+intervals?)\s+([abcd](?:[\s,/&]+[abcd]){0,3})(?=$|[^a-z0-9])/g;
+    var m;
+    while ((m = re.exec(folded)) !== null) {
+      var letters = m[1].match(/[abcd]/g) || [];
+      letters.forEach(function (ch) { found['cat-' + ch] = true; });
+    }
+    return Object.keys(found);
   }
 
   /* ========================= Intent ========================= */
   var INTENT_RULES = [
     ['deadline', ['bao lau', 'thoi han', 'trong vong', 'han chot', 'truoc khi', 'sau khi',
-      'ngay', 'thang', 'nam', 'gio', 'tuan', 'dinh ky', 'chu ky', 'gia han', 'het han', 'qua han']],
-    ['responsibility', ['ai ', 'ai?', 'trach nhiem', 'phu trach', 'phe duyet', 'ky ', 'chiu trach nhiem',
-      'tham quyen', 'nguoi nao', 'bo phan nao', 'phong nao']],
-    ['procedure', ['quy trinh', 'cac buoc', 'trinh tu', 'thuc hien the nao', 'cach ', 'huong dan',
-      'buoc nao', 'lam the nao', 'thu tuc']],
-    ['condition', ['dieu kien', 'truong hop', 'ngoai le', 'khi nao', 'neu ', 'tru khi',
-      'mien', 'khong ap dung', 'chi khi', 'duoc phep', 'co duoc']],
-    ['definition', ['la gi', 'dinh nghia', 'duoc hieu', 'khai niem', 'nghia la', 'viet tat']],
-    ['lookup', ['dieu ', 'muc ', 'mau ', 'phu luc', 'so hieu', 'ma so', 'trang ']]
+      'ngay', 'thang', 'nam', 'gio', 'tuan', 'dinh ky', 'chu ky', 'gia han', 'het han', 'qua han',
+      'how long', 'deadline', 'interval', 'retention', 'period', 'validity', 'frequency']],
+    ['responsibility', ['ai', 'trach nhiem', 'phu trach', 'phe duyet', 'ky', 'chiu trach nhiem',
+      'tham quyen', 'nguoi nao', 'bo phan nao', 'phong nao',
+      'who', 'responsible', 'approval authority', 'signatory', 'approves']],
+    ['procedure', ['quy trinh', 'cac buoc', 'trinh tu', 'thuc hien the nao', 'cach', 'huong dan',
+      'buoc nao', 'lam the nao', 'thu tuc', 'procedure', 'steps', 'how to']],
+    ['condition', ['dieu kien', 'truong hop', 'ngoai le', 'khi nao', 'neu', 'tru khi',
+      'mien', 'khong ap dung', 'chi khi', 'duoc phep', 'co duoc',
+      'condition', 'exemption', 'exempt', 'when']],
+    ['definition', ['la gi', 'dinh nghia', 'duoc hieu', 'khai niem', 'nghia la', 'viet tat',
+      'what is', 'definition', 'meaning of']],
+    ['lookup', ['dieu', 'muc', 'mau', 'phu luc', 'so hieu', 'ma so', 'trang',
+      'section', 'article', 'appendix', 'table', 'form']]
   ];
   function detectIntents(queryFold) {
-    var q = ' ' + foldText(queryFold) + ' ';
+    var q = foldText(queryFold);
+    var qNoKyCompound = q.replace(/\b(?:dinh ky|chu ky|nhat ky|ky thuat|ky luc)\b/g, ' ');
     var out = [];
     INTENT_RULES.forEach(function (rule) {
-      var hit = rule[1].some(function (sig) { return q.indexOf(sig) !== -1; });
+      var hit = rule[1].some(function (sig) {
+        // Tranh 'ky' trong 'dinh ky', 'chu ky', 'nhat ky', 'ky thuat', 'ky luc' gan nham responsibility
+        if (sig === 'ky') return phraseInText('ky', qNoKyCompound);
+        // Tranh 'nam' trong 'nam dat' gan nham deadline; chi khop 'nam' voi ngu canh thoi gian
+        if (sig === 'nam') {
+          return /(?:\b\d+|\bbao nhieu|\bhang|\btheo|\bmoi|\bnhieu|\bmay)\s+nam\b|\bnam\s+(?:mot lan|theo lich)\b/.test(q);
+        }
+        return phraseInText(sig, q);
+      });
       if (hit) out.push(rule[0]);
     });
     // Mã tài liệu / số hiệu rõ ràng => lookup.
@@ -800,7 +864,10 @@
         var a = foldText(alias);
         if (phraseInText(a, q)) {
           // Alias viet tat ngan (<=4 chu cai ASCII nhu "dap", "coc", "var"):
-          // doi chieu tren ban goc co dau de "càng đáp" KHONG khop nham "DAP".
+          // doi chieu tren ban goc co dau de "càng đáp" KHONG khop nham "DAP",
+          // dong thoi loai ngu canh khong dau "cang dap"/"ha dap" va "coc neo"/"dat coc"/"dong coc".
+          if (a === 'dap' && /\b(?:cang|ha|cat|duong)\s+dap\b/.test(q)) return;
+          if (a === 'coc' && /\b(?:coc\s+(?:neo|chang|go|sat|tien|be\s+tong|tre|rao)|(?:dat|tien|dong|nho|cam)\s+coc)\b/.test(q)) return;
           if (raw && a.length <= 4 && /^[a-z]+$/.test(a)) {
             var rawRe = new RegExp('(?:^|[^A-Za-zÀ-ỹ0-9đĐ])' + escapeRegExp(a) + '(?:$|[^A-Za-zÀ-ỹ0-9đĐ])', 'i');
             if (!rawRe.test(raw)) return;
@@ -810,6 +877,22 @@
         }
       });
     });
+    // Nhan dien tai lieu khong lien ke (vd "MEL CAT A B C D tren tau bay A320F" -> A320F MEL)
+    function pushByPrefix(prefix, virtualAlias) {
+      var foundDoc = DOC_ALIASES.find(function (d) { return d.docId.indexOf(prefix) === 0; });
+      if (foundDoc) {
+        matches.push({ docId: foundDoc.docId, group: foundDoc.group, title: foundDoc.title,
+                       alias: virtualAlias, aliasLength: virtualAlias.length });
+      }
+    }
+    var hasMel = phraseInText('mel', q);
+    var hasAmp = phraseInText('amp', q);
+    var hasA320 = /\ba320f?\b|\ba321\b/.test(q);
+    var hasA330 = /\ba330f?\b/.test(q);
+    if (hasMel && hasA320) pushByPrefix('engineering-a320f-mel', 'mel a320f');
+    if (hasMel && hasA330) pushByPrefix('engineering-a330-mel', 'mel a330');
+    if (hasAmp && hasA320) pushByPrefix('engineering-a320f-amp', 'amp a320f');
+    if (hasAmp && hasA330) pushByPrefix('engineering-a330f-amp', 'amp a330f');
     matches.sort(function (x, y) { return y.aliasLength - x.aliasLength; });
     var kept = [], seenDoc = {};
     matches.forEach(function (m) {
@@ -828,10 +911,20 @@
 
   /* ==================== Mở rộng đồng nghĩa ==================== */
   var SYNONYM_INDEX = null; // folded phrase -> [folded phrases cùng nhóm]
+  var SYNONYM_RAW_SINGLE = {}; // folded 1-word VI term -> [original accented VI forms]
   function buildSynonymIndex() {
     SYNONYM_INDEX = {};
+    SYNONYM_RAW_SINGLE = {};
     SYNONYM_GROUPS.forEach(function (group) {
       var folded = group.map(foldText);
+      group.forEach(function (orig, idx) {
+        var f = folded[idx];
+        if (f && f.indexOf(' ') === -1 && hasDiacritics(orig)) {
+          if (!SYNONYM_RAW_SINGLE[f]) SYNONYM_RAW_SINGLE[f] = [];
+          var low = orig.toLowerCase();
+          if (SYNONYM_RAW_SINGLE[f].indexOf(low) === -1) SYNONYM_RAW_SINGLE[f].push(low);
+        }
+      });
       folded.forEach(function (term) {
         SYNONYM_INDEX[term] = folded.filter(function (t) { return t !== term; });
       });
@@ -848,19 +941,147 @@
     yeu: 1, cau: 1, tieu: 1, chuan: 1, thu: 1, tuc: 1, tai: 1, lieu: 1
   };
 
-  // Trả về [{term, weight, expanded}] — gốc 1.0, mở rộng 0.6, khớp nguyên cụm.
-  function expandQuery(queryFold, scope) {
+  // Kiểm tra khoảng cách Damerau-Levenshtein <= 1 (nhanh O(n), không cấp phát ma trận).
+  function isEditDist1(a, b) {
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1) return false;
+    if (a === b) return false;
+    var i = 0, j = 0, diffs = 0;
+    if (la === lb) {
+      while (i < la) {
+        if (a[i] !== b[i]) {
+          if (i + 1 < la && a[i] === b[i + 1] && a[i + 1] === b[i]) {
+            diffs += 1; i += 2;
+          } else {
+            diffs += 1; i += 1;
+          }
+          if (diffs > 1) return false;
+        } else {
+          i += 1;
+        }
+      }
+      return diffs === 1;
+    }
+    var shorter = la < lb ? a : b, longer = la < lb ? b : a;
+    while (i < shorter.length && j < longer.length) {
+      if (shorter[i] !== longer[j]) {
+        diffs += 1;
+        if (diffs > 1) return false;
+        j += 1;
+      } else {
+        i += 1; j += 1;
+      }
+    }
+    return true;
+  }
+
+  var STOPWORD_LIST_4 = Object.keys(STOPWORDS).filter(function (w) {
+    return w.length >= 4 && /^[a-z]+$/.test(w);
+  });
+
+  // Phục hồi lỗi gõ nhẹ 1 ký tự cho từ OOV (df=0, len>=4), ưu tiên cụm có trong SYNONYM_INDEX
+  // và tránh sửa nhầm typo của STOPWORD (vd "khog" -> "khong", không sửa thành "khoi").
+  function recoverQueryTypos(q) {
+    var fixed = String(q || '');
+    // Chuẩn hóa chính tả i/y thông dụng tiếng Việt (ki thuat -> ky thuat, dinh ki -> dinh ky...)
+    fixed = fixed.replace(/(^|[^a-z0-9])ki\s+thuat(?=$|[^a-z0-9])/g, '$1ky thuat');
+    fixed = fixed.replace(/(^|[^a-z0-9])(dinh|chu|nhat)\s+ki(?=$|[^a-z0-9])/g, '$1$2 ky');
+    if (!state.built || !state.vocabHighDf || !state.vocabHighDf.length) {
+      return { fixedQuery: fixed, replacements: [] };
+    }
+    var toks = tokenize(fixed);
+    var replacements = [];
+    function formsSynonymInWindow(pos, cand) {
+      var startMin = Math.max(0, pos - 3);
+      var endMax = Math.min(toks.length - 1, pos + 3);
+      for (var s = startMin; s <= pos; s++) {
+        for (var e = pos; e <= endMax; e++) {
+          if (e === s) continue;
+          if (e - s > 4) continue;
+          var parts = [];
+          for (var k = s; k <= e; k++) parts.push(k === pos ? cand : toks[k]);
+          if (SYNONYM_INDEX[parts.join(' ')]) return true;
+        }
+      }
+      return false;
+    }
+    for (var idx = 0; idx < toks.length; idx++) {
+      var tok = toks[idx];
+      if (tok.length < 4 || !/^[a-z]+$/.test(tok) || STOPWORDS[tok] || GENERIC_FRAME_TOKENS[tok]) continue;
+      if ((state.docFreq.get(tok) || 0) > 0) continue;
+      // 1) Kiểm tra trước xem tok có phải typo của STOPWORD (vd "khog" -> "khong")
+      var stopSynCand = null;
+      var stopSameInitCand = null;
+      var stopAnyCand = null;
+      for (var si = 0; si < STOPWORD_LIST_4.length; si++) {
+        var sw = STOPWORD_LIST_4[si];
+        if (!isEditDist1(tok, sw)) continue;
+        if (formsSynonymInWindow(idx, sw)) {
+          stopSynCand = sw;
+          break;
+        }
+        if (sw[0] === tok[0] && !stopSameInitCand) stopSameInitCand = sw;
+        else if (!stopAnyCand) stopAnyCand = sw;
+      }
+      // 2) Quét vocabHighDf ưu tiên cụm trong SYNONYM_INDEX (cửa sổ 2..5 từ)
+      var bestPhraseCand = null, bestPhraseDf = -1;
+      var bestDfCand = null, bestDf = 79;
+      if (!stopSynCand) {
+        for (var vi = 0; vi < state.vocabHighDf.length; vi++) {
+          var cand = state.vocabHighDf[vi];
+          if (Math.abs(cand.length - tok.length) > 1) continue;
+          if (!isEditDist1(tok, cand)) continue;
+          var df = state.docFreq.get(cand) || 0;
+          if (formsSynonymInWindow(idx, cand) && df > bestPhraseDf) {
+            bestPhraseCand = cand; bestPhraseDf = df;
+          } else if (cand[0] === tok[0] && df > bestDf) {
+            bestDfCand = cand; bestDf = df;
+          }
+        }
+      }
+      // Ưu tiên: (a) stopword/vocab hoàn chỉnh cụm đồng nghĩa, (b) stopword cùng chữ đầu (khog -> khong), (c) vocab tần suất cao
+      var chosen = stopSynCand || bestPhraseCand || stopSameInitCand || bestDfCand || stopAnyCand;
+      if (chosen) {
+        replacements.push({ from: tok, to: chosen });
+        toks[idx] = chosen;
+        fixed = fixed.replace(new RegExp('(^|[^a-z0-9])' + escapeRegExp(tok) + '(?=$|[^a-z0-9])', 'g'), '$1' + chosen);
+      }
+    }
+    return { fixedQuery: fixed, replacements: replacements };
+  }
+
+  // Trả về [{term, weight, expanded}] — gốc 1.0, mở rộng từ đơn 0.6, cụm chuyên ngành 0.85.
+  function expandQuery(queryFold, scope, rawQuery) {
     var q = foldText(queryFold);
+    var rawLower = rawQuery ? String(rawQuery).toLowerCase() : '';
+    var rawHasDia = rawQuery ? hasDiacritics(rawQuery) : false;
     var out = [], seen = {};
     var qTokens = contentTokens(q);
     var scopeGeneric = scope === 'mel'
       ? { mel: 1 }
       : (scope === 'amp' ? { amp: 1, task: 1, card: 1, taskcard: 1, taskcards: 1 } : {});
     var hasDomainToken = qTokens.some(function (t) { return !GENERIC_FRAME_TOKENS[t] && !scopeGeneric[t]; });
-    function add(term, weight, expanded, origin) {
-      if (!term || seen[term]) return;
-      seen[term] = true;
-      out.push({ term: term, weight: weight, expanded: !!expanded, origin: origin || term });
+    function add(term, weight, expanded, origin, coveredSub) {
+      if (!term) return;
+      if (seen[term]) {
+        // Nếu từ khóa gốc xuất hiện trực tiếp trong câu hỏi, nâng cấp mục đã được mở rộng đồng nghĩa trước đó
+        // (vd "vật thể lạ FOD" không để đồng nghĩa 'fod' (expanded:true, 0.85) che mất từ gốc 'fod' (expanded:false, 1.0)).
+        var prev = seen[term];
+        if (!expanded && prev.expanded) {
+          prev.expanded = false;
+          prev.weight = Math.max(prev.weight, weight);
+          prev.origin = origin || term;
+          prev.coveredSub = !!coveredSub;
+        }
+        return;
+      }
+      var entry = { term: term, weight: weight, expanded: !!expanded, origin: origin || term, coveredSub: !!coveredSub };
+      seen[term] = entry;
+      out.push(entry);
+    }
+    // Giữ lại mã viết hoa 'DI' nếu người dùng cố tình gõ HOA (tránh nhầm chữ 'đi' tiếng Việt đã vào STOPWORDS).
+    if (rawQuery && /\bDI\b/.test(String(rawQuery))) {
+      add('di', 1.0, false, 'di');
     }
     // Ghep cum 1 chu cai + tu (vd "c duct" -> "c-duct", "c check" -> "c-check", "o ring" -> "o-ring")
     var singleLetterRe = /(?:^|[^a-z0-9])([a-z])\s+([a-z]{2,})(?=$|[^a-z0-9])/g;
@@ -871,32 +1092,64 @@
       add(hyph, 1.4, false, spaced);
       add(spaced, 1.2, false, spaced);
     }
-    // Cụm đồng nghĩa dài khớp trước (longest-match), rồi mới tới từ đơn.
+    // Ghep cum MEL CAT A/B/C/D <-> Repair Interval A/B/C/D, tranh keo nham sang CAT II/III
+    var catTokens = extractCatTokens(q);
+    var hasCatLetter = catTokens.length > 0;
+    catTokens.forEach(function (ct) {
+      var letter = ct.slice(-1);
+      add(ct, 1.45, false, 'cat ' + letter);
+      add('repair interval ' + letter, 0.95, true, 'cat ' + letter);
+      add('rectification interval ' + letter, 0.9, true, 'cat ' + letter);
+      add('category ' + letter, 0.85, true, 'cat ' + letter);
+    });
+    // Cụm đồng nghĩa dài khớp trước (longest-match không chồng lấn), rồi mới tới từ đơn.
+    var coveredByPhrase = {};
     var phrases = Object.keys(SYNONYM_INDEX)
       .filter(function (p) { return p.indexOf(' ') !== -1 && phraseInText(p, q); })
       .sort(function (a, b) { return b.length - a.length; });
     phrases.forEach(function (p) {
+      var pParts = p.split(' ').filter(Boolean);
+      var allAlreadyCovered = pParts.length > 0 && pParts.every(function (pt) { return !!coveredByPhrase[pt]; });
+      if (allAlreadyCovered) return; // cụm con nằm trọn trong cụm dài hơn (vd "kiem tra" trong "kiem tra kep")
+      pParts.forEach(function (pt) { coveredByPhrase[pt] = true; });
       if (hasDomainToken && (GENERIC_FRAME_PHRASES[p] || scopeGeneric[p])) {
         add(p, 0.12, false, p);
         return; // khong mo rong "quy trinh"/"mel" khi da co tu khoa chuyen nganh
       }
       add(p, 1.0, false, p);
-      SYNONYM_INDEX[p].forEach(function (syn) { add(syn, SYNONYM_WEIGHT, true, p); });
+      SYNONYM_INDEX[p].forEach(function (syn) {
+        var synW = (syn.indexOf(' ') !== -1 || /^[a-z0-9-]{2,6}$/.test(syn)) ? PHRASE_SYNONYM_WEIGHT : SYNONYM_WEIGHT;
+        add(syn, synW, true, p);
+      });
     });
     qTokens.forEach(function (tok) {
+      if (hasCatLetter && tok === 'cat') {
+        add(tok, 0.12, false, tok, true);
+        return;
+      }
       if (hasDomainToken && (GENERIC_FRAME_TOKENS[tok] || scopeGeneric[tok])) {
         add(tok, 0.12, false, tok);
         return;
       }
-      add(tok, 1.0, false, tok);
-      if (SYNONYM_INDEX[tok]) {
+      var isSubOfPhrase = !!coveredByPhrase[tok];
+      add(tok, isSubOfPhrase ? 0.65 : 1.0, false, tok, isSubOfPhrase);
+      if (SYNONYM_INDEX[tok] && !coveredByPhrase[tok]) {
+        // Neu nguoi dung go co dau va tu don nay la tu tieng Viet co dau (vd 'điện', 'ký'):
+        // chi mo rong khi ban goc that su co tu do (tranh 'điền' -> electrical, 'kỳ' -> sign).
+        var accentedForms = SYNONYM_RAW_SINGLE[tok];
+        if (rawHasDia && accentedForms && accentedForms.length) {
+          var matchedAccented = accentedForms.some(function (af) {
+            return new RegExp('(?:^|[^a-zà-ỹ0-9đ])' + escapeRegExp(af) + '(?:$|[^a-zà-ỹ0-9đ])', 'i').test(rawLower);
+          });
+          if (!matchedAccented) return;
+        }
         SYNONYM_INDEX[tok].forEach(function (syn) { add(syn, SYNONYM_WEIGHT, true, tok); });
       }
     });
     // Token 1 ký tự (vd "B" trong "CAT B", số mục đơn) không vào chỉ mục
-    // đảo nhưng cần cho khớp hàng bảng/trích câu, nơi hàng chỉ ghi "B".
+    // đảo nhưng cần cho khớp hàng bảng/trích câu — BO 'a' va 'i' de khong khop mao tu tieng Anh.
     tokenize(q).forEach(function (tok) {
-      if (tok.length === 1) add(tok, 1.0, false);
+      if (tok.length === 1 && tok !== 'a' && tok !== 'i') add(tok, 1.0, false);
     });
     return out;
   }
@@ -910,6 +1163,7 @@
    */
   var state = {
     chunks: [], index: new Map(), docFreq: new Map(),
+    vocabHighDf: [],
     avgLen: 1, built: false, queryToken: 0, tableCache: {}
   };
 
@@ -919,8 +1173,25 @@
     // Overlay tieng Viet (muse-4): chi vao chi muc/tieu de de tim kiem,
     // chunk.text giu nguyen van goc de trich snippet/trich dan.
     if (chunk.viText) chunk.fold += ' ' + foldText(chunk.viText);
-    chunk.titleFold = foldText((chunk.code || '') + ' ' + (chunk.title || '') +
-      ' ' + (chunk.titleVi || ''));
+    // Chuẩn hóa titleFold cho IOSA ISM (tránh MNT x.y.z có nguyên câu tiêu chuẩn nằm trong title hưởng lợi bất công)
+    var effectiveTitle = chunk.title || '';
+    if (chunk.group === 'legal' && /^(?:mnt|org|flt|dsp|cab|grh|cgo|sec)\s+\d+(?:\.\d+)*\s+the\s+operator\b/i.test(effectiveTitle)) {
+      effectiveTitle = '';
+    }
+    // Trích sub-heading đầu trang cho MEL Preamble (00-05 Repair Interval, 00-06 Extension...) & SOP chương lớn
+    var subHeading = '';
+    if (chunk.group === 'manual' && chunk.text) {
+      var head220 = String(chunk.text).slice(0, 220).replace(/\s+/g, ' ');
+      var melSub = head220.match(/\b00-\d{2}\s*-\s*[A-Za-z][A-Za-z0-9 /\-]{2,45}/);
+      if (melSub) {
+        subHeading = melSub[0];
+      } else {
+        var numSub = head220.match(/(?:^|\s)(\d+\.\d+(?:\.\d+)*\s+[A-Z][A-Za-z0-9 ()\/\-]{3,60})/);
+        if (numSub && numSub[1].length <= 68) subHeading = numSub[1];
+      }
+    }
+    chunk.titleFold = foldText((chunk.code || '') + ' ' + effectiveTitle +
+      ' ' + (chunk.titleVi || '') + ' ' + subHeading);
     var tokens = contentTokens(chunk.fold);
     chunk.length = Math.max(tokens.length, 1);
     var perTerm = {};
@@ -928,6 +1199,12 @@
       if (!perTerm[tok]) perTerm[tok] = { tf: 0, positions: [] };
       perTerm[tok].tf += 1;
       if (perTerm[tok].positions.length < 8) perTerm[tok].positions.push(pos);
+    });
+    // Lập chỉ mục token ghép cat-a..d từ "CAT A/B/C/D", "Category B", "Repair Interval B"...
+    extractCatTokens(chunk.fold).forEach(function (ct) {
+      if (!perTerm[ct]) perTerm[ct] = { tf: 0, positions: [] };
+      perTerm[ct].tf += 1;
+      if (perTerm[ct].positions.length < 4) perTerm[ct].positions.push(0);
     });
     Object.keys(perTerm).forEach(function (term) {
       if (!state.index.has(term)) state.index.set(term, new Map());
@@ -967,10 +1244,29 @@
     });
 
     var viDocs = (viOverlay && viOverlay.docs) || {};
+    var loadedManualIds = {};
     (manualsPages || []).forEach(function (pg) {
       if (!pg || (!pg.t && !pg.c)) return;
+      loadedManualIds[pg.d] = true;
       var viDoc = viDocs[pg.d] || {};
-      var viSec = (viDoc.sections || {})[pg.s] || {};
+      // Tra cứu overlay chống lệch sectionId: ưu tiên khóa tiêu đề gốc chuẩn hóa (sectionsByTitle),
+      // chỉ fallback về sections[pg.s] nếu tiền tố số mục không mâu thuẫn.
+      var viSec = null;
+      var cKey = foldText(pg.c || '').replace(/\s+/g, ' ').trim();
+      if (cKey && viDoc.sectionsByTitle && viDoc.sectionsByTitle[cKey]) {
+        viSec = (viDoc.sections || {})[viDoc.sectionsByTitle[cKey]] || null;
+      }
+      if (!viSec) {
+        var candSec = (viDoc.sections || {})[pg.s];
+        if (candSec) {
+          var enNum = String(pg.c || '').trim().match(/^(\d+(?:\.\d+)*)\b/);
+          var viNum = String(candSec.title_vi || '').trim().match(/^(\d+(?:\.\d+)*)\b/);
+          if (!enNum || !viNum || enNum[1] === viNum[1]) {
+            viSec = candSec;
+          }
+        }
+      }
+      viSec = viSec || {};
       var viPageKw = (viDoc.pages || {})[String(pg.p)] || [];
       var viKeywords = [].concat(viSec.keywords_vi || [], viPageKw);
       addChunk({
@@ -984,8 +1280,32 @@
       });
     });
 
+    // Tu dong dong bo DOC_ALIASES theo prefix voi docId thuc te dang nap (khong bao gio gay khi doi Rev)
+    var loadedList = Object.keys(loadedManualIds);
+    if (loadedList.length) {
+      DOC_ALIASES.forEach(function (entry) {
+        if (entry.group !== 'manual' || loadedManualIds[entry.docId]) return;
+        var prefix = entry.docId.replace(/-iss\d+rev\d+.*$/i, '').replace(/-\d{1,2}-[a-z]{3}-\d{4}.*$/i, '');
+        if (prefix && prefix.length >= 6) {
+          var matched = loadedList.find(function (id) { return id.indexOf(prefix) === 0; });
+          if (matched) entry.docId = matched;
+        }
+      });
+    }
+
     var total = state.chunks.reduce(function (s, c) { return s + c.length; }, 0);
     state.avgLen = state.chunks.length ? total / state.chunks.length : 1;
+    // Xây từ vựng tần suất cao phục vụ phục hồi typo 1 ký tự (OOV)
+    var vocabSet = {};
+    state.docFreq.forEach(function (df, term) {
+      if (df >= 25 && term.length >= 4 && /^[a-z]+$/.test(term)) vocabSet[term] = true;
+    });
+    Object.keys(SYNONYM_INDEX).forEach(function (k) {
+      k.split(' ').forEach(function (w) {
+        if (w.length >= 4 && /^[a-z]+$/.test(w) && (state.docFreq.get(w) || 0) >= 5) vocabSet[w] = true;
+      });
+    });
+    state.vocabHighDf = Object.keys(vocabSet);
     state.built = true;
     return { chunks: state.chunks.length, terms: state.index.size };
   }
@@ -1164,6 +1484,10 @@
     { label: 'OM (OM-A/B/C/D — Flight Operations)', re: /(?:^|[^a-z0-9])(?:om(?:[\s\-]?[abcd])?|om\s+part\s+[abcd]|operations\s+manual)(?:$|[^a-z0-9])/i }
   ];
 
+  // Chan cau hoi ngoai pham vi (am thuc, the thao, y te/thu cung/lam vuon, tai chinh/ngan hang, cong nghe/giai tri, du lich/nghi le/lai xe...) khi khong co tu khoa hang khong/ky thuat
+  var OUT_OF_SCOPE_RE = /\b(thoi tiet|weather|du bao|forecast|nau an|nau pho|pho bo|bun cha|banh mi|thit nuong|nuoc mam|recipe|cook|cooking|mon an|ca phe|pha che|cong thuc|tra sua|nha hang|quan an|hai san|phim anh|xem phim|phim chieu rap|am nhac|bai hat|nhac tre|tiktok|youtube|netflix|tu vi|boi toan|gia xang|gia vang|ty gia|do la my|ngoai te|ngan hang|vietcombank|the tin dung|lai suat|vay von|chon hang hang khong|best airline|airline to fly|gia ve|ve may bay|san ve|dat ve|ticket price|khach san|hotel|du lich|lich nghi le|lich nghi tet|nghi tet|tet nguyen dan|bong da|football|ngoai hang anh|premier league|world cup|lich thi dau|tap gym|giam mo|giam can|the thao|cam cum|dau dau|chua benh|tieu chay|meo con|cho con|thu cung|cham soc (?:meo|cho|thu cung)|trong hoa|hoa hong|lam vuon|ban cong|iphone|samsung galaxy|mua laptop|laptop van phong|dien thoai|bang lai xe|thi bang lai|lai xe o to|xo so|chung khoan|co phieu|bitcoin|crypto)\b/i;
+  var AVIATION_DOMAIN_RE = /\b(mel|mmel|amp|mopm|mme|lmm|etlb|sop|crs|add|aog|cat\s*[abcd]|var|vars|iosa|ism|caav|caat|icao|easa|faa|ndt|emk|fak|fod|esd|cpcp|llp|mor|rcpm|smsm|ehms|amcp|lsw|spo|tpm|dap|moc|apu|fdr|cvr|rvsm|edto|lvo|efb|arc|aoc|nghi dinh|luat|bao duong|khuyet tat|phu tung|nha cung cap|ho so|chung chi|tho may|tau bay|aircraft|maintenance|airworthiness|defect|inspection|audit|supplier|safety|quality|manual|procedure|regulation|rectification|interval|just culture|human factors|quarantine|cannibalization|robbery|bird strike|lightning strike|weight and balance|shelf life|wet lease|dry lease|set danh|chim dam|chim va cham|keo day|nhien lieu|bom xang|nhat ky ky thuat|sua chua|thay doi thiet ke|hieu chuan|khong pha huy|an mon|tinh dien|vat the la|ca truc|lenh ky thuat|su co|ngoai truong|noi truong|hangar|ferry|giay phep bay|finding|dung cu|accountable manager|giam doc dieu hanh|hanh dong khac phuc|kiem tra kep|kiem tra doc lap|dinh ky|chu ky|c[- ]check|form 1|8130-3|han su dung|thue uot|thue kho|khai thac|dieu\s+\d|muc\s+\d)\b/i;
+
   function search(query, options) {
     options = options || {};
     var scope = options.scope || 'all';
@@ -1176,6 +1500,20 @@
     var targetDocs = detectTargetDocs(queryFold, query);
     var targetIds = {};
     targetDocs.forEach(function (t) { targetIds[t.docId] = t; });
+
+    // Neu nguoi dung hoi ngoai pham vi (thoi tiet, nau an, chon hang...) va khong co tu khoa chuyen nganh -> tu choi sach.
+    if (!targetDocs.length && OUT_OF_SCOPE_RE.test(queryFold) && !AVIATION_DOMAIN_RE.test(queryFold)) {
+      return {
+        query: query, queryToken: queryToken, intents: intents,
+        targetDocs: [], directHits: [], legal: [], manuals: [],
+        outOfScope: true,
+        groups: [
+          { key: 'legal', label: 'Pháp quy', hits: [] },
+          { key: 'manual', label: 'Quy trình nội bộ', hits: [] }
+        ],
+        found: false
+      };
+    }
 
     // Neu nguoi dung mention tai lieu chua duoc nap (VD: OM / OM-A/B/C/D) -> bao ro, khong tra rac.
     if (!targetDocs.length) {
@@ -1207,7 +1545,10 @@
     }
 
     var effectiveScope = targetDocs.length > 0 ? 'all' : scope;
-    var expanded = expandQuery(queryFold, effectiveScope);
+    // Phục hồi typo nhẹ 1 ký tự (vd "bao duog" -> "bao duong") trước khi mở rộng đồng nghĩa
+    var typoRes = recoverQueryTypos(queryFold);
+    var searchQueryFold = typoRes.fixedQuery;
+    var expanded = expandQuery(searchQueryFold, effectiveScope, query);
     // Ha trong so chinh ten tai lieu da mention de khong lan at tu khoa noi dung ben trong tai lieu do.
     if (targetDocs.length > 0) {
       var aliasTokens = {};
@@ -1269,8 +1610,19 @@
     var queryHasDiacritics = hasDiacritics(query);
     var queryExactTokens = queryHasDiacritics
       ? contentTokens(String(query).toLowerCase()) : [];
+    var queryExactNonFrame = queryHasDiacritics
+      ? (String(query).toLowerCase().match(/[a-zà-ỹđ0-9]+(?:[.\-/][a-zà-ỹđ0-9]+)*/g) || [])
+          .filter(function (t) { return t.length > 1 && !STOPWORDS[foldText(t)] && !GENERIC_FRAME_TOKENS[foldText(t)]; })
+      : [];
 
-    var origTokList = contentTokens(queryFold);
+    var origTokList = contentTokens(searchQueryFold);
+    var origTokCount = origTokList.length;
+    var remainingOovCount = origTokList.filter(function (t) { return (state.docFreq.get(t) || 0) === 0; }).length;
+    var hasDomainHint = AVIATION_DOMAIN_RE.test(searchQueryFold);
+    var isMelDefQuery = intents.indexOf('definition') !== -1 ||
+      /\(\s*[mo]\s*\)|ky hieu\s*\(?[mo]\)?|maintenance procedure|operational procedure/.test(searchQueryFold);
+    var isMelIntervalQuery = extractCatTokens(searchQueryFold).length > 0 ||
+      /\b(?:repair interval|rectification interval|gia han|extension|thoi han khac phuc|cat\s*[abcd])\b/.test(searchQueryFold);
     var maxOrigIdf = 0;
     origTokList.forEach(function (t) {
       var v = idf(t);
@@ -1288,31 +1640,51 @@
         var hitCore = coreOrigTokens.some(function (t) { return c.matched[t] || c.matchedOrigins[t]; });
         if (!hitCore) score *= 0.22;
       }
-      // Bonus cụm nguyên văn (gốc + mở rộng) và khớp tiêu đề mục/Điều.
+      // Bonus cụm nguyên văn (gốc + mở rộng) và khớp tiêu đề mục/Điều theo IDF.
       var titleHit = false;
       expanded.forEach(function (et) {
         if (et.term.indexOf(' ') !== -1 && phraseInText(et.term, chunk.fold)) {
-          score += 1.2 * et.weight;
+          score += 1.4 * et.weight;
         }
-        // Khớp tiêu đề/mã của từ khóa chuyên ngành: boost mạnh để đúng mục đứng #1.
-        if (et.weight >= 0.5 && phraseInText(et.term, chunk.titleFold)) {
-          score += 6.5 * et.weight;
+        // Khớp tiêu đề/mã của từ khóa chuyên ngành: chấm tỷ lệ theo IDF để từ chung không đè cụm đặc trưng.
+        if (et.weight >= 0.5 && !et.coveredSub && phraseInText(et.term, chunk.titleFold)) {
+          var tParts = contentTokens(et.term);
+          var tIdf = 0;
+          if (tParts.length >= 2) {
+            tParts.forEach(function (tp) { tIdf += idf(tp); });
+            if (tIdf > 14) tIdf = 14;
+          } else {
+            tIdf = idf(tParts[0] || et.term);
+          }
+          score += tIdf * 1.15 * et.weight;
           titleHit = true;
         }
       });
-      if (titleHit) score *= 1.45;
+      if (titleHit) score *= 1.38;
       // Tài liệu đích từ alias: boost mạnh nhưng không lọc cứng.
       if (targetIds[chunk.docId]) score *= 4.5;
       else if (targetDocs.some(function (t) {
         return phraseInText(t.alias, chunk.titleFold);
       })) score *= 2.5; // docId thật khác bảng alias (vd SOP) nhưng mã khớp tiêu đề
-      // Rieng tab MEL: ha diem trang Preamble/Definitions/TOC/General Info, uu tien trang MEL item that.
-      if (scope === 'mel' && intents.indexOf('definition') === -1) {
-        var head260 = chunk.fold.slice(0, 280);
-        var isMelBoilerplate = /\b00\s*-\s*preamble\b|\b00-07\s*-\s*definitions\b|\bpreliminary pages\b|\btable of contents\b|\bgeneral information\b|\babbreviation\s+term\b/.test(head260);
-        if (isMelBoilerplate) {
+      // Phat trang MEL boilerplate (Preamble/Definitions/TOC/Filing/General Info) o CA scope='all',
+      // tru khi cau hoi hoi ve dinh nghia / ky hieu (M)(O) / CAT A..D / repair interval.
+      if (chunk.group === 'manual' && getManualBucket(chunk.docId) === 'mel') {
+        var head280 = chunk.fold.slice(0, 280);
+        var isMelTocOrFiling = /\bpreliminary pages\b|\btable of contents\b|\bfiling instructions\b|\blist of effective\b|\bgeneral information\b|\babbreviation\s+term\b/.test(head280);
+        var isMelDefinitions = /\b00-07\s*-\s*definitions\b/.test(head280);
+        var isMelRepairInt = /\b00-0[56]\s*-\s*repair interval/.test(head280);
+        var isMelPreamble = /\b00\s*-\s*preamble\b/.test(head280);
+        if (isMelTocOrFiling) {
           score *= 0.15;
-        } else if (/\b\d{2}-\d{2}-\d{2}[a-z]?\b/.test(chunk.fold) && /\b(?:dispatch|repair interval|number installed|remarks or exceptions|inoperative)\b/.test(chunk.fold)) {
+        } else if (isMelDefinitions) {
+          if (!isMelDefQuery) score *= 0.15;
+        } else if (isMelRepairInt) {
+          if (!isMelIntervalQuery && !isMelDefQuery) score *= 0.15;
+        } else if (isMelPreamble) {
+          if (!isMelDefQuery) score *= 0.15;
+        } else if (!isMelDefQuery && !isMelIntervalQuery &&
+                   /\b\d{2}-\d{2}-\d{2}[a-z]?\b/.test(chunk.fold) &&
+                   /\b(?:dispatch|repair interval|number installed|remarks or exceptions|inoperative)\b/.test(chunk.fold)) {
           score *= 1.45;
         }
       }
@@ -1321,11 +1693,24 @@
       score += score * prox;
       // Bonus đúng dấu, cap +15%, chỉ khi người dùng gõ có dấu.
       if (queryExactTokens.length) {
-        var lower = String(chunk.text).toLowerCase();
+        var lower = String(chunk.text + ' ' + (chunk.viText || '')).toLowerCase();
         var exact = queryExactTokens.filter(function (t) {
           return lower.indexOf(t) !== -1;
         }).length;
-        score *= 1 + DIACRITIC_BONUS_CAP * (exact / queryExactTokens.length);
+        if (!targetIds[chunk.docId] && !hasDomainHint && (c.synMatched || 0) === 0 && queryExactNonFrame.length >= 4) {
+          var exactNonFrame = queryExactNonFrame.filter(function (t) {
+            return new RegExp('(?:^|[^a-zà-ỹđ0-9])' + escapeRegExp(t) + '(?:$|[^a-zà-ỹđ0-9])').test(lower);
+          }).length;
+          if (exactNonFrame < 2 || (exactNonFrame / queryExactNonFrame.length) < 0.45) {
+            score *= 0.15; // phat nang khop lech dau / dong am khong dau tren cau ngoai linh vuc
+          } else {
+            score *= 1 + DIACRITIC_BONUS_CAP * (exact / queryExactTokens.length);
+          }
+        } else if (exact === 0 && (c.synMatched || 0) === 0 && !targetIds[chunk.docId] && chunk.group === 'legal') {
+          score *= 0.25; // phat nang khop lech dau tren van ban tieng Viet (vd 'phở bò' vs 'ứng phó bộ')
+        } else {
+          score *= 1 + DIACRITIC_BONUS_CAP * (exact / queryExactTokens.length);
+        }
       }
       // Intent-signal ở cấp câu: cộng nhẹ nếu đoạn có câu chứa tín hiệu.
       var foldSample = chunk.fold;
@@ -1342,12 +1727,20 @@
       };
     }).filter(function (s) {
       if (s.score <= 0) return false;
-      var origTokCount = contentTokens(queryFold).length;
       if (!targetDocs.length && !directHits.length && origTokCount >= 2) {
         var needCov = origTokCount >= 3 ? Math.max(2, Math.ceil(origTokCount * 0.55)) : 2;
         if (s.matchedCount + (s.synCount > 0 ? 1 : 0) < needCov) return false;
         if (origTokCount >= 3 && s.synCount === 0 && s.prox === 0 && s.matchedCount < origTokCount) {
           return false;
+        }
+        // Chốt chặn tổng quát chống nhiễu ngoài phạm vi khi câu >=4 từ và không có từ khóa hàng không
+        if (origTokCount >= 4 && !hasDomainHint) {
+          if (remainingOovCount >= 1 && (s.prox < 0.2 || s.score < 32 || s.matchedCount < Math.ceil(origTokCount * 0.65))) {
+            return false;
+          }
+          if (s.synCount === 0 && (s.prox < 0.15 || s.score < 28)) {
+            return false;
+          }
         }
       }
       return s.score >= 3.2 || Boolean(targetIds[s.chunk.docId]);
@@ -1361,8 +1754,11 @@
       var list = scored.filter(function (s) {
         return s.chunk.group === group && s.score >= threshold;
       });
-      // Da dang hoa theo tai lieu: khi khong mention dich danh 1 tai lieu,
-      // uu tien toi da 1-2 ket qua/tai lieu de khong bi 1 cuon chiem het 4 cho.
+      var groupTargets = targetDocs.filter(function (t) { return t.group === group; });
+      // Da dang hoa theo tai lieu:
+      // 1) Khi khong mention dich danh tai lieu: uu tien toi da 1 ket qua/tai lieu truoc.
+      // 2) Khi mention >= 2 tai lieu cung nhom (vd SOP-019, SOP-020 va SOP-022):
+      //    lay toi thieu 1 ket qua cao diem nhat cho MOI targetDoc truoc, roi moi dien phan con lai.
       if (!targetDocs.length) {
         var picked = [];
         var perDoc = {};
@@ -1377,6 +1773,20 @@
           if (picked.indexOf(list[j]) === -1) picked.push(list[j]);
         }
         list = picked;
+      } else if (groupTargets.length >= 2) {
+        var effectiveLimit = Math.max(perGroupLimit, groupTargets.length);
+        var perTargetBest = [];
+        var groupAll = scored.filter(function (s) { return s.chunk.group === group && s.score >= 3.2; });
+        groupTargets.forEach(function (td) {
+          var bestForDoc = groupAll.find(function (s) { return s.chunk.docId === td.docId; });
+          if (bestForDoc) perTargetBest.push(bestForDoc);
+        });
+        perTargetBest.sort(function (x, y) { return y.score - x.score; });
+        var multiPicked = perTargetBest.slice(0, effectiveLimit);
+        for (var mj = 0; mj < list.length && multiPicked.length < effectiveLimit; mj++) {
+          if (multiPicked.indexOf(list[mj]) === -1) multiPicked.push(list[mj]);
+        }
+        list = multiPicked;
       } else {
         list = list.slice(0, perGroupLimit);
       }
@@ -1423,6 +1833,7 @@
   function scoreTableRow(rowFold, expanded, intents) {
     var score = 0;
     expanded.forEach(function (et) {
+      if (et.term.length === 1 && (et.term === 'a' || et.term === 'i')) return;
       if (phraseInText(et.term, rowFold)) score += et.weight;
     });
     intents.forEach(function (intent) {
@@ -1443,13 +1854,19 @@
       return Promise.resolve({ queryToken: token, stale: false, tables: [] });
     }
     var docIds = [];
+    var hitPagesByDoc = {};
     manualHits.forEach(function (h) {
       var id = h && (h.docId || h.d);
-      if (id && docIds.indexOf(id) === -1 && docIds.length < MAX_TABLE_DOCS) {
-        docIds.push(id);
+      var pg = h && (h.page != null ? h.page : h.p);
+      if (id) {
+        if (!hitPagesByDoc[id]) hitPagesByDoc[id] = [];
+        if (pg != null) hitPagesByDoc[id].push(Number(pg));
+        if (docIds.indexOf(id) === -1 && docIds.length < MAX_TABLE_DOCS) {
+          docIds.push(id);
+        }
       }
     });
-    var expanded = expandQuery(foldText(query));
+    var expanded = expandQuery(foldText(query), 'all', query);
     var intents = detectIntents(foldText(query));
 
     var jobs = docIds.map(function (docId) {
@@ -1459,37 +1876,58 @@
           .then(function () { return loadManualRichFn(docId); })
           .catch(function (err) { delete state.tableCache[docId]; throw err; });
       }
+      var topPages = hitPagesByDoc[docId] || [];
       return state.tableCache[docId].then(function (rich) {
         var tables = [];
         ((rich && rich.sections) || []).forEach(function (section) {
           ((section && section.blocks) || []).forEach(function (block) {
             if (!block || block.type !== 'table' || !block.rows || block.rows.length < 2) return;
-            var header = block.rows[0];
-            var headerFold = foldText(header.join(' '));
-            var headerScore = 0.3 * scoreTableRow(headerFold, expanded, []);
-            var scoredRows = block.rows.slice(1).map(function (row, i) {
+            var firstRow = block.rows[0] || [];
+            var firstRowFold = foldText(firstRow.join(' '));
+            // Nhận diện bảng không có dòng tiêu đề (dòng đầu là dữ liệu thực như "Repair Interval A : ...")
+            var firstRowIsData =
+              /^repair interval\s+[abcd]\b/.test(foldText(firstRow[0] || '')) ||
+              (firstRow.length >= 2 && String(firstRow[1] || '').trim() === ':') ||
+              (firstRowFold.length > 140 && block.rows[1] && firstRow.length === (block.rows[1] || []).length);
+            var header = firstRowIsData ? [] : firstRow;
+            var headerScore = firstRowIsData ? 0 : (0.3 * scoreTableRow(firstRowFold, expanded, []));
+            var dataRows = firstRowIsData ? block.rows : block.rows.slice(1);
+            var indexOffset = firstRowIsData ? 0 : 1;
+            var scoredRows = dataRows.map(function (row, i) {
               var rowFold = foldText((row || []).join(' '));
               var rowScore = scoreTableRow(rowFold, expanded, intents);
               // Header chỉ cộng điểm phụ cho hàng tự nó đã khớp; nếu
               // không, mọi hàng đều đạt ngưỡng chỉ nhờ tiêu đề bảng.
-              return { row: row, index: i + 1, rowScore: rowScore,
+              return { row: row, index: i + indexOffset, rowScore: rowScore,
                        score: rowScore > 0 ? rowScore + headerScore : 0 };
             }).filter(function (r) { return r.rowScore >= 0.6; })
               .sort(function (x, y) { return y.score - x.score; })
               .slice(0, MAX_TABLE_ROWS);
             if (!scoredRows.length) return;
-            // Trình bày theo thứ tự gốc trong bảng, header luôn đi kèm.
+            // Trình bày theo thứ tự gốc trong bảng, header luôn đi kèm (nếu có).
             var rows = scoredRows.slice()
               .sort(function (x, y) { return x.index - y.index; })
               .map(function (r) { return r.row; });
+            var tblPage = (block.page != null ? block.page : (section.pageStart || null));
+            var nearHitBoost = (tblPage != null && topPages.length && tblPage === topPages[0])
+              ? 3.5
+              : ((tblPage != null && topPages.some(function (tp) { return Math.abs(tp - tblPage) <= 5; })) ? 2.5 : 1.0);
+            // Phạt bảng boilerplate (Filing Instructions / Preliminary Pages / TOC / Definitions)
+            var defPenalty = 1.0;
+            var tblHeadSample = foldText((section.title || '') + ' ' + firstRow.join(' '));
+            if (/\bfiling instructions\b|\bpreliminary pages\b|\btable of contents\b|\blist of effective\b/.test(tblHeadSample)) {
+              defPenalty = 0.15;
+            } else if (intents.indexOf('definition') === -1 && /\b00-07\s*-\s*definitions\b|\babbreviations?\b/.test(tblHeadSample)) {
+              defPenalty = 0.35;
+            }
             tables.push({
               docId: docId, docTitle: (rich && rich.title) || '',
               sectionId: section.id || null, sectionTitle: section.title || '',
-              page: (block.page != null ? block.page : (section.pageStart || null)),
+              page: tblPage,
               header: header, rows: rows,
               score: Math.round(scoredRows.reduce(function (s, r) {
                 return s + r.score;
-              }, 0) * 1000) / 1000
+              }, 0) * nearHitBoost * defPenalty * 1000) / 1000
             });
           });
         });

@@ -343,7 +343,7 @@
     ['bảo dưỡng phòng ngừa', 'preventive maintenance'],
     ['bảo dưỡng chuyên dụng', 'specialised maintenance'],
     ['phụ tùng nghi ngờ nguồn gốc', 'suspected unapproved part', 'sup'],
-    ['phụ tùng lấy từ tàu khác', 'lấy phụ tùng từ tàu khác', 'lấy từ tàu khác', 'tháo từ tàu khác', 'tháo phụ tùng từ tàu khác', 'tháo phụ tùng từ tàu bay khác', 'cannibalisation', 'cannibalization', 'robbery'],
+    ['cannibalization', 'cannibalisation', 'robbery', 'rob part', 'rob parts', 'robbing', 'rob', 'canibalization', 'canibalisation', 'phụ tùng lấy từ tàu khác', 'lấy phụ tùng từ tàu khác', 'lấy từ tàu khác', 'tháo từ tàu khác', 'tháo phụ tùng từ tàu khác', 'tháo phụ tùng từ tàu bay khác'],
     ['tàu bay dừng khai thác', 'tàu bay nằm đất', 'aircraft on ground', 'aog'],
     ['khai thác tầm bay mở rộng', 'kéo dài thời gian chuyển hướng', 'extended diversion time operations', 'edto', 'etops'],
     ['giảm phân cách cao độ tối thiểu', 'phân cách cao tối thiểu', 'rvsm'],
@@ -2068,7 +2068,7 @@
         return et && et.term && et.weight >= 0.5;
       }).map(function (et) { return et.term; });
     }
-    var termRegexes = domainTerms.slice(0, 12).map(function (t) {
+    var termRegexes = domainTerms.slice(0, 24).map(function (t) {
       return new RegExp('(?:^|[^a-z0-9])' + escapeRegExp(t) + '(?=[^a-z0-9]|$)', 'g');
     });
 

@@ -209,25 +209,43 @@
     addGroup(bm25Result.legal, false);
     addGroup(bm25Result.manuals, true);
 
-    var expanded = global.BoQCATHKAssistant.expandQuery(global.BoQCATHKAssistant.foldText(queryText), scope);
+    var expanded = global.BoQCATHKAssistant.expandQuery(global.BoQCATHKAssistant.foldText(queryText), scope, queryText);
     var intents = bm25Result.intents || [];
+    var domainTerms = expanded.filter(function (et) { return et.weight >= 0.5; }).map(function (et) { return et.term; });
 
     semHits.forEach(function (sh, rank) {
-      if (sh.sim < 0.34) return;
       var k = sh.docId + '::' + (sh.group === 'manual' ? ('p' + sh.page) : (sh.kind + ':' + sh.itemId));
+      var existingEntry = fusedByKey.get(k);
+      // Yêu cầu ngưỡng liên quan >= 60% (cosine >= 0.60) cho kết quả chỉ tìm bằng ngữ nghĩa
+      // (không có trong BM25), đồng thời nếu câu có từ khóa chuyên ngành (vd DI, MEL, NDT, FOD...)
+      // thì bắt buộc trang phải chứa ít nhất 1 từ khóa chuyên ngành đó để không kéo quy trình lạc đề lên #1.
+      if (!existingEntry) {
+        if (sh.sim < 0.60) return;
+      } else {
+        if (sh.sim < 0.45) return;
+      }
       var ch = chunkMap.get(k);
       if (!ch) return;
+      if (!existingEntry && domainTerms.length > 0) {
+        var hay = (ch.fold || '') + ' ' + (ch.titleFold || '');
+        var hasDomainMatch = domainTerms.some(function (t) {
+          return global.BoQCATHKAssistant.phraseInText
+            ? global.BoQCATHKAssistant.phraseInText(t, hay)
+            : hay.indexOf(t) !== -1;
+        });
+        if (!hasDomainMatch) return;
+      }
 
       // Phạt trang Preamble / TOC của MEL nếu không hỏi định nghĩa
-      var semWeight = 1.15;
-      if (scope === 'mel' && intents.indexOf('definition') === -1) {
+      var semWeight = existingEntry ? 0.65 : 0.55;
+      if ((scope === 'mel' || /mel/i.test(sh.docId || '')) && intents.indexOf('definition') === -1) {
         var head = (ch.fold || '').slice(0, 280);
         if (/\b00\s*-\s*preamble\b|\b00-07\s*-\s*definitions\b|\bpreliminary pages\b|\btable of contents\b|\bgeneral information\b/.test(head)) {
-          semWeight = 0.2;
+          semWeight = 0.15;
         }
       }
 
-      var entry = fusedByKey.get(k);
+      var entry = existingEntry;
       if (!entry) {
         var rawText = String(ch.text || '').replace(/\s+/g, ' ').trim();
         var snip = rawText.length > 220 ? rawText.slice(0, 217) + '...' : rawText;

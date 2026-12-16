@@ -1060,7 +1060,8 @@
     var scopeGeneric = scope === 'mel'
       ? { mel: 1 }
       : (scope === 'amp' ? { amp: 1, task: 1, card: 1, taskcard: 1, taskcards: 1 } : {});
-    var hasDomainToken = qTokens.some(function (t) { return !GENERIC_FRAME_TOKENS[t] && !scopeGeneric[t]; });
+    var hasUpperDI = Boolean(rawQuery && /\bDI\b/.test(String(rawQuery)));
+    var hasDomainToken = hasUpperDI || qTokens.some(function (t) { return !GENERIC_FRAME_TOKENS[t] && !scopeGeneric[t]; });
     function add(term, weight, expanded, origin, coveredSub) {
       if (!term) return;
       if (seen[term]) {
@@ -1079,9 +1080,14 @@
       seen[term] = entry;
       out.push(entry);
     }
-    // Giữ lại mã viết hoa 'DI' nếu người dùng cố tình gõ HOA (tránh nhầm chữ 'đi' tiếng Việt đã vào STOPWORDS).
-    if (rawQuery && /\bDI\b/.test(String(rawQuery))) {
-      add('di', 1.0, false, 'di');
+    // Giữ lại mã viết hoa 'DI' nếu người dùng cố tình gõ HOA (tránh nhầm chữ 'đi' tiếng Việt đã vào STOPWORDS),
+    // đồng thời mở rộng đầy đủ sang Duplicate Inspection / Independent Inspection / Kiểm tra kép.
+    if (hasUpperDI) {
+      add('di', 1.2, false, 'di');
+      add('duplicate inspection', 1.0, true, 'di');
+      add('independent inspection', 0.85, true, 'di');
+      add('kiem tra kep', 0.85, true, 'di');
+      add('kiem tra doc lap', 0.75, true, 'di');
     }
     // Ghep cum 1 chu cai + tu (vd "c duct" -> "c-duct", "c check" -> "c-check", "o ring" -> "o-ring")
     var singleLetterRe = /(?:^|[^a-z0-9])([a-z])\s+([a-z]{2,})(?=$|[^a-z0-9])/g;
@@ -1747,12 +1753,19 @@
     }).sort(function (x, y) { return y.score - x.score; });
 
     // Chỉ chấm sâu/trích câu cho ứng viên đầu mỗi nhóm.
+    // Lọc ngưỡng liên quan >= 60% so với kết quả tốt nhất trong nhóm khi tìm Quy trình/MEL/AMP (tránh kết quả râu ria).
     var topScore = scored.length ? scored[0].score : 0;
     var threshold = Math.max(topScore * 0.18, 3.2);
     var perGroupLimit = (scope === 'all' && !targetDocs.length) ? MAX_PER_GROUP : 4;
     function pickGroup(group) {
-      var list = scored.filter(function (s) {
+      var groupAll0 = scored.filter(function (s) {
         return s.chunk.group === group && s.score >= threshold;
+      });
+      var groupTop = groupAll0.length ? groupAll0[0].score : 0;
+      var groupRelRatio = (group === 'manual' && (scope === 'procedures' || scope === 'mel' || scope === 'amp')) ? 0.60 : 0.25;
+      var groupMinScore = Math.max(threshold, groupTop * groupRelRatio);
+      var list = groupAll0.filter(function (s) {
+        return s.score >= groupMinScore;
       });
       var groupTargets = targetDocs.filter(function (t) { return t.group === group; });
       // Da dang hoa theo tai lieu:

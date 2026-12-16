@@ -303,6 +303,12 @@
     for (var di = 0; di < deferredManuals.length && manuals.length < limit; di++) {
       manuals.push(deferredManuals[di]);
     }
+    if (manuals.length && typeof global.BoQCATHKAssistant.evaluateManualHitsByKeywordCount === 'function') {
+      manuals = global.BoQCATHKAssistant.evaluateManualHitsByKeywordCount(manuals, expanded, {
+        scope: scope,
+        hasTargets: hasTargets
+      });
+    }
 
     return {
       query: bm25Result.query,

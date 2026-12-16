@@ -15,8 +15,8 @@
     <script>
         window.IS_ONLINE_CLIENT_MODE = true;
     </script>
-    <script src="./assistant_engine.js?v=20261216d"></script>
-    <script src="./semantic_engine.js?v=20261216b"></script>
+    <script src="./assistant_engine.js?v=20261216e"></script>
+    <script src="./semantic_engine.js?v=20261216c"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -4245,7 +4245,11 @@
                                     const secLabel = h.sectionTitleVi && h.sectionTitleVi !== h.sectionTitle
                                         ? `${h.sectionTitle} (${h.sectionTitleVi})`
                                         : (h.sectionTitle || 'Tr.' + h.page);
-                                    return `${i + 1}. **[${mName} · ${secLabel} · Tr.${h.page}]**\n${shortSnip(h.snippet)}`;
+                                    const ks = h.keywordStats;
+                                    const statLine = (ks && ks.docHits > 0)
+                                        ? `\n📊 Liên quan ~${ks.relevancePct}% · Từ khóa xuất hiện **${ks.secHits} lần** trong mục này (**${ks.docHits} lần** / ${ks.docPages} trang toàn quy trình)`
+                                        : '';
+                                    return `${i + 1}. **[${mName} · ${secLabel} · Tr.${h.page}]**${statLine}\n${shortSnip(h.snippet)}`;
                                 }).join('\n\n');
                             })() : '';
 

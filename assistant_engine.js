@@ -1218,6 +1218,10 @@
       state.docFreq.set(term, (state.docFreq.get(term) || 0) + 1);
     });
     state.chunks.push(chunk);
+    if (chunk.group === 'manual') {
+      if (!state.chunksByDoc[chunk.docId]) state.chunksByDoc[chunk.docId] = [];
+      state.chunksByDoc[chunk.docId].push(chunk);
+    }
   }
 
   function buildIndex(a, b) {
@@ -1230,7 +1234,7 @@
       globalDocs = a || {};
       manualsPages = b || [];
     }
-    state.chunks = []; state.index = new Map(); state.docFreq = new Map();
+    state.chunks = []; state.chunksByDoc = {}; state.index = new Map(); state.docFreq = new Map();
     state.tableCache = {};
 
     Object.keys(globalDocs || {}).forEach(function (docId) {
@@ -1823,6 +1827,13 @@
       });
     }
 
+    // Bước 2: Rà toàn bộ từng quy trình ứng viên để đếm số lần từ khóa xuất hiện (trong mục & toàn quy trình),
+    // dùng để đánh giá độ liên quan (%) và xếp hạng lại ưu tiên quy trình chuyên sâu.
+    manuals = evaluateManualHitsByKeywordCount(manuals, expanded, {
+      scope: scope,
+      hasTargets: targetDocs.length > 0
+    });
+
     return {
       query: query, queryToken: queryToken, intents: intents,
       targetDocs: targetDocs, directHits: directHits,
@@ -2038,6 +2049,95 @@
     };
   }
 
+  /* ================= Bước 2: Đánh giá tần suất từ khóa trên từng quy trình ================= */
+  function countRegexMatches(re, text) {
+    if (!text) return 0;
+    var m = text.match(re);
+    return m ? m.length : 0;
+  }
+
+  function evaluateManualHitsByKeywordCount(manualHits, expanded, options) {
+    options = options || {};
+    if (!manualHits || !manualHits.length) return [];
+    var scope = options.scope || 'all';
+    var domainTerms = (expanded || []).filter(function (et) {
+      return et && et.term && et.weight >= 0.5 && !et.coveredSub;
+    }).map(function (et) { return et.term; });
+    if (!domainTerms.length) {
+      domainTerms = (expanded || []).filter(function (et) {
+        return et && et.term && et.weight >= 0.5;
+      }).map(function (et) { return et.term; });
+    }
+    var termRegexes = domainTerms.slice(0, 12).map(function (t) {
+      return new RegExp('(?:^|[^a-z0-9])' + escapeRegExp(t) + '(?=[^a-z0-9]|$)', 'g');
+    });
+
+    var docCache = {};
+    function scanDoc(docId) {
+      if (docCache[docId]) return docCache[docId];
+      var chunks = (state.chunksByDoc && state.chunksByDoc[docId]) || [];
+      var docHits = 0;
+      var docPages = 0;
+      var secHitsMap = {};
+      for (var i = 0; i < chunks.length; i++) {
+        var ch = chunks[i];
+        var hay = ch.fold || '';
+        var pHits = 0;
+        for (var j = 0; j < termRegexes.length; j++) {
+          pHits += countRegexMatches(termRegexes[j], hay);
+        }
+        if (pHits > 0) {
+          docHits += pHits;
+          docPages += 1;
+          var sid = ch.sectionId || ch.title || '';
+          secHitsMap[sid] = (secHitsMap[sid] || 0) + pHits;
+        }
+      }
+      var res = { docHits: docHits, docPages: docPages, secHitsMap: secHitsMap };
+      docCache[docId] = res;
+      return res;
+    }
+
+    var evaluated = manualHits.map(function (h) {
+      var stats = termRegexes.length ? scanDoc(h.docId) : { docHits: 0, docPages: 0, secHitsMap: {} };
+      var sid = h.sectionId || h.sectionTitle || '';
+      var secHits = stats.secHitsMap[sid] || 0;
+      var densityFactor = 1 + Math.min(0.45, Math.log(1 + secHits) / Math.LN2 * 0.08 + Math.log(1 + stats.docHits) / Math.LN2 * 0.04);
+      var evalScore = (h.score || 0) * densityFactor;
+      return {
+        hit: h,
+        secHits: secHits,
+        docHits: stats.docHits,
+        docPages: stats.docPages,
+        evalScore: evalScore
+      };
+    });
+
+    evaluated.sort(function (a, b) { return b.evalScore - a.evalScore; });
+    var topEval = evaluated.length ? evaluated[0].evalScore : 1;
+    if (topEval <= 0) topEval = 1;
+    // Điểm tự tin tuyệt đối cho top #1 (tối đa 99%, giảm nhẹ nếu từ khóa xuất hiện quá ít)
+    var topConfidence = evaluated[0].docHits >= 5 ? 98 : (evaluated[0].docHits >= 2 ? 90 : (evaluated[0].docHits >= 1 ? 78 : 65));
+    var strictScope = (scope === 'procedures' || scope === 'mel' || scope === 'amp');
+
+    var out = [];
+    for (var k = 0; k < evaluated.length; k++) {
+      var e = evaluated[k];
+      var relPct = Math.min(99, Math.max(1, Math.round((e.evalScore / topEval) * topConfidence)));
+      if (strictScope && termRegexes.length && (relPct < 60 || e.docHits === 0)) {
+        continue;
+      }
+      e.hit.keywordStats = {
+        secHits: e.secHits,
+        docHits: e.docHits,
+        docPages: e.docPages,
+        relevancePct: relPct
+      };
+      out.push(e.hit);
+    }
+    return out;
+  }
+
   /* ================= API ================= */
   var api = {
     DOC_ALIASES: DOC_ALIASES,
@@ -2045,12 +2145,14 @@
     SYNONYM_WEIGHT: SYNONYM_WEIGHT,
     foldText: foldText,
     tokenize: tokenize,
+    phraseInText: phraseInText,
     detectIntents: detectIntents,
     detectTargetDocs: detectTargetDocs,
     expandQuery: expandQuery,
     buildIndex: buildIndex,
     init: buildIndex,
     search: search,
+    evaluateManualHitsByKeywordCount: evaluateManualHitsByKeywordCount,
     extractTablesSecondPass: extractTablesSecondPass,
     summarizeSection: summarizeSection,
     summarizeSectionDetailed: summarizeSectionDetailed,

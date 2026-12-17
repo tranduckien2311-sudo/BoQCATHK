@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-16T08:34:28+00:00",
+  "generated_at": "2026-12-17T01:03:00+00:00",
   "total_documents": 39,
   "total_pages": 10826,
   "total_pdf_size_mb": 198.16,
@@ -42338,6 +42338,2895 @@
       ]
     },
     {
+      "id": "sop-vjc-amo-sop-006-ndt-sop-iss03rev03-11may2026",
+      "code": "VJC-AMO-SOP-006",
+      "title": "VJC-AMO-SOP-006 NDT SOP_Iss03Rev03_11May2026",
+      "group": "sop",
+      "group_label": "Standard Operating Procedures - Engineering",
+      "filename": "VJC-AMO-SOP-006 NDT SOP_Iss03Rev03_11May2026.pdf",
+      "path": "./Manuals/SOP/VJC-AMO-SOP-006 NDT SOP_Iss03Rev03_11May2026.pdf",
+      "path_url": "./Manuals/SOP/VJC-AMO-SOP-006%20NDT%20SOP_Iss03Rev03_11May2026.pdf",
+      "pages": 146,
+      "size_bytes": 2927963,
+      "size_mb": 2.79,
+      "toc": [
+        {
+          "level": 1,
+          "title": "CHECK AND APPROVAL",
+          "page": 1
+        },
+        {
+          "level": 1,
+          "title": "AUTHORIZATION PAGE",
+          "page": 2
+        },
+        {
+          "level": 1,
+          "title": "LIST OF DISTRIBUTION",
+          "page": 3
+        },
+        {
+          "level": 1,
+          "title": "RECORD OF REVISIONS",
+          "page": 4
+        },
+        {
+          "level": 1,
+          "title": "RECORD OF TEMPORARY REVISIONS",
+          "page": 5
+        },
+        {
+          "level": 1,
+          "title": "REVISION HIGHLIGHTS",
+          "page": 6
+        },
+        {
+          "level": 1,
+          "title": "TABLE OF CONTENTS",
+          "page": 9
+        },
+        {
+          "level": 2,
+          "title": "Chapter 0 GENERAL",
+          "page": 11
+        },
+        {
+          "level": 3,
+          "title": "0.1 INTRODUCTION",
+          "page": 11
+        },
+        {
+          "level": 3,
+          "title": "0.2 REVISION PROCEDURE",
+          "page": 12
+        },
+        {
+          "level": 3,
+          "title": "0.3 ABBREVIATIONS",
+          "page": 14
+        },
+        {
+          "level": 2,
+          "title": "Chapter 1 MANAGEMENT, FACILITIES & PERSONNEL QUALIFICATION",
+          "page": 15
+        },
+        {
+          "level": 3,
+          "title": "1.1 GENERAL",
+          "page": 15
+        },
+        {
+          "level": 3,
+          "title": "1.2 APPLICABLE NDT METHODS AND TECHNIQUES",
+          "page": 16
+        },
+        {
+          "level": 3,
+          "title": "1.3 NDT FACILITIES",
+          "page": 17
+        },
+        {
+          "level": 4,
+          "title": "1.3.1 HCM NDT SHOP FACILITIES",
+          "page": 17
+        },
+        {
+          "level": 4,
+          "title": "1.3.2 VTE NDT SHOP FACILITIES",
+          "page": 18
+        },
+        {
+          "level": 4,
+          "title": "1.3.3 VJC NDT SHOP ORGANIZATION CHART",
+          "page": 19
+        },
+        {
+          "level": 4,
+          "title": "1.3.4 NDT EQUIPMENT",
+          "page": 19
+        },
+        {
+          "level": 3,
+          "title": "1.4 TOOLS AND EQUIPMENT CONTROL PROCEDURE",
+          "page": 20
+        },
+        {
+          "level": 4,
+          "title": "1.4.1 References",
+          "page": 20
+        },
+        {
+          "level": 4,
+          "title": "1.4.2 Purpose",
+          "page": 20
+        },
+        {
+          "level": 4,
+          "title": "1.4.3 Responsibility",
+          "page": 20
+        },
+        {
+          "level": 4,
+          "title": "1.4.4 Procedure",
+          "page": 20
+        },
+        {
+          "level": 3,
+          "title": "1.5 MAINTENANCE CONTROL OF TOOLS AND EQUIPMENT",
+          "page": 21
+        },
+        {
+          "level": 4,
+          "title": "1.5.1 References",
+          "page": 21
+        },
+        {
+          "level": 4,
+          "title": "1.5.2 Purpose",
+          "page": 21
+        },
+        {
+          "level": 4,
+          "title": "1.5.3 Responsibilty",
+          "page": 21
+        },
+        {
+          "level": 4,
+          "title": "1.5.4 Procedure",
+          "page": 21
+        },
+        {
+          "level": 3,
+          "title": "1.6 MATERIALS/CHEMICAL CONTROL PROCEDURE",
+          "page": 23
+        },
+        {
+          "level": 4,
+          "title": "1.6.1 References",
+          "page": 23
+        },
+        {
+          "level": 4,
+          "title": "1.6.2 Purpose",
+          "page": 23
+        },
+        {
+          "level": 4,
+          "title": "1.6.3 Responsibility",
+          "page": 23
+        },
+        {
+          "level": 4,
+          "title": "1.6.4 Procedure",
+          "page": 23
+        },
+        {
+          "level": 3,
+          "title": "1.7 PRIVILEGES OF NDT STAFF",
+          "page": 24
+        },
+        {
+          "level": 3,
+          "title": "1.8 EQUIVALENT ASSESSMENT OF NDT EQUIPMENT AND MANUFACTURE    STANDARD BLOCK",
+          "page": 26
+        },
+        {
+          "level": 2,
+          "title": "Chapter 2 WRITTEN PRACTICE",
+          "page": 27
+        },
+        {
+          "level": 3,
+          "title": "2.1 SCOPE",
+          "page": 27
+        },
+        {
+          "level": 4,
+          "title": "2.1.1 Purpose",
+          "page": 27
+        },
+        {
+          "level": 4,
+          "title": "2.1.2 Applicability",
+          "page": 27
+        },
+        {
+          "level": 4,
+          "title": "2.1.3 Implementation",
+          "page": 27
+        },
+        {
+          "level": 4,
+          "title": "2.1.4 Common methods",
+          "page": 27
+        },
+        {
+          "level": 4,
+          "title": "2.1.5 Other methods",
+          "page": 28
+        },
+        {
+          "level": 3,
+          "title": "2.2 NORMATIVE REFERENCES",
+          "page": 29
+        },
+        {
+          "level": 4,
+          "title": "2.2.1 Standards",
+          "page": 29
+        },
+        {
+          "level": 4,
+          "title": "2.2.2 Order of Precedence",
+          "page": 29
+        },
+        {
+          "level": 3,
+          "title": "2.3 TERMS AND DEFINITIONS",
+          "page": 30
+        },
+        {
+          "level": 3,
+          "title": "2.4 GENERAL REQUIREMENTS",
+          "page": 38
+        },
+        {
+          "level": 4,
+          "title": "2.4.1 Written Practice",
+          "page": 38
+        },
+        {
+          "level": 5,
+          "title": "2.4.1.1 Additional requirements",
+          "page": 38
+        },
+        {
+          "level": 5,
+          "title": "2.4.1.2 NDT Techniques",
+          "page": 38
+        },
+        {
+          "level": 5,
+          "title": "2.4.1.3 Training Outlines",
+          "page": 39
+        },
+        {
+          "level": 5,
+          "title": "2.4.1.4 Examination Practices",
+          "page": 39
+        },
+        {
+          "level": 5,
+          "title": "2.4.1.5 Administration",
+          "page": 39
+        },
+        {
+          "level": 5,
+          "title": "2.4.1.6 Records",
+          "page": 39
+        },
+        {
+          "level": 4,
+          "title": "2.4.2 Methods",
+          "page": 39
+        },
+        {
+          "level": 4,
+          "title": "2.4.3 Level 1-Limited",
+          "page": 39
+        },
+        {
+          "level": 4,
+          "title": "2.4.4 Responsibility",
+          "page": 39
+        },
+        {
+          "level": 4,
+          "title": "2.4.5 Responsible Level 3",
+          "page": 40
+        },
+        {
+          "level": 4,
+          "title": "2.4.6 Outside Agency",
+          "page": 40
+        },
+        {
+          "level": 3,
+          "title": "2.5 QUALIFICATION AND CERTIFICATION LEVELS",
+          "page": 41
+        },
+        {
+          "level": 4,
+          "title": "2.5.1 Levels of Qualification and Certification",
+          "page": 41
+        },
+        {
+          "level": 5,
+          "title": "2.5.1.1 Level 1",
+          "page": 41
+        },
+        {
+          "level": 5,
+          "title": "2.5.1.2 Level 2",
+          "page": 41
+        },
+        {
+          "level": 5,
+          "title": "2.5.1.3 Level 3",
+          "page": 42
+        },
+        {
+          "level": 5,
+          "title": "2.5.1.4 Responsible Level 3",
+          "page": 42
+        },
+        {
+          "level": 3,
+          "title": "2.6 TRAINING AND EXPERIENCE",
+          "page": 45
+        },
+        {
+          "level": 4,
+          "title": "2.6.1 Training",
+          "page": 45
+        },
+        {
+          "level": 5,
+          "title": "2.6.1.1 Training Outlines",
+          "page": 46
+        },
+        {
+          "level": 5,
+          "title": "2.6.1.2 Previous Training",
+          "page": 46
+        },
+        {
+          "level": 5,
+          "title": "2.6.1.3 Equivalent training",
+          "page": 47
+        },
+        {
+          "level": 5,
+          "title": "2.6.1.4 Health and safety training",
+          "page": 47
+        },
+        {
+          "level": 5,
+          "title": "2.6.1.5 Training facilities",
+          "page": 47
+        },
+        {
+          "level": 4,
+          "title": "2.6.2 Training and Examination Personnel",
+          "page": 47
+        },
+        {
+          "level": 5,
+          "title": "2.6.2.1 Examiners",
+          "page": 47
+        },
+        {
+          "level": 5,
+          "title": "2.6.2.2 Instructors",
+          "page": 48
+        },
+        {
+          "level": 5,
+          "title": "2.6.2.3 Outside Agencies",
+          "page": 48
+        },
+        {
+          "level": 4,
+          "title": "2.6.3 Experience",
+          "page": 48
+        },
+        {
+          "level": 5,
+          "title": "2.6.3.1 Previous experience",
+          "page": 48
+        },
+        {
+          "level": 5,
+          "title": "2.6.3.2 Equivalent experience",
+          "page": 49
+        },
+        {
+          "level": 4,
+          "title": "2.6.4 OTHER NDT METHODS",
+          "page": 51
+        },
+        {
+          "level": 5,
+          "title": "2.6.4.1 General",
+          "page": 51
+        },
+        {
+          "level": 5,
+          "title": "2.6.4.2 Minimum hours",
+          "page": 51
+        },
+        {
+          "level": 5,
+          "title": "2.6.4.3 Levels 1 and 2",
+          "page": 51
+        },
+        {
+          "level": 5,
+          "title": "2.6.4.4 Level 3",
+          "page": 51
+        },
+        {
+          "level": 3,
+          "title": "2.7 EXAMINATIONS",
+          "page": 52
+        },
+        {
+          "level": 4,
+          "title": "2.7.1 Purpose",
+          "page": 52
+        },
+        {
+          "level": 4,
+          "title": "2.7.2 Vision Examination",
+          "page": 52
+        },
+        {
+          "level": 4,
+          "title": "2.7.3 basic examination",
+          "page": 53
+        },
+        {
+          "level": 4,
+          "title": "2.7.4 General Examination",
+          "page": 53
+        },
+        {
+          "level": 4,
+          "title": "2.7.5 Specific",
+          "page": 53
+        },
+        {
+          "level": 4,
+          "title": "2.7.6 Practical Examination",
+          "page": 54
+        },
+        {
+          "level": 5,
+          "title": "2.7.6.1 Level 1",
+          "page": 54
+        },
+        {
+          "level": 5,
+          "title": "2.7.6.2 Level 2",
+          "page": 55
+        },
+        {
+          "level": 5,
+          "title": "2.7.6.3 Level 3",
+          "page": 55
+        },
+        {
+          "level": 4,
+          "title": "2.7.7 Administration of Examination",
+          "page": 55
+        },
+        {
+          "level": 5,
+          "title": "2.7.7.1 Administration by an Outside Agency",
+          "page": 56
+        },
+        {
+          "level": 5,
+          "title": "2.7.7.2 Grading Scoring",
+          "page": 56
+        },
+        {
+          "level": 4,
+          "title": "2.7.8 Re-examination",
+          "page": 56
+        },
+        {
+          "level": 3,
+          "title": "2.8 CERTIFICATION",
+          "page": 58
+        },
+        {
+          "level": 4,
+          "title": "2.8.1 General",
+          "page": 58
+        },
+        {
+          "level": 4,
+          "title": "2.8.2 Records",
+          "page": 58
+        },
+        {
+          "level": 5,
+          "title": "2.8.2.1 Record Availability",
+          "page": 58
+        },
+        {
+          "level": 4,
+          "title": "2.8.3 Loss of Certification",
+          "page": 59
+        },
+        {
+          "level": 5,
+          "title": "2.8.3.1 Expiration",
+          "page": 59
+        },
+        {
+          "level": 5,
+          "title": "2.8.3.2 Suspension",
+          "page": 59
+        },
+        {
+          "level": 5,
+          "title": "2.8.3.3 Revocation",
+          "page": 59
+        },
+        {
+          "level": 4,
+          "title": "2.8.4 Reinstatement of certification",
+          "page": 59
+        },
+        {
+          "level": 4,
+          "title": "2.8.5 Recertification",
+          "page": 59
+        },
+        {
+          "level": 5,
+          "title": "2.8.5.1 Level 1, 2 Personnel",
+          "page": 59
+        },
+        {
+          "level": 5,
+          "title": "2.8.5.2 Recertification for Level 3 Personnel",
+          "page": 60
+        },
+        {
+          "level": 4,
+          "title": "2.8.6 Annual proficiency review",
+          "page": 60
+        },
+        {
+          "level": 5,
+          "title": "2.8.6.1 Scope",
+          "page": 60
+        },
+        {
+          "level": 5,
+          "title": "2.8.6.2 Responsibility",
+          "page": 60
+        },
+        {
+          "level": 5,
+          "title": "2.8.6.3 Annual proficiency review procedure",
+          "page": 60
+        },
+        {
+          "level": 4,
+          "title": "2.8.7 Credit System for Recertification of Level 3 NDT Personnel",
+          "page": 66
+        },
+        {
+          "level": 5,
+          "title": "2.8.7.1 Requirements",
+          "page": 66
+        },
+        {
+          "level": 5,
+          "title": "2.8.7.2 Definitions",
+          "page": 66
+        },
+        {
+          "level": 4,
+          "title": "2.8.8 CREDIT SYSTEM FOR INITIAL QUALIFICATION TO LEVEL 3",
+          "page": 69
+        },
+        {
+          "level": 5,
+          "title": "2.8.8.1 Scope",
+          "page": 69
+        },
+        {
+          "level": 5,
+          "title": "2.8.8.2 Requirements",
+          "page": 69
+        },
+        {
+          "level": 2,
+          "title": "Chapter 3 NDT PROCEDURES",
+          "page": 71
+        },
+        {
+          "level": 3,
+          "title": "3.1 EDDY CURRENT INSPECTION PROCEDURE",
+          "page": 71
+        },
+        {
+          "level": 4,
+          "title": "3.1.1 Scope",
+          "page": 71
+        },
+        {
+          "level": 4,
+          "title": "3.1.2 Referenced Documents",
+          "page": 71
+        },
+        {
+          "level": 4,
+          "title": "3.1.3 Terms & Definitions",
+          "page": 71
+        },
+        {
+          "level": 4,
+          "title": "3.1.4 Safety",
+          "page": 72
+        },
+        {
+          "level": 4,
+          "title": "3.1.5 Personnel",
+          "page": 72
+        },
+        {
+          "level": 4,
+          "title": "3.1.6 Identification and Datum Points",
+          "page": 72
+        },
+        {
+          "level": 4,
+          "title": "3.1.7 Surface Preparation",
+          "page": 72
+        },
+        {
+          "level": 4,
+          "title": "3.1.8 Extent of Inspection",
+          "page": 73
+        },
+        {
+          "level": 4,
+          "title": "3.1.9 Equipment Specification",
+          "page": 73
+        },
+        {
+          "level": 4,
+          "title": "3.1.10 Equipment Calibration",
+          "page": 73
+        },
+        {
+          "level": 4,
+          "title": "3.1.11 Equipment Annual Performance Checks (annual calibration)",
+          "page": 73
+        },
+        {
+          "level": 4,
+          "title": "3.1.12 Equipment Checks",
+          "page": 73
+        },
+        {
+          "level": 4,
+          "title": "3.1.13 Instruction Details",
+          "page": 73
+        },
+        {
+          "level": 4,
+          "title": "3.1.14 Assessment of Test Results",
+          "page": 74
+        },
+        {
+          "level": 4,
+          "title": "3.1.15 Reporting of Test Results",
+          "page": 74
+        },
+        {
+          "level": 4,
+          "title": "3.1.16 Non-Compliance Statement",
+          "page": 75
+        },
+        {
+          "level": 4,
+          "title": "3.1.17 Attachments",
+          "page": 75
+        },
+        {
+          "level": 3,
+          "title": "3.2 MAGNETIC PARTICLE INSPECTION PROCEDURE",
+          "page": 76
+        },
+        {
+          "level": 4,
+          "title": "3.2.1 Scope",
+          "page": 76
+        },
+        {
+          "level": 4,
+          "title": "3.2.2 Referenced Documents",
+          "page": 76
+        },
+        {
+          "level": 4,
+          "title": "3.2.3 Terms & Definitions",
+          "page": 76
+        },
+        {
+          "level": 4,
+          "title": "3.2.4 Significance and Use",
+          "page": 77
+        },
+        {
+          "level": 4,
+          "title": "3.2.5 Classification",
+          "page": 77
+        },
+        {
+          "level": 4,
+          "title": "3.2.6 General Practices",
+          "page": 78
+        },
+        {
+          "level": 4,
+          "title": "3.2.7 Equipment And Materials",
+          "page": 78
+        },
+        {
+          "level": 4,
+          "title": "3.2.8 Process Controls",
+          "page": 79
+        },
+        {
+          "level": 5,
+          "title": "3.2.8.1 Examining The Testing Agent / Suspension",
+          "page": 80
+        },
+        {
+          "level": 5,
+          "title": "3.2.8.2 Inspection Station",
+          "page": 81
+        },
+        {
+          "level": 5,
+          "title": "3.2.8.3 MPI machine",
+          "page": 82
+        },
+        {
+          "level": 5,
+          "title": "3.2.8.4 System Performance Check",
+          "page": 83
+        },
+        {
+          "level": 5,
+          "title": "3.2.8.5 MPI machine operation",
+          "page": 84
+        },
+        {
+          "level": 5,
+          "title": "3.2.8.6 Magnetization (as per ASTM E 1444)",
+          "page": 84
+        },
+        {
+          "level": 4,
+          "title": "3.2.9 Instruction Detail",
+          "page": 87
+        },
+        {
+          "level": 4,
+          "title": "3.2.10 Reporting",
+          "page": 88
+        },
+        {
+          "level": 4,
+          "title": "0.1.1",
+          "page": 89
+        },
+        {
+          "level": 4,
+          "title": "0.1.1",
+          "page": 89
+        },
+        {
+          "level": 4,
+          "title": "0.1.1",
+          "page": 89
+        },
+        {
+          "level": 4,
+          "title": "0.1.1",
+          "page": 89
+        },
+        {
+          "level": 4,
+          "title": "0.1.1",
+          "page": 89
+        },
+        {
+          "level": 4,
+          "title": "3.2.11  Appendices",
+          "page": 89
+        },
+        {
+          "level": 3,
+          "title": "3.3 PENETRANT INSPECTION PROCEDURE",
+          "page": 90
+        },
+        {
+          "level": 4,
+          "title": "3.3.1 Scope",
+          "page": 90
+        },
+        {
+          "level": 4,
+          "title": "3.3.2 Referenced Documents",
+          "page": 90
+        },
+        {
+          "level": 4,
+          "title": "3.3.3 Order of Precedence",
+          "page": 90
+        },
+        {
+          "level": 4,
+          "title": "3.3.4 Terms & Definitions",
+          "page": 90
+        },
+        {
+          "level": 4,
+          "title": "3.3.5 Significance and Use",
+          "page": 91
+        },
+        {
+          "level": 4,
+          "title": "3.3.6 Classification",
+          "page": 92
+        },
+        {
+          "level": 4,
+          "title": "3.3.7 General Practices",
+          "page": 92
+        },
+        {
+          "level": 4,
+          "title": "3.3.8 Surface Preparation",
+          "page": 95
+        },
+        {
+          "level": 4,
+          "title": "3.3.9 Penetrant Application",
+          "page": 95
+        },
+        {
+          "level": 4,
+          "title": "3.3.10 Penetrant Removal",
+          "page": 95
+        },
+        {
+          "level": 4,
+          "title": "3.3.11 Drying",
+          "page": 96
+        },
+        {
+          "level": 4,
+          "title": "3.3.12 Developing",
+          "page": 96
+        },
+        {
+          "level": 4,
+          "title": "3.3.13 Inspection",
+          "page": 97
+        },
+        {
+          "level": 4,
+          "title": "3.3.14 Post-cleaning",
+          "page": 97
+        },
+        {
+          "level": 4,
+          "title": "3.3.15 Quality Control Provisions",
+          "page": 98
+        },
+        {
+          "level": 4,
+          "title": "3.3.16 Marking and Identification",
+          "page": 102
+        },
+        {
+          "level": 4,
+          "title": "3.3.17 INSTRUCTION",
+          "page": 102
+        },
+        {
+          "level": 5,
+          "title": "3.3.17.1 Instruction for Initial Establishment of TAM Panel Reference Standards",
+          "page": 102
+        },
+        {
+          "level": 5,
+          "title": "3.3.17.2 Required Tests and Frequency",
+          "page": 103
+        },
+        {
+          "level": 3,
+          "title": "3.4 ULTRASONIC INSPECTION PROCEDURE",
+          "page": 104
+        },
+        {
+          "level": 4,
+          "title": "3.4.1 Scope",
+          "page": 104
+        },
+        {
+          "level": 4,
+          "title": "3.4.2 Referenced Documents",
+          "page": 104
+        },
+        {
+          "level": 4,
+          "title": "3.4.3 Terms & Definitions",
+          "page": 104
+        },
+        {
+          "level": 4,
+          "title": "3.4.4 Safety",
+          "page": 105
+        },
+        {
+          "level": 4,
+          "title": "3.4.5 Personnel",
+          "page": 105
+        },
+        {
+          "level": 4,
+          "title": "3.4.6 Identification and Datum Points",
+          "page": 105
+        },
+        {
+          "level": 4,
+          "title": "3.4.7 Surface Preparation",
+          "page": 105
+        },
+        {
+          "level": 4,
+          "title": "3.4.8 Extent of Inspection",
+          "page": 105
+        },
+        {
+          "level": 4,
+          "title": "3.4.9 Equipment Specification",
+          "page": 105
+        },
+        {
+          "level": 4,
+          "title": "3.4.10 Equipment Calibration",
+          "page": 106
+        },
+        {
+          "level": 4,
+          "title": "3.4.11 Pre- use Equipment Calibration",
+          "page": 106
+        },
+        {
+          "level": 4,
+          "title": "3.4.12 Equipment Annual Performance Checks (annual calibration)",
+          "page": 106
+        },
+        {
+          "level": 4,
+          "title": "3.4.13 Equipment Checks",
+          "page": 106
+        },
+        {
+          "level": 4,
+          "title": "3.4.14 velocity of material",
+          "page": 106
+        },
+        {
+          "level": 4,
+          "title": "3.4.15 Instruction Details",
+          "page": 106
+        },
+        {
+          "level": 4,
+          "title": "3.4.16 Assessment of Test Results",
+          "page": 107
+        },
+        {
+          "level": 4,
+          "title": "3.4.17 Reporting of Test Results",
+          "page": 108
+        },
+        {
+          "level": 4,
+          "title": "3.4.18 Non-Compliance Statement",
+          "page": 108
+        },
+        {
+          "level": 4,
+          "title": "3.4.19 Attachments",
+          "page": 108
+        },
+        {
+          "level": 2,
+          "title": "APPENDICES",
+          "page": 109
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 1",
+          "page": 109
+        },
+        {
+          "level": 4,
+          "title": "APP 1.1 LIST OF NOMINATED ORGANIZATIONS",
+          "page": 109
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 2",
+          "page": 110
+        },
+        {
+          "level": 4,
+          "title": "APP 2.1 PENETRANT INSPECTION COURSE OUTLINES",
+          "page": 110
+        },
+        {
+          "level": 4,
+          "title": "APP 2.2 MAGNETIC PARTICLE INSPECTION COURSE OUTLINES",
+          "page": 113
+        },
+        {
+          "level": 4,
+          "title": "APP 2.3 EDDY CURRENT INSPECTION  COURSE OUTLINES",
+          "page": 116
+        },
+        {
+          "level": 4,
+          "title": "APP 2.4 ULTRASONIC TESTING COURSE OUTLINES",
+          "page": 119
+        },
+        {
+          "level": 4,
+          "title": "APP 2.5 THERMOGRAPHIC TESTING TRAINING COURSE OUTLINES",
+          "page": 122
+        },
+        {
+          "level": 4,
+          "title": "APP 2.6 ULTRASONIC PHASED ARRAY TESTING TRAINING COURSE OUTLINES",
+          "page": 128
+        },
+        {
+          "level": 4,
+          "title": "APP 2.7 BOND TESTING  TRAINING COURSE OUTLINES",
+          "page": 131
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 3 FOR MAGNETIC PARTICLE INSPECTION PROCEDURE",
+          "page": 133
+        },
+        {
+          "level": 4,
+          "title": "APP 3.1 CONTROL SHEET FOR LIGHTING  (NDT-MT-01)",
+          "page": 133
+        },
+        {
+          "level": 4,
+          "title": "APP 3.2 DEAD WEIGHT CHECK. (INSTRUCTION No.: NDT-MT-02)",
+          "page": 135
+        },
+        {
+          "level": 4,
+          "title": "APP 3.3 CONTROL SHEET FOR SUSPENSION (NDT-MT-03)",
+          "page": 137
+        },
+        {
+          "level": 4,
+          "title": "APP 3.4 CONTROL SHEET FOR SYSTEM PERFORMANCE CHECK (ndt- MT-04)",
+          "page": 138
+        },
+        {
+          "level": 4,
+          "title": "APP 3.5 CONTROL SHEET FOR Coil MAGNETIZATION BASED line (NDT-MT-05)",
+          "page": 139
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 4 FOR PENETRANT INSPECTION PROCEDURE",
+          "page": 140
+        },
+        {
+          "level": 4,
+          "title": "APP 4.1 CONTROL SHEET FOR PENETRANT SENSITIVITY  (NDT-PT-01)",
+          "page": 140
+        },
+        {
+          "level": 4,
+          "title": "APP 1.1",
+          "page": 142
+        },
+        {
+          "level": 4,
+          "title": "APP 1.1",
+          "page": 142
+        },
+        {
+          "level": 4,
+          "title": "APP 1.1",
+          "page": 142
+        },
+        {
+          "level": 4,
+          "title": "APP 1.1",
+          "page": 142
+        },
+        {
+          "level": 4,
+          "title": "APP 1.1",
+          "page": 142
+        },
+        {
+          "level": 4,
+          "title": "APP 1.1",
+          "page": 142
+        },
+        {
+          "level": 4,
+          "title": "APP 4.2 CONTROL SHEET FOR BLACK, VISIBLE LIGHT (NDT-PT-02)",
+          "page": 142
+        },
+        {
+          "level": 4,
+          "title": "APP 1.1",
+          "page": 144
+        },
+        {
+          "level": 4,
+          "title": "APP 4.3 CONTROL SHEET FOR HYDROPHILIC EMULSIFIER CONCENTRATION  (NDT-PT-03)",
+          "page": 144
+        },
+        {
+          "level": 4,
+          "title": "APP 1.1",
+          "page": 145
+        },
+        {
+          "level": 4,
+          "title": "APP 4.4 CONTROL SHEET FOR EXAMINATION AREA AMBIENT LIGHT INTENSITY    (NDT-PT-04)",
+          "page": 145
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 5  LIST OF FORM USE IN THIS DOCUMENT",
+          "page": 146
+        }
+      ],
+      "empty_text_pages": []
+    },
+    {
+      "id": "sop-vjc-amo-sop-008-trainingworkorderissuanceprocedure-iss01rev02-20oct2025",
+      "code": "VJC-AMO-SOP-008",
+      "title": "VJC-AMO-SOP-008 TrainingWorkOrderIssuanceProcedure_Iss01Rev02_20Oct2025",
+      "group": "sop",
+      "group_label": "Standard Operating Procedures - Engineering",
+      "filename": "VJC-AMO-SOP-008 TrainingWorkOrderIssuanceProcedure_Iss01Rev02_20Oct2025.pdf",
+      "path": "./Manuals/SOP/VJC-AMO-SOP-008 TrainingWorkOrderIssuanceProcedure_Iss01Rev02_20Oct2025.pdf",
+      "path_url": "./Manuals/SOP/VJC-AMO-SOP-008%20TrainingWorkOrderIssuanceProcedure_Iss01Rev02_20Oct2025.pdf",
+      "pages": 27,
+      "size_bytes": 1177594,
+      "size_mb": 1.12,
+      "toc": [
+        {
+          "level": 1,
+          "title": "CHECK AND APPROVAL",
+          "page": 1
+        },
+        {
+          "level": 1,
+          "title": "PREFACE",
+          "page": 2
+        },
+        {
+          "level": 1,
+          "title": "LIST OF DISTRIBUTION",
+          "page": 3
+        },
+        {
+          "level": 1,
+          "title": "RECORD OF REVISIONS",
+          "page": 4
+        },
+        {
+          "level": 1,
+          "title": "RECORD OF TEMPORARY REVISIONS",
+          "page": 5
+        },
+        {
+          "level": 1,
+          "title": "REVISION HIGHLIGHTS",
+          "page": 6
+        },
+        {
+          "level": 1,
+          "title": "TABLE OF CONTENTS",
+          "page": 7
+        },
+        {
+          "level": 1,
+          "title": "1. PURPOSE OF USE",
+          "page": 8
+        },
+        {
+          "level": 1,
+          "title": "2. RESPONSIBILITIES",
+          "page": 9
+        },
+        {
+          "level": 1,
+          "title": "3. PROCEDURE",
+          "page": 10
+        },
+        {
+          "level": 1,
+          "title": "4. APPENDICES",
+          "page": 13
+        },
+        {
+          "level": 2,
+          "title": "4.1 APPENDIX: COMPLETION ENTRY GUIDELINE BY MQA",
+          "page": 13
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 4.1.1. INSTRUCTIONS FOR SIGNING WO RELATED WORK WITH TASK CARD ATTACHED",
+          "page": 13
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 4.1.2. INSTRUCTIONS FOR SIGNING WO RELATED WORK WITHOUT ATTACHING TASK CARD",
+          "page": 15
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 4.1.3. INSTRUCTIONS FOR SIGNING WO RELATED WORK ARE ATTACHED TO EO",
+          "page": 16
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 4.1.4. INSTRUCTIONS FOR SIGNING AD-HOC MAINTENANCE WORK, OPEN ITEM IN ETLB",
+          "page": 17
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 4.1.5. INSTRUCTIONS FOR SIGNING REGULAR WORK, NOT OPENED ITEM IN ETLB",
+          "page": 18
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 4.1.6. INSTRUCTIONS FOR SIGNING IN NON-ROUTINE CARD",
+          "page": 19
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 4.1.7. INSTRUCTIONS FOR SIGNING MAINTENANCE WORK RELATED TO DAILY/ WEEKLY CHECK",
+          "page": 20
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 4.1.8. INSTRUCTIONS FOR SIGNING MAINTENANCE WORK RELATED TO PREFLIGHT/ TRANSIT CHECK",
+          "page": 21
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 4.1.9. INSTRUCTIONS FOR SIGNING MEL APPLICATION",
+          "page": 22
+        },
+        {
+          "level": 3,
+          "title": "APPENDIX 4.1.10. LIST OF TASKS WITH RARE FREQUENCY",
+          "page": 23
+        },
+        {
+          "level": 4,
+          "title": "A. TRAINING WORK ORDER LIST FOR CAT A",
+          "page": 23
+        },
+        {
+          "level": 4,
+          "title": "B. TRAINING WORK ORDER LIST FOR CAT B1",
+          "page": 24
+        },
+        {
+          "level": 4,
+          "title": "C. TRAINING WORK ORDER LIST FOR CAT B2",
+          "page": 26
+        }
+      ],
+      "empty_text_pages": []
+    },
+    {
+      "id": "sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026",
+      "code": "VJC-AMO-SOP-009",
+      "title": "VJC-AMO-SOP-009 Base Maintenance SOP_Iss02Rev02_30Apr2026",
+      "group": "sop",
+      "group_label": "Standard Operating Procedures - Engineering",
+      "filename": "VJC-AMO-SOP-009 Base Maintenance SOP_Iss02Rev02_30Apr2026.pdf",
+      "path": "./Manuals/SOP/VJC-AMO-SOP-009 Base Maintenance SOP_Iss02Rev02_30Apr2026.pdf",
+      "path_url": "./Manuals/SOP/VJC-AMO-SOP-009%20Base%20Maintenance%20SOP_Iss02Rev02_30Apr2026.pdf",
+      "pages": 182,
+      "size_bytes": 2222804,
+      "size_mb": 2.12,
+      "toc": [
+        {
+          "level": 1,
+          "title": "CHECK AND APPROVAL",
+          "page": 1
+        },
+        {
+          "level": 1,
+          "title": "AUTHORIZATION PAGE",
+          "page": 2
+        },
+        {
+          "level": 1,
+          "title": "LIST OF DISTRIBUTION",
+          "page": 3
+        },
+        {
+          "level": 1,
+          "title": "RECORD OF REVISIONS",
+          "page": 4
+        },
+        {
+          "level": 1,
+          "title": "RECORD OF TEMPORARY REVISIONS",
+          "page": 5
+        },
+        {
+          "level": 1,
+          "title": "REVISION HIGHLIGHTS",
+          "page": 6
+        },
+        {
+          "level": 1,
+          "title": "TABLE OF CONTENTS",
+          "page": 8
+        },
+        {
+          "level": 1,
+          "title": "1.0 GENERAL INTRODUCTION AND SCOPE",
+          "page": 15
+        },
+        {
+          "level": 1,
+          "title": "2.0 ABBREVIATIONS",
+          "page": 16
+        },
+        {
+          "level": 1,
+          "title": "3.0 BASE MAINTENANCE CHART",
+          "page": 20
+        },
+        {
+          "level": 2,
+          "title": "3.1 RESPONSIBILITY",
+          "page": 21
+        },
+        {
+          "level": 3,
+          "title": "3.1.1 Base Maintenance Manager",
+          "page": 21
+        },
+        {
+          "level": 3,
+          "title": "3.1.2 Deputy Base Maintenance manager",
+          "page": 22
+        },
+        {
+          "level": 3,
+          "title": "3.1.3 Category C Aircraft Maintenance Staff (CAT C Certifying Staff)",
+          "page": 22
+        },
+        {
+          "level": 3,
+          "title": "3.1.4 Check Coordinator",
+          "page": 23
+        },
+        {
+          "level": 3,
+          "title": "3.1.5 Support Staff (B1S/B2S Support StafF)",
+          "page": 24
+        },
+        {
+          "level": 3,
+          "title": "3.1.6 Base Maintenance Production Planner",
+          "page": 25
+        },
+        {
+          "level": 3,
+          "title": "3.1.7 Dock Planner",
+          "page": 25
+        },
+        {
+          "level": 3,
+          "title": "3.1.8 Technical Support",
+          "page": 25
+        },
+        {
+          "level": 3,
+          "title": "3.1.9 Store Inspector",
+          "page": 25
+        },
+        {
+          "level": 3,
+          "title": "3.1.10 Facilities Controller",
+          "page": 27
+        },
+        {
+          "level": 3,
+          "title": "3.1.11 Aircraft Qualified Mechanic (AQM)",
+          "page": 27
+        },
+        {
+          "level": 3,
+          "title": "3.1.12 Structure Qualified Mechanic (SQM) for Metallic, Composite",
+          "page": 27
+        },
+        {
+          "level": 3,
+          "title": "3.1.13 Structure Qualified Mechanic (SQM) for Painting",
+          "page": 27
+        },
+        {
+          "level": 3,
+          "title": "3.1.14 Mechanic (Aircraft)",
+          "page": 28
+        },
+        {
+          "level": 3,
+          "title": "3.1.15 Support Mechanic (Aircraft)",
+          "page": 28
+        },
+        {
+          "level": 3,
+          "title": "3.1.16 Structure Mechanic",
+          "page": 28
+        },
+        {
+          "level": 3,
+          "title": "3.1.17 Cabin Mechanic",
+          "page": 28
+        },
+        {
+          "level": 3,
+          "title": "3.1.18 Store Controller",
+          "page": 28
+        },
+        {
+          "level": 3,
+          "title": "3.1.19 Airworthiness Compliance (AC) Executive",
+          "page": 28
+        },
+        {
+          "level": 3,
+          "title": "3.1.20 Material Planner",
+          "page": 29
+        },
+        {
+          "level": 3,
+          "title": "3.1.21 Documentation Control Staff",
+          "page": 29
+        },
+        {
+          "level": 2,
+          "title": "3.2 QUALIFYING PERSONNEL PROCEDURE",
+          "page": 30
+        },
+        {
+          "level": 3,
+          "title": "3.2.1 Facilities Controller",
+          "page": 30
+        },
+        {
+          "level": 3,
+          "title": "3.2.2 Technical Support",
+          "page": 30
+        },
+        {
+          "level": 3,
+          "title": "3.2.3 Check Coordinator",
+          "page": 30
+        },
+        {
+          "level": 3,
+          "title": "3.2.4 Dock Planner",
+          "page": 30
+        },
+        {
+          "level": 3,
+          "title": "3.2.5 Base Maintenance Production Planner",
+          "page": 31
+        },
+        {
+          "level": 3,
+          "title": "3.2.6 Mechanic (Aircraft)",
+          "page": 31
+        },
+        {
+          "level": 3,
+          "title": "3.2.7 Support Mechanic (Aircraft)",
+          "page": 31
+        },
+        {
+          "level": 3,
+          "title": "3.2.8 Structure Mechanic",
+          "page": 32
+        },
+        {
+          "level": 3,
+          "title": "3.2.9 CABIN Mechanic",
+          "page": 32
+        },
+        {
+          "level": 3,
+          "title": "3.2.10 Store Controller.",
+          "page": 32
+        },
+        {
+          "level": 3,
+          "title": "3.2.11 AIRWORTHINESS COMPLIANCE (AC) EXECUTIVE",
+          "page": 32
+        },
+        {
+          "level": 3,
+          "title": "3.2.12 Material planner",
+          "page": 33
+        },
+        {
+          "level": 3,
+          "title": "3.2.13 DOCUMENTATION CONTROL STAFF",
+          "page": 33
+        },
+        {
+          "level": 3,
+          "title": "3.2.14 Other Staff",
+          "page": 34
+        },
+        {
+          "level": 2,
+          "title": "3.3 GENERAL SAFETY",
+          "page": 35
+        },
+        {
+          "level": 3,
+          "title": "3.3.1 Purpose",
+          "page": 35
+        },
+        {
+          "level": 3,
+          "title": "3.3.2 Scope",
+          "page": 35
+        },
+        {
+          "level": 3,
+          "title": "3.3.3 Responsibility",
+          "page": 35
+        },
+        {
+          "level": 3,
+          "title": "3.3.4 General Safety Operation",
+          "page": 35
+        },
+        {
+          "level": 2,
+          "title": "3.4 A/C ELECTROSTATIC SAFETY",
+          "page": 40
+        },
+        {
+          "level": 3,
+          "title": "3.4.1 Purpose",
+          "page": 40
+        },
+        {
+          "level": 3,
+          "title": "3.4.2 Scope",
+          "page": 40
+        },
+        {
+          "level": 3,
+          "title": "3.4.3 Responsibility",
+          "page": 40
+        },
+        {
+          "level": 3,
+          "title": "3.4.4 Static Electricity Safety General Requirements",
+          "page": 40
+        },
+        {
+          "level": 2,
+          "title": "3.5 ELECTRICITY AND AIR POWER SAFETY",
+          "page": 41
+        },
+        {
+          "level": 3,
+          "title": "3.5.1 Purpose",
+          "page": 41
+        },
+        {
+          "level": 3,
+          "title": "3.5.2 Scope",
+          "page": 41
+        },
+        {
+          "level": 3,
+          "title": "3.5.3 Responsibility",
+          "page": 41
+        },
+        {
+          "level": 3,
+          "title": "3.5.4 Definition",
+          "page": 41
+        },
+        {
+          "level": 3,
+          "title": "3.5.5 Power Equipment",
+          "page": 41
+        },
+        {
+          "level": 3,
+          "title": "3.5.6 Ground Power Units",
+          "page": 41
+        },
+        {
+          "level": 3,
+          "title": "3.5.7 Ground Pneumatic Source",
+          "page": 43
+        },
+        {
+          "level": 3,
+          "title": "3.5.8 Movable Working Stands",
+          "page": 43
+        },
+        {
+          "level": 2,
+          "title": "3.6 FUEL SAFETY",
+          "page": 44
+        },
+        {
+          "level": 3,
+          "title": "3.6.1 Purpose",
+          "page": 44
+        },
+        {
+          "level": 3,
+          "title": "3.6.2 Scope",
+          "page": 44
+        },
+        {
+          "level": 3,
+          "title": "3.6.3 Responsibility",
+          "page": 44
+        },
+        {
+          "level": 3,
+          "title": "3.6.4 The Safety of Fuel Tanks",
+          "page": 44
+        },
+        {
+          "level": 3,
+          "title": "3.6.5 Refuel/ Defuel Safety Procedure",
+          "page": 47
+        },
+        {
+          "level": 3,
+          "title": "3.6.6 Safety For Refuelling/Defueling Aircraft in The Hangar",
+          "page": 49
+        },
+        {
+          "level": 2,
+          "title": "3.7 OXYGEN SYSTEM HANDLING SAFETY",
+          "page": 50
+        },
+        {
+          "level": 3,
+          "title": "3.7.1 Purpose",
+          "page": 50
+        },
+        {
+          "level": 3,
+          "title": "3.7.2 Scope",
+          "page": 50
+        },
+        {
+          "level": 3,
+          "title": "3.7.3 Responsibilities",
+          "page": 50
+        },
+        {
+          "level": 3,
+          "title": "3.7.4 Oxygen System Handling Requirements",
+          "page": 50
+        },
+        {
+          "level": 2,
+          "title": "3.8 HIGH WORKING AREA SAFETY",
+          "page": 52
+        },
+        {
+          "level": 3,
+          "title": "3.8.1 Purpose",
+          "page": 52
+        },
+        {
+          "level": 3,
+          "title": "3.8.2 Scope",
+          "page": 52
+        },
+        {
+          "level": 3,
+          "title": "3.8.3 Responsibilities",
+          "page": 52
+        },
+        {
+          "level": 3,
+          "title": "3.8.4 Procedures",
+          "page": 52
+        },
+        {
+          "level": 2,
+          "title": "3.9 MAINTENANCE CLEANLINESS AND FOD PREVENTION",
+          "page": 54
+        },
+        {
+          "level": 3,
+          "title": "3.9.1 Purpose",
+          "page": 54
+        },
+        {
+          "level": 3,
+          "title": "3.9.2 Scope",
+          "page": 54
+        },
+        {
+          "level": 3,
+          "title": "3.9.3 Responsibilities",
+          "page": 54
+        },
+        {
+          "level": 3,
+          "title": "3.9.4 Procedures",
+          "page": 54
+        },
+        {
+          "level": 2,
+          "title": "3.10 SAFETY FOR AIRCRAFT IN HANGAR",
+          "page": 57
+        },
+        {
+          "level": 3,
+          "title": "3.10.1 Purpose",
+          "page": 57
+        },
+        {
+          "level": 3,
+          "title": "3.10.2 Scope",
+          "page": 57
+        },
+        {
+          "level": 3,
+          "title": "3.10.3 Responsibilities",
+          "page": 57
+        },
+        {
+          "level": 3,
+          "title": "3.10.4 Safety Requirements for A/C Inside Hangar",
+          "page": 57
+        },
+        {
+          "level": 1,
+          "title": "4.0 VJC BASE MAINTENANCE HANGAR FACILITIES",
+          "page": 60
+        },
+        {
+          "level": 2,
+          "title": "4.1 BASE MAINTENANCE PROCESS",
+          "page": 62
+        },
+        {
+          "level": 3,
+          "title": "4.1.1 Working Discipline and Safety Compliance",
+          "page": 62
+        },
+        {
+          "level": 3,
+          "title": "4.1.2 Base Maintenance Process Flowchart",
+          "page": 63
+        },
+        {
+          "level": 3,
+          "title": "4.1.3 Coordination Between VJC and Lao Airlines When Using Lao Airlines’ Hangar",
+          "page": 63
+        },
+        {
+          "level": 3,
+          "title": "4.1.4 Work Pack Preparation and Issuance",
+          "page": 63
+        },
+        {
+          "level": 3,
+          "title": "4.1.5 Work Pack Content",
+          "page": 64
+        },
+        {
+          "level": 3,
+          "title": "4.1.6 Analysis of Work Pack",
+          "page": 66
+        },
+        {
+          "level": 3,
+          "title": "4.1.7 Pre-Input Meeting",
+          "page": 66
+        },
+        {
+          "level": 3,
+          "title": "4.1.8 Preload",
+          "page": 67
+        },
+        {
+          "level": 3,
+          "title": "4.1.9 Hangar and Facilities Preparation",
+          "page": 68
+        },
+        {
+          "level": 3,
+          "title": "4.1.10 Aircraft Induction into Maintenance Check",
+          "page": 69
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.1 Production Planning",
+          "page": 69
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.2 Aircraft Handover",
+          "page": 69
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.3 Maintenance Staff Registration",
+          "page": 70
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.4 Tools and GSE Control",
+          "page": 71
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.5 Parts and Materials Control",
+          "page": 78
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.6 Residual Consumable Material Control",
+          "page": 80
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.7 Aircraft Inspection",
+          "page": 80
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.8 Contract Maintenance Function",
+          "page": 84
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.9 Aircraft Document Completion",
+          "page": 84
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.10 Add or Withdraw Tasks",
+          "page": 85
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.11 Cannibalization",
+          "page": 85
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.12 Reporting",
+          "page": 85
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.13 Close-up",
+          "page": 85
+        },
+        {
+          "level": 4,
+          "title": "4.1.10.14 Final Inspection and Release to Service",
+          "page": 86
+        },
+        {
+          "level": 3,
+          "title": "4.1.11 Intentionally Reserved",
+          "page": 87
+        },
+        {
+          "level": 2,
+          "title": "4.2 FACILITY AND EQUIPMENT MANAGEMENT",
+          "page": 88
+        },
+        {
+          "level": 3,
+          "title": "4.2.1 Purpose",
+          "page": 88
+        },
+        {
+          "level": 3,
+          "title": "4.2.2 Scope",
+          "page": 88
+        },
+        {
+          "level": 3,
+          "title": "4.2.3 Responsibility",
+          "page": 88
+        },
+        {
+          "level": 3,
+          "title": "4.2.4 Procedures",
+          "page": 88
+        },
+        {
+          "level": 2,
+          "title": "4.3 STRUCTURE DEFECT",
+          "page": 91
+        },
+        {
+          "level": 3,
+          "title": "4.3.1 Purpose",
+          "page": 91
+        },
+        {
+          "level": 3,
+          "title": "4.3.2 Scope",
+          "page": 91
+        },
+        {
+          "level": 3,
+          "title": "4.3.3 Responsibility",
+          "page": 91
+        },
+        {
+          "level": 3,
+          "title": "4.3.4 Procedure",
+          "page": 92
+        },
+        {
+          "level": 2,
+          "title": "4.4 SPARE REQUEST PROCEDURE",
+          "page": 100
+        },
+        {
+          "level": 3,
+          "title": "4.4.1  Purpose",
+          "page": 100
+        },
+        {
+          "level": 3,
+          "title": "4.4.2 Scope",
+          "page": 100
+        },
+        {
+          "level": 3,
+          "title": "4.4.3 Responsibility",
+          "page": 100
+        },
+        {
+          "level": 3,
+          "title": "4.4.4 Procedure",
+          "page": 100
+        },
+        {
+          "level": 2,
+          "title": "4.5 AIRCRAFT REPOSITION WITHIN LAO AIRLINES HANGAR FACILITIES",
+          "page": 101
+        },
+        {
+          "level": 3,
+          "title": "4.5.1 Purpose",
+          "page": 101
+        },
+        {
+          "level": 3,
+          "title": "4.5.2 Scope",
+          "page": 101
+        },
+        {
+          "level": 3,
+          "title": "4.5.3 Responsibility",
+          "page": 101
+        },
+        {
+          "level": 3,
+          "title": "4.5.4 Procedure",
+          "page": 103
+        },
+        {
+          "level": 2,
+          "title": "4.6 AIRCRAFT DOCUMENT CONTROL (FOR TEMPORARILY REMOVED AIRCRAFT DOCUMENT FROM THE AIRCRAFT)",
+          "page": 109
+        },
+        {
+          "level": 3,
+          "title": "4.6.1 Purpose",
+          "page": 109
+        },
+        {
+          "level": 3,
+          "title": "4.6.2 Scope",
+          "page": 109
+        },
+        {
+          "level": 3,
+          "title": "4.6.3 Responsibility",
+          "page": 109
+        },
+        {
+          "level": 3,
+          "title": "4.6.4 Procedure",
+          "page": 110
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "1.1",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "4.7 BASE MAINTENANCE MANPOWER ALLOCATION",
+          "page": 112
+        },
+        {
+          "level": 3,
+          "title": "4.7.1 Purpose",
+          "page": 112
+        },
+        {
+          "level": 3,
+          "title": "4.7.2 Scope",
+          "page": 112
+        },
+        {
+          "level": 3,
+          "title": "4.7.3 Responsibility",
+          "page": 112
+        },
+        {
+          "level": 3,
+          "title": "4.7.4 Procedure",
+          "page": 112
+        },
+        {
+          "level": 2,
+          "title": "4.8 ROSTERING",
+          "page": 114
+        },
+        {
+          "level": 3,
+          "title": "4.8.1 Purpose",
+          "page": 114
+        },
+        {
+          "level": 3,
+          "title": "4.8.2 Scope",
+          "page": 114
+        },
+        {
+          "level": 3,
+          "title": "4.8.3 Responsibility",
+          "page": 114
+        },
+        {
+          "level": 3,
+          "title": "4.8.4 Procedure",
+          "page": 114
+        },
+        {
+          "level": 2,
+          "title": "4.9 GROUND SERVICES OF LJATS AND GSE/TOOL OF LAO REQUEST PROCEDURE",
+          "page": 115
+        },
+        {
+          "level": 3,
+          "title": "4.9.1 Purpose",
+          "page": 115
+        },
+        {
+          "level": 3,
+          "title": "4.9.2 Scope",
+          "page": 115
+        },
+        {
+          "level": 3,
+          "title": "4.9.3 Responsibility",
+          "page": 115
+        },
+        {
+          "level": 3,
+          "title": "4.9.4 Procedure",
+          "page": 115
+        },
+        {
+          "level": 2,
+          "title": "4.10 MATERIAL PLANNING",
+          "page": 117
+        },
+        {
+          "level": 3,
+          "title": "4.10.1 Purpose",
+          "page": 117
+        },
+        {
+          "level": 3,
+          "title": "4.10.2 Scope",
+          "page": 117
+        },
+        {
+          "level": 3,
+          "title": "4.10.3 Responsibility",
+          "page": 117
+        },
+        {
+          "level": 3,
+          "title": "4.10.4 Procedure",
+          "page": 117
+        },
+        {
+          "level": 2,
+          "title": "4.11 ENGINE GROUND RUN-UP",
+          "page": 120
+        },
+        {
+          "level": 3,
+          "title": "4.11.1 Purpose",
+          "page": 120
+        },
+        {
+          "level": 3,
+          "title": "4.11.2 Scope",
+          "page": 120
+        },
+        {
+          "level": 3,
+          "title": "4.11.3 Responsibilities",
+          "page": 120
+        },
+        {
+          "level": 3,
+          "title": "4.11.4 PROCEDURES",
+          "page": 121
+        },
+        {
+          "level": 2,
+          "title": "4.12 AIRCRAFT PRESSURIZATION CHECK",
+          "page": 127
+        },
+        {
+          "level": 3,
+          "title": "4.12.1 Purpose",
+          "page": 127
+        },
+        {
+          "level": 3,
+          "title": "4.12.2 Scope",
+          "page": 127
+        },
+        {
+          "level": 3,
+          "title": "4.12.3 Responsibilities",
+          "page": 127
+        },
+        {
+          "level": 3,
+          "title": "4.12.4 PROCEDURES",
+          "page": 128
+        },
+        {
+          "level": 2,
+          "title": "4.13 AIRCRAFT TOWING",
+          "page": 132
+        },
+        {
+          "level": 3,
+          "title": "4.13.1 Purpose",
+          "page": 132
+        },
+        {
+          "level": 3,
+          "title": "4.13.2 Scope",
+          "page": 132
+        },
+        {
+          "level": 3,
+          "title": "4.13.3 Responsibilities",
+          "page": 132
+        },
+        {
+          "level": 3,
+          "title": "4.13.4 PROCEDURES",
+          "page": 134
+        },
+        {
+          "level": 2,
+          "title": "4.14 LIFTING FOR AIRCRAFT MAINTENANCE OPERATIONS",
+          "page": 139
+        },
+        {
+          "level": 3,
+          "title": "4.14.1 Purpose",
+          "page": 139
+        },
+        {
+          "level": 3,
+          "title": "4.14.2 Scope",
+          "page": 139
+        },
+        {
+          "level": 3,
+          "title": "4.14.3 Responsibilities",
+          "page": 139
+        },
+        {
+          "level": 3,
+          "title": "4.14.4 PROCEDURES",
+          "page": 140
+        },
+        {
+          "level": 2,
+          "title": "4.15 DAILY BRIEFING PROCEDURE",
+          "page": 143
+        },
+        {
+          "level": 3,
+          "title": "4.15.1 Purpose",
+          "page": 143
+        },
+        {
+          "level": 3,
+          "title": "4.15.2 Scope",
+          "page": 143
+        },
+        {
+          "level": 3,
+          "title": "4.15.3 Responsibilities",
+          "page": 143
+        },
+        {
+          "level": 3,
+          "title": "4.15.4 PROCEDURES",
+          "page": 143
+        },
+        {
+          "level": 2,
+          "title": "4.16 ENVIRONMENTAL AND WEATHER CONDITION MANAGEMENT DURING BASE MAINTENANCE",
+          "page": 145
+        },
+        {
+          "level": 3,
+          "title": "4.16.1 Purpose",
+          "page": 145
+        },
+        {
+          "level": 3,
+          "title": "4.16.2 Scope",
+          "page": 145
+        },
+        {
+          "level": 3,
+          "title": "4.16.3 Responsibilities",
+          "page": 145
+        },
+        {
+          "level": 3,
+          "title": "4.16.4 PROCEDURES",
+          "page": 145
+        },
+        {
+          "level": 2,
+          "title": "4.17 RISK ASSESSMENT PROCEDURE",
+          "page": 147
+        },
+        {
+          "level": 3,
+          "title": "4.17.1 Purpose",
+          "page": 147
+        },
+        {
+          "level": 3,
+          "title": "4.17.2 Scope",
+          "page": 147
+        },
+        {
+          "level": 3,
+          "title": "4.17.3 Responsibilities",
+          "page": 147
+        },
+        {
+          "level": 3,
+          "title": "4.17.4 PROCEDURES",
+          "page": 147
+        },
+        {
+          "level": 2,
+          "title": "4.18 SELF-EVALUATION PROCEDURE",
+          "page": 149
+        },
+        {
+          "level": 3,
+          "title": "4.18.1 Purpose",
+          "page": 149
+        },
+        {
+          "level": 3,
+          "title": "4.18.2 Scope",
+          "page": 149
+        },
+        {
+          "level": 3,
+          "title": "4.18.3 Responsibilities",
+          "page": 149
+        },
+        {
+          "level": 3,
+          "title": "4.18.4 PROCEDURES",
+          "page": 150
+        },
+        {
+          "level": 2,
+          "title": "4.19 MAN-HOUR PLANNING AND PRODUCTION PLANNING",
+          "page": 153
+        },
+        {
+          "level": 3,
+          "title": "4.19.1 Purpose",
+          "page": 153
+        },
+        {
+          "level": 3,
+          "title": "4.19.2 Scope",
+          "page": 153
+        },
+        {
+          "level": 3,
+          "title": "4.19.3 Responsibilities",
+          "page": 153
+        },
+        {
+          "level": 3,
+          "title": "4.19.4 General Requirements",
+          "page": 153
+        },
+        {
+          "level": 3,
+          "title": "4.19.5 PROCEDURES",
+          "page": 155
+        },
+        {
+          "level": 2,
+          "title": "4.20 PANEL/COMPONENT REMOVAL CONTROL PROCEDURE",
+          "page": 157
+        },
+        {
+          "level": 3,
+          "title": "4.20.1 PURPOSE",
+          "page": 157
+        },
+        {
+          "level": 3,
+          "title": "4.20.2 SCOPE",
+          "page": 157
+        },
+        {
+          "level": 3,
+          "title": "4.20.3 RESPONSIBILITIES.",
+          "page": 157
+        },
+        {
+          "level": 3,
+          "title": "4.20.4 GENERAL REQUIREMENTS",
+          "page": 157
+        },
+        {
+          "level": 3,
+          "title": "4.20.5 PROCEDURE",
+          "page": 160
+        },
+        {
+          "level": 4,
+          "title": "4.20.5.1 Removal and inspection",
+          "page": 160
+        },
+        {
+          "level": 4,
+          "title": "4.20.5.2 Storage and racking.",
+          "page": 162
+        },
+        {
+          "level": 4,
+          "title": "4.20.5.3 Installation/Closing of Component/Panels:",
+          "page": 162
+        },
+        {
+          "level": 2,
+          "title": "4.21 MAINTENANCE DOCUMENT CONTROL",
+          "page": 164
+        },
+        {
+          "level": 3,
+          "title": "4.21.1 PURPOSE",
+          "page": 164
+        },
+        {
+          "level": 3,
+          "title": "4.21.2 SCOPE",
+          "page": 164
+        },
+        {
+          "level": 3,
+          "title": "4.21.3 RESPONSIBILITY",
+          "page": 164
+        },
+        {
+          "level": 3,
+          "title": "4.21.4 PROCEDURE",
+          "page": 165
+        },
+        {
+          "level": 2,
+          "title": "4.22 BASE MAINTENANCE ACTIVITIES FOR CUSTOMERS OTHER THAN VIETJET AIR (NON-VJC) AT THE VTE BASE MAINTENANCE",
+          "page": 167
+        },
+        {
+          "level": 3,
+          "title": "4.22.1 Purpose",
+          "page": 167
+        },
+        {
+          "level": 3,
+          "title": "4.22.2 Scope",
+          "page": 167
+        },
+        {
+          "level": 3,
+          "title": "4.22.3 Responsibilities",
+          "page": 167
+        },
+        {
+          "level": 3,
+          "title": "4.22.4 PROCEDURES",
+          "page": 168
+        },
+        {
+          "level": 1,
+          "title": "5.0 SECURITY, EMERGENCY AND CONTACTS",
+          "page": 172
+        },
+        {
+          "level": 2,
+          "title": "5.1 AIRCRAFT SECURITY",
+          "page": 172
+        },
+        {
+          "level": 3,
+          "title": "5.1.1 Purpose",
+          "page": 172
+        },
+        {
+          "level": 3,
+          "title": "5.1.2 Scope",
+          "page": 172
+        },
+        {
+          "level": 3,
+          "title": "5.1.3 Responsibility",
+          "page": 172
+        },
+        {
+          "level": 3,
+          "title": "5.1.4 Procedure",
+          "page": 172
+        },
+        {
+          "level": 2,
+          "title": "5.2 EMERGENCY RESPONSE PLAN (ERP)",
+          "page": 175
+        },
+        {
+          "level": 3,
+          "title": "5.2.1 Purpose",
+          "page": 175
+        },
+        {
+          "level": 3,
+          "title": "5.2.2 Scope",
+          "page": 175
+        },
+        {
+          "level": 3,
+          "title": "5.2.3 Responsibility",
+          "page": 175
+        },
+        {
+          "level": 3,
+          "title": "5.2.4 Procedure",
+          "page": 175
+        },
+        {
+          "level": 2,
+          "title": "5.3 CONTACT LIST",
+          "page": 178
+        }
+      ],
+      "empty_text_pages": []
+    },
+    {
+      "id": "sop-vjc-amo-sop-010-disciplinary-action-procedure-iss01rev00-20may2025",
+      "code": "VJC-AMO-SOP-010",
+      "title": "VJC-AMO-SOP-010 Disciplinary Action Procedure_Iss01Rev00_20May2025",
+      "group": "sop",
+      "group_label": "Standard Operating Procedures - Engineering",
+      "filename": "VJC-AMO-SOP-010 Disciplinary Action Procedure_Iss01Rev00_20May2025.pdf",
+      "path": "./Manuals/SOP/VJC-AMO-SOP-010 Disciplinary Action Procedure_Iss01Rev00_20May2025.pdf",
+      "path_url": "./Manuals/SOP/VJC-AMO-SOP-010%20Disciplinary%20Action%20Procedure_Iss01Rev00_20May2025.pdf",
+      "pages": 27,
+      "size_bytes": 754667,
+      "size_mb": 0.72,
+      "toc": [
+        {
+          "level": 1,
+          "title": "CHECK AND APPROVAL",
+          "page": 1
+        },
+        {
+          "level": 1,
+          "title": "LIST OF DISTRIBUTION",
+          "page": 2
+        },
+        {
+          "level": 1,
+          "title": "RECORD OF REVISIONS",
+          "page": 3
+        },
+        {
+          "level": 1,
+          "title": "RECORD OF TEMPORARY REVISIONS",
+          "page": 4
+        },
+        {
+          "level": 1,
+          "title": "REVISION HIGHLIGHTS",
+          "page": 5
+        },
+        {
+          "level": 1,
+          "title": "TABLE OF CONTENTS",
+          "page": 6
+        },
+        {
+          "level": 1,
+          "title": "1. PURPOSE",
+          "page": 7
+        },
+        {
+          "level": 1,
+          "title": "2. SCOPE",
+          "page": 8
+        },
+        {
+          "level": 1,
+          "title": "3. REFERENCES",
+          "page": 9
+        },
+        {
+          "level": 1,
+          "title": "4.  RESPONSIBILITIES",
+          "page": 10
+        },
+        {
+          "level": 2,
+          "title": "4.1  MQA DIRECTOR",
+          "page": 10
+        },
+        {
+          "level": 2,
+          "title": "4.2  QC/SnC MANAGER",
+          "page": 10
+        },
+        {
+          "level": 2,
+          "title": "4.3  LnA MANAGER",
+          "page": 10
+        },
+        {
+          "level": 2,
+          "title": "4.4  SAFETY MANAGER",
+          "page": 10
+        },
+        {
+          "level": 2,
+          "title": "4.5  QC/QA",
+          "page": 10
+        },
+        {
+          "level": 2,
+          "title": "4.6  LnA EXECUTIVE",
+          "page": 10
+        },
+        {
+          "level": 1,
+          "title": "5. ABBREVIATIONS",
+          "page": 11
+        },
+        {
+          "level": 1,
+          "title": "6. PROCEDURE",
+          "page": 12
+        },
+        {
+          "level": 2,
+          "title": "6.1 EVALUATION AND DISCIPLINARY ACTIONS RELATED TO MAINTENANCE ERRORS OR PROCEDURAL VIOLATIONS IN MAINTENANCE",
+          "page": 12
+        },
+        {
+          "level": 3,
+          "title": "6.1.1 MEDA PRINCIPLES IN ERROR / VIOLATION EVALUATION",
+          "page": 12
+        },
+        {
+          "level": 3,
+          "title": "6.1.2 DEFINITION OF ERRORS, VIOLATIONS AND SAFETY CREDIT",
+          "page": 13
+        },
+        {
+          "level": 3,
+          "title": "6.1.3 SEVERITY ASSESSMENT OF ERRORS/ VIOLATIONS PROCEDURE",
+          "page": 14
+        },
+        {
+          "level": 2,
+          "title": "6.2 DISCIPLINARY GUIDELINES",
+          "page": 18
+        },
+        {
+          "level": 3,
+          "title": "6.2.1 ERROR",
+          "page": 18
+        },
+        {
+          "level": 3,
+          "title": "6.2.2 VIOLATION",
+          "page": 18
+        },
+        {
+          "level": 2,
+          "title": "6.3  APPENDIXES",
+          "page": 20
+        },
+        {
+          "level": 3,
+          "title": "6.3.1  APPENDIX 1: CONSEQUENCE CLASSIFICATION",
+          "page": 20
+        },
+        {
+          "level": 3,
+          "title": "6.3.2 APPENDIX 2: VIOLATION CLASSIFICATION",
+          "page": 21
+        },
+        {
+          "level": 2,
+          "title": "6.4  REQUEST WARNING LETTER",
+          "page": 24
+        },
+        {
+          "level": 3,
+          "title": "6.4.1  USING BASE.VN TO REQUEST WARNING LETTER",
+          "page": 24
+        },
+        {
+          "level": 3,
+          "title": "6.4.2 REQUEST WARNING LETTER PROCESS",
+          "page": 24
+        },
+        {
+          "level": 2,
+          "title": "6.5 REQUEST SUSPENSION LETTER",
+          "page": 25
+        },
+        {
+          "level": 3,
+          "title": "6.5.1 SAFETY CREDIT UTILIZATION",
+          "page": 25
+        },
+        {
+          "level": 3,
+          "title": "6.5.2 USING BASE.VN TO REQUEST SUSPENSION LETTER",
+          "page": 25
+        },
+        {
+          "level": 3,
+          "title": "6.5.3 REQUEST SUSPENSION LETTER PROCESS",
+          "page": 26
+        },
+        {
+          "level": 2,
+          "title": "6.6  FOLLOW-UP AND COMPLETION OF PROCESS",
+          "page": 27
+        }
+      ],
+      "empty_text_pages": []
+    },
+    {
       "id": "sop-vjc-amo-sop-001-line-maintenance-sop-iss01rev05-28jul2026",
       "code": "VJC-AMO-SOP-001",
       "title": "VJC-AMO-SOP-001 Line Maintenance SOP_Iss01Rev05_28Jul2026",
@@ -46296,2895 +49185,6 @@
           "level": 4,
           "title": "4.1.8  Technical Assistance APN 869",
           "page": 101
-        }
-      ],
-      "empty_text_pages": []
-    },
-    {
-      "id": "sop-vjc-amo-sop-006-ndt-sop-iss03rev03-11may2026",
-      "code": "VJC-AMO-SOP-006",
-      "title": "VJC-AMO-SOP-006 NDT SOP_Iss03Rev03_11May2026",
-      "group": "sop",
-      "group_label": "Standard Operating Procedures - Engineering",
-      "filename": "VJC-AMO-SOP-006 NDT SOP_Iss03Rev03_11May2026.pdf",
-      "path": "./Manuals/SOP/VJC-AMO-SOP-006 NDT SOP_Iss03Rev03_11May2026.pdf",
-      "path_url": "./Manuals/SOP/VJC-AMO-SOP-006%20NDT%20SOP_Iss03Rev03_11May2026.pdf",
-      "pages": 146,
-      "size_bytes": 2927963,
-      "size_mb": 2.79,
-      "toc": [
-        {
-          "level": 1,
-          "title": "CHECK AND APPROVAL",
-          "page": 1
-        },
-        {
-          "level": 1,
-          "title": "AUTHORIZATION PAGE",
-          "page": 2
-        },
-        {
-          "level": 1,
-          "title": "LIST OF DISTRIBUTION",
-          "page": 3
-        },
-        {
-          "level": 1,
-          "title": "RECORD OF REVISIONS",
-          "page": 4
-        },
-        {
-          "level": 1,
-          "title": "RECORD OF TEMPORARY REVISIONS",
-          "page": 5
-        },
-        {
-          "level": 1,
-          "title": "REVISION HIGHLIGHTS",
-          "page": 6
-        },
-        {
-          "level": 1,
-          "title": "TABLE OF CONTENTS",
-          "page": 9
-        },
-        {
-          "level": 2,
-          "title": "Chapter 0 GENERAL",
-          "page": 11
-        },
-        {
-          "level": 3,
-          "title": "0.1 INTRODUCTION",
-          "page": 11
-        },
-        {
-          "level": 3,
-          "title": "0.2 REVISION PROCEDURE",
-          "page": 12
-        },
-        {
-          "level": 3,
-          "title": "0.3 ABBREVIATIONS",
-          "page": 14
-        },
-        {
-          "level": 2,
-          "title": "Chapter 1 MANAGEMENT, FACILITIES & PERSONNEL QUALIFICATION",
-          "page": 15
-        },
-        {
-          "level": 3,
-          "title": "1.1 GENERAL",
-          "page": 15
-        },
-        {
-          "level": 3,
-          "title": "1.2 APPLICABLE NDT METHODS AND TECHNIQUES",
-          "page": 16
-        },
-        {
-          "level": 3,
-          "title": "1.3 NDT FACILITIES",
-          "page": 17
-        },
-        {
-          "level": 4,
-          "title": "1.3.1 HCM NDT SHOP FACILITIES",
-          "page": 17
-        },
-        {
-          "level": 4,
-          "title": "1.3.2 VTE NDT SHOP FACILITIES",
-          "page": 18
-        },
-        {
-          "level": 4,
-          "title": "1.3.3 VJC NDT SHOP ORGANIZATION CHART",
-          "page": 19
-        },
-        {
-          "level": 4,
-          "title": "1.3.4 NDT EQUIPMENT",
-          "page": 19
-        },
-        {
-          "level": 3,
-          "title": "1.4 TOOLS AND EQUIPMENT CONTROL PROCEDURE",
-          "page": 20
-        },
-        {
-          "level": 4,
-          "title": "1.4.1 References",
-          "page": 20
-        },
-        {
-          "level": 4,
-          "title": "1.4.2 Purpose",
-          "page": 20
-        },
-        {
-          "level": 4,
-          "title": "1.4.3 Responsibility",
-          "page": 20
-        },
-        {
-          "level": 4,
-          "title": "1.4.4 Procedure",
-          "page": 20
-        },
-        {
-          "level": 3,
-          "title": "1.5 MAINTENANCE CONTROL OF TOOLS AND EQUIPMENT",
-          "page": 21
-        },
-        {
-          "level": 4,
-          "title": "1.5.1 References",
-          "page": 21
-        },
-        {
-          "level": 4,
-          "title": "1.5.2 Purpose",
-          "page": 21
-        },
-        {
-          "level": 4,
-          "title": "1.5.3 Responsibilty",
-          "page": 21
-        },
-        {
-          "level": 4,
-          "title": "1.5.4 Procedure",
-          "page": 21
-        },
-        {
-          "level": 3,
-          "title": "1.6 MATERIALS/CHEMICAL CONTROL PROCEDURE",
-          "page": 23
-        },
-        {
-          "level": 4,
-          "title": "1.6.1 References",
-          "page": 23
-        },
-        {
-          "level": 4,
-          "title": "1.6.2 Purpose",
-          "page": 23
-        },
-        {
-          "level": 4,
-          "title": "1.6.3 Responsibility",
-          "page": 23
-        },
-        {
-          "level": 4,
-          "title": "1.6.4 Procedure",
-          "page": 23
-        },
-        {
-          "level": 3,
-          "title": "1.7 PRIVILEGES OF NDT STAFF",
-          "page": 24
-        },
-        {
-          "level": 3,
-          "title": "1.8 EQUIVALENT ASSESSMENT OF NDT EQUIPMENT AND MANUFACTURE    STANDARD BLOCK",
-          "page": 26
-        },
-        {
-          "level": 2,
-          "title": "Chapter 2 WRITTEN PRACTICE",
-          "page": 27
-        },
-        {
-          "level": 3,
-          "title": "2.1 SCOPE",
-          "page": 27
-        },
-        {
-          "level": 4,
-          "title": "2.1.1 Purpose",
-          "page": 27
-        },
-        {
-          "level": 4,
-          "title": "2.1.2 Applicability",
-          "page": 27
-        },
-        {
-          "level": 4,
-          "title": "2.1.3 Implementation",
-          "page": 27
-        },
-        {
-          "level": 4,
-          "title": "2.1.4 Common methods",
-          "page": 27
-        },
-        {
-          "level": 4,
-          "title": "2.1.5 Other methods",
-          "page": 28
-        },
-        {
-          "level": 3,
-          "title": "2.2 NORMATIVE REFERENCES",
-          "page": 29
-        },
-        {
-          "level": 4,
-          "title": "2.2.1 Standards",
-          "page": 29
-        },
-        {
-          "level": 4,
-          "title": "2.2.2 Order of Precedence",
-          "page": 29
-        },
-        {
-          "level": 3,
-          "title": "2.3 TERMS AND DEFINITIONS",
-          "page": 30
-        },
-        {
-          "level": 3,
-          "title": "2.4 GENERAL REQUIREMENTS",
-          "page": 38
-        },
-        {
-          "level": 4,
-          "title": "2.4.1 Written Practice",
-          "page": 38
-        },
-        {
-          "level": 5,
-          "title": "2.4.1.1 Additional requirements",
-          "page": 38
-        },
-        {
-          "level": 5,
-          "title": "2.4.1.2 NDT Techniques",
-          "page": 38
-        },
-        {
-          "level": 5,
-          "title": "2.4.1.3 Training Outlines",
-          "page": 39
-        },
-        {
-          "level": 5,
-          "title": "2.4.1.4 Examination Practices",
-          "page": 39
-        },
-        {
-          "level": 5,
-          "title": "2.4.1.5 Administration",
-          "page": 39
-        },
-        {
-          "level": 5,
-          "title": "2.4.1.6 Records",
-          "page": 39
-        },
-        {
-          "level": 4,
-          "title": "2.4.2 Methods",
-          "page": 39
-        },
-        {
-          "level": 4,
-          "title": "2.4.3 Level 1-Limited",
-          "page": 39
-        },
-        {
-          "level": 4,
-          "title": "2.4.4 Responsibility",
-          "page": 39
-        },
-        {
-          "level": 4,
-          "title": "2.4.5 Responsible Level 3",
-          "page": 40
-        },
-        {
-          "level": 4,
-          "title": "2.4.6 Outside Agency",
-          "page": 40
-        },
-        {
-          "level": 3,
-          "title": "2.5 QUALIFICATION AND CERTIFICATION LEVELS",
-          "page": 41
-        },
-        {
-          "level": 4,
-          "title": "2.5.1 Levels of Qualification and Certification",
-          "page": 41
-        },
-        {
-          "level": 5,
-          "title": "2.5.1.1 Level 1",
-          "page": 41
-        },
-        {
-          "level": 5,
-          "title": "2.5.1.2 Level 2",
-          "page": 41
-        },
-        {
-          "level": 5,
-          "title": "2.5.1.3 Level 3",
-          "page": 42
-        },
-        {
-          "level": 5,
-          "title": "2.5.1.4 Responsible Level 3",
-          "page": 42
-        },
-        {
-          "level": 3,
-          "title": "2.6 TRAINING AND EXPERIENCE",
-          "page": 45
-        },
-        {
-          "level": 4,
-          "title": "2.6.1 Training",
-          "page": 45
-        },
-        {
-          "level": 5,
-          "title": "2.6.1.1 Training Outlines",
-          "page": 46
-        },
-        {
-          "level": 5,
-          "title": "2.6.1.2 Previous Training",
-          "page": 46
-        },
-        {
-          "level": 5,
-          "title": "2.6.1.3 Equivalent training",
-          "page": 47
-        },
-        {
-          "level": 5,
-          "title": "2.6.1.4 Health and safety training",
-          "page": 47
-        },
-        {
-          "level": 5,
-          "title": "2.6.1.5 Training facilities",
-          "page": 47
-        },
-        {
-          "level": 4,
-          "title": "2.6.2 Training and Examination Personnel",
-          "page": 47
-        },
-        {
-          "level": 5,
-          "title": "2.6.2.1 Examiners",
-          "page": 47
-        },
-        {
-          "level": 5,
-          "title": "2.6.2.2 Instructors",
-          "page": 48
-        },
-        {
-          "level": 5,
-          "title": "2.6.2.3 Outside Agencies",
-          "page": 48
-        },
-        {
-          "level": 4,
-          "title": "2.6.3 Experience",
-          "page": 48
-        },
-        {
-          "level": 5,
-          "title": "2.6.3.1 Previous experience",
-          "page": 48
-        },
-        {
-          "level": 5,
-          "title": "2.6.3.2 Equivalent experience",
-          "page": 49
-        },
-        {
-          "level": 4,
-          "title": "2.6.4 OTHER NDT METHODS",
-          "page": 51
-        },
-        {
-          "level": 5,
-          "title": "2.6.4.1 General",
-          "page": 51
-        },
-        {
-          "level": 5,
-          "title": "2.6.4.2 Minimum hours",
-          "page": 51
-        },
-        {
-          "level": 5,
-          "title": "2.6.4.3 Levels 1 and 2",
-          "page": 51
-        },
-        {
-          "level": 5,
-          "title": "2.6.4.4 Level 3",
-          "page": 51
-        },
-        {
-          "level": 3,
-          "title": "2.7 EXAMINATIONS",
-          "page": 52
-        },
-        {
-          "level": 4,
-          "title": "2.7.1 Purpose",
-          "page": 52
-        },
-        {
-          "level": 4,
-          "title": "2.7.2 Vision Examination",
-          "page": 52
-        },
-        {
-          "level": 4,
-          "title": "2.7.3 basic examination",
-          "page": 53
-        },
-        {
-          "level": 4,
-          "title": "2.7.4 General Examination",
-          "page": 53
-        },
-        {
-          "level": 4,
-          "title": "2.7.5 Specific",
-          "page": 53
-        },
-        {
-          "level": 4,
-          "title": "2.7.6 Practical Examination",
-          "page": 54
-        },
-        {
-          "level": 5,
-          "title": "2.7.6.1 Level 1",
-          "page": 54
-        },
-        {
-          "level": 5,
-          "title": "2.7.6.2 Level 2",
-          "page": 55
-        },
-        {
-          "level": 5,
-          "title": "2.7.6.3 Level 3",
-          "page": 55
-        },
-        {
-          "level": 4,
-          "title": "2.7.7 Administration of Examination",
-          "page": 55
-        },
-        {
-          "level": 5,
-          "title": "2.7.7.1 Administration by an Outside Agency",
-          "page": 56
-        },
-        {
-          "level": 5,
-          "title": "2.7.7.2 Grading Scoring",
-          "page": 56
-        },
-        {
-          "level": 4,
-          "title": "2.7.8 Re-examination",
-          "page": 56
-        },
-        {
-          "level": 3,
-          "title": "2.8 CERTIFICATION",
-          "page": 58
-        },
-        {
-          "level": 4,
-          "title": "2.8.1 General",
-          "page": 58
-        },
-        {
-          "level": 4,
-          "title": "2.8.2 Records",
-          "page": 58
-        },
-        {
-          "level": 5,
-          "title": "2.8.2.1 Record Availability",
-          "page": 58
-        },
-        {
-          "level": 4,
-          "title": "2.8.3 Loss of Certification",
-          "page": 59
-        },
-        {
-          "level": 5,
-          "title": "2.8.3.1 Expiration",
-          "page": 59
-        },
-        {
-          "level": 5,
-          "title": "2.8.3.2 Suspension",
-          "page": 59
-        },
-        {
-          "level": 5,
-          "title": "2.8.3.3 Revocation",
-          "page": 59
-        },
-        {
-          "level": 4,
-          "title": "2.8.4 Reinstatement of certification",
-          "page": 59
-        },
-        {
-          "level": 4,
-          "title": "2.8.5 Recertification",
-          "page": 59
-        },
-        {
-          "level": 5,
-          "title": "2.8.5.1 Level 1, 2 Personnel",
-          "page": 59
-        },
-        {
-          "level": 5,
-          "title": "2.8.5.2 Recertification for Level 3 Personnel",
-          "page": 60
-        },
-        {
-          "level": 4,
-          "title": "2.8.6 Annual proficiency review",
-          "page": 60
-        },
-        {
-          "level": 5,
-          "title": "2.8.6.1 Scope",
-          "page": 60
-        },
-        {
-          "level": 5,
-          "title": "2.8.6.2 Responsibility",
-          "page": 60
-        },
-        {
-          "level": 5,
-          "title": "2.8.6.3 Annual proficiency review procedure",
-          "page": 60
-        },
-        {
-          "level": 4,
-          "title": "2.8.7 Credit System for Recertification of Level 3 NDT Personnel",
-          "page": 66
-        },
-        {
-          "level": 5,
-          "title": "2.8.7.1 Requirements",
-          "page": 66
-        },
-        {
-          "level": 5,
-          "title": "2.8.7.2 Definitions",
-          "page": 66
-        },
-        {
-          "level": 4,
-          "title": "2.8.8 CREDIT SYSTEM FOR INITIAL QUALIFICATION TO LEVEL 3",
-          "page": 69
-        },
-        {
-          "level": 5,
-          "title": "2.8.8.1 Scope",
-          "page": 69
-        },
-        {
-          "level": 5,
-          "title": "2.8.8.2 Requirements",
-          "page": 69
-        },
-        {
-          "level": 2,
-          "title": "Chapter 3 NDT PROCEDURES",
-          "page": 71
-        },
-        {
-          "level": 3,
-          "title": "3.1 EDDY CURRENT INSPECTION PROCEDURE",
-          "page": 71
-        },
-        {
-          "level": 4,
-          "title": "3.1.1 Scope",
-          "page": 71
-        },
-        {
-          "level": 4,
-          "title": "3.1.2 Referenced Documents",
-          "page": 71
-        },
-        {
-          "level": 4,
-          "title": "3.1.3 Terms & Definitions",
-          "page": 71
-        },
-        {
-          "level": 4,
-          "title": "3.1.4 Safety",
-          "page": 72
-        },
-        {
-          "level": 4,
-          "title": "3.1.5 Personnel",
-          "page": 72
-        },
-        {
-          "level": 4,
-          "title": "3.1.6 Identification and Datum Points",
-          "page": 72
-        },
-        {
-          "level": 4,
-          "title": "3.1.7 Surface Preparation",
-          "page": 72
-        },
-        {
-          "level": 4,
-          "title": "3.1.8 Extent of Inspection",
-          "page": 73
-        },
-        {
-          "level": 4,
-          "title": "3.1.9 Equipment Specification",
-          "page": 73
-        },
-        {
-          "level": 4,
-          "title": "3.1.10 Equipment Calibration",
-          "page": 73
-        },
-        {
-          "level": 4,
-          "title": "3.1.11 Equipment Annual Performance Checks (annual calibration)",
-          "page": 73
-        },
-        {
-          "level": 4,
-          "title": "3.1.12 Equipment Checks",
-          "page": 73
-        },
-        {
-          "level": 4,
-          "title": "3.1.13 Instruction Details",
-          "page": 73
-        },
-        {
-          "level": 4,
-          "title": "3.1.14 Assessment of Test Results",
-          "page": 74
-        },
-        {
-          "level": 4,
-          "title": "3.1.15 Reporting of Test Results",
-          "page": 74
-        },
-        {
-          "level": 4,
-          "title": "3.1.16 Non-Compliance Statement",
-          "page": 75
-        },
-        {
-          "level": 4,
-          "title": "3.1.17 Attachments",
-          "page": 75
-        },
-        {
-          "level": 3,
-          "title": "3.2 MAGNETIC PARTICLE INSPECTION PROCEDURE",
-          "page": 76
-        },
-        {
-          "level": 4,
-          "title": "3.2.1 Scope",
-          "page": 76
-        },
-        {
-          "level": 4,
-          "title": "3.2.2 Referenced Documents",
-          "page": 76
-        },
-        {
-          "level": 4,
-          "title": "3.2.3 Terms & Definitions",
-          "page": 76
-        },
-        {
-          "level": 4,
-          "title": "3.2.4 Significance and Use",
-          "page": 77
-        },
-        {
-          "level": 4,
-          "title": "3.2.5 Classification",
-          "page": 77
-        },
-        {
-          "level": 4,
-          "title": "3.2.6 General Practices",
-          "page": 78
-        },
-        {
-          "level": 4,
-          "title": "3.2.7 Equipment And Materials",
-          "page": 78
-        },
-        {
-          "level": 4,
-          "title": "3.2.8 Process Controls",
-          "page": 79
-        },
-        {
-          "level": 5,
-          "title": "3.2.8.1 Examining The Testing Agent / Suspension",
-          "page": 80
-        },
-        {
-          "level": 5,
-          "title": "3.2.8.2 Inspection Station",
-          "page": 81
-        },
-        {
-          "level": 5,
-          "title": "3.2.8.3 MPI machine",
-          "page": 82
-        },
-        {
-          "level": 5,
-          "title": "3.2.8.4 System Performance Check",
-          "page": 83
-        },
-        {
-          "level": 5,
-          "title": "3.2.8.5 MPI machine operation",
-          "page": 84
-        },
-        {
-          "level": 5,
-          "title": "3.2.8.6 Magnetization (as per ASTM E 1444)",
-          "page": 84
-        },
-        {
-          "level": 4,
-          "title": "3.2.9 Instruction Detail",
-          "page": 87
-        },
-        {
-          "level": 4,
-          "title": "3.2.10 Reporting",
-          "page": 88
-        },
-        {
-          "level": 4,
-          "title": "0.1.1",
-          "page": 89
-        },
-        {
-          "level": 4,
-          "title": "0.1.1",
-          "page": 89
-        },
-        {
-          "level": 4,
-          "title": "0.1.1",
-          "page": 89
-        },
-        {
-          "level": 4,
-          "title": "0.1.1",
-          "page": 89
-        },
-        {
-          "level": 4,
-          "title": "0.1.1",
-          "page": 89
-        },
-        {
-          "level": 4,
-          "title": "3.2.11  Appendices",
-          "page": 89
-        },
-        {
-          "level": 3,
-          "title": "3.3 PENETRANT INSPECTION PROCEDURE",
-          "page": 90
-        },
-        {
-          "level": 4,
-          "title": "3.3.1 Scope",
-          "page": 90
-        },
-        {
-          "level": 4,
-          "title": "3.3.2 Referenced Documents",
-          "page": 90
-        },
-        {
-          "level": 4,
-          "title": "3.3.3 Order of Precedence",
-          "page": 90
-        },
-        {
-          "level": 4,
-          "title": "3.3.4 Terms & Definitions",
-          "page": 90
-        },
-        {
-          "level": 4,
-          "title": "3.3.5 Significance and Use",
-          "page": 91
-        },
-        {
-          "level": 4,
-          "title": "3.3.6 Classification",
-          "page": 92
-        },
-        {
-          "level": 4,
-          "title": "3.3.7 General Practices",
-          "page": 92
-        },
-        {
-          "level": 4,
-          "title": "3.3.8 Surface Preparation",
-          "page": 95
-        },
-        {
-          "level": 4,
-          "title": "3.3.9 Penetrant Application",
-          "page": 95
-        },
-        {
-          "level": 4,
-          "title": "3.3.10 Penetrant Removal",
-          "page": 95
-        },
-        {
-          "level": 4,
-          "title": "3.3.11 Drying",
-          "page": 96
-        },
-        {
-          "level": 4,
-          "title": "3.3.12 Developing",
-          "page": 96
-        },
-        {
-          "level": 4,
-          "title": "3.3.13 Inspection",
-          "page": 97
-        },
-        {
-          "level": 4,
-          "title": "3.3.14 Post-cleaning",
-          "page": 97
-        },
-        {
-          "level": 4,
-          "title": "3.3.15 Quality Control Provisions",
-          "page": 98
-        },
-        {
-          "level": 4,
-          "title": "3.3.16 Marking and Identification",
-          "page": 102
-        },
-        {
-          "level": 4,
-          "title": "3.3.17 INSTRUCTION",
-          "page": 102
-        },
-        {
-          "level": 5,
-          "title": "3.3.17.1 Instruction for Initial Establishment of TAM Panel Reference Standards",
-          "page": 102
-        },
-        {
-          "level": 5,
-          "title": "3.3.17.2 Required Tests and Frequency",
-          "page": 103
-        },
-        {
-          "level": 3,
-          "title": "3.4 ULTRASONIC INSPECTION PROCEDURE",
-          "page": 104
-        },
-        {
-          "level": 4,
-          "title": "3.4.1 Scope",
-          "page": 104
-        },
-        {
-          "level": 4,
-          "title": "3.4.2 Referenced Documents",
-          "page": 104
-        },
-        {
-          "level": 4,
-          "title": "3.4.3 Terms & Definitions",
-          "page": 104
-        },
-        {
-          "level": 4,
-          "title": "3.4.4 Safety",
-          "page": 105
-        },
-        {
-          "level": 4,
-          "title": "3.4.5 Personnel",
-          "page": 105
-        },
-        {
-          "level": 4,
-          "title": "3.4.6 Identification and Datum Points",
-          "page": 105
-        },
-        {
-          "level": 4,
-          "title": "3.4.7 Surface Preparation",
-          "page": 105
-        },
-        {
-          "level": 4,
-          "title": "3.4.8 Extent of Inspection",
-          "page": 105
-        },
-        {
-          "level": 4,
-          "title": "3.4.9 Equipment Specification",
-          "page": 105
-        },
-        {
-          "level": 4,
-          "title": "3.4.10 Equipment Calibration",
-          "page": 106
-        },
-        {
-          "level": 4,
-          "title": "3.4.11 Pre- use Equipment Calibration",
-          "page": 106
-        },
-        {
-          "level": 4,
-          "title": "3.4.12 Equipment Annual Performance Checks (annual calibration)",
-          "page": 106
-        },
-        {
-          "level": 4,
-          "title": "3.4.13 Equipment Checks",
-          "page": 106
-        },
-        {
-          "level": 4,
-          "title": "3.4.14 velocity of material",
-          "page": 106
-        },
-        {
-          "level": 4,
-          "title": "3.4.15 Instruction Details",
-          "page": 106
-        },
-        {
-          "level": 4,
-          "title": "3.4.16 Assessment of Test Results",
-          "page": 107
-        },
-        {
-          "level": 4,
-          "title": "3.4.17 Reporting of Test Results",
-          "page": 108
-        },
-        {
-          "level": 4,
-          "title": "3.4.18 Non-Compliance Statement",
-          "page": 108
-        },
-        {
-          "level": 4,
-          "title": "3.4.19 Attachments",
-          "page": 108
-        },
-        {
-          "level": 2,
-          "title": "APPENDICES",
-          "page": 109
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 1",
-          "page": 109
-        },
-        {
-          "level": 4,
-          "title": "APP 1.1 LIST OF NOMINATED ORGANIZATIONS",
-          "page": 109
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 2",
-          "page": 110
-        },
-        {
-          "level": 4,
-          "title": "APP 2.1 PENETRANT INSPECTION COURSE OUTLINES",
-          "page": 110
-        },
-        {
-          "level": 4,
-          "title": "APP 2.2 MAGNETIC PARTICLE INSPECTION COURSE OUTLINES",
-          "page": 113
-        },
-        {
-          "level": 4,
-          "title": "APP 2.3 EDDY CURRENT INSPECTION  COURSE OUTLINES",
-          "page": 116
-        },
-        {
-          "level": 4,
-          "title": "APP 2.4 ULTRASONIC TESTING COURSE OUTLINES",
-          "page": 119
-        },
-        {
-          "level": 4,
-          "title": "APP 2.5 THERMOGRAPHIC TESTING TRAINING COURSE OUTLINES",
-          "page": 122
-        },
-        {
-          "level": 4,
-          "title": "APP 2.6 ULTRASONIC PHASED ARRAY TESTING TRAINING COURSE OUTLINES",
-          "page": 128
-        },
-        {
-          "level": 4,
-          "title": "APP 2.7 BOND TESTING  TRAINING COURSE OUTLINES",
-          "page": 131
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 3 FOR MAGNETIC PARTICLE INSPECTION PROCEDURE",
-          "page": 133
-        },
-        {
-          "level": 4,
-          "title": "APP 3.1 CONTROL SHEET FOR LIGHTING  (NDT-MT-01)",
-          "page": 133
-        },
-        {
-          "level": 4,
-          "title": "APP 3.2 DEAD WEIGHT CHECK. (INSTRUCTION No.: NDT-MT-02)",
-          "page": 135
-        },
-        {
-          "level": 4,
-          "title": "APP 3.3 CONTROL SHEET FOR SUSPENSION (NDT-MT-03)",
-          "page": 137
-        },
-        {
-          "level": 4,
-          "title": "APP 3.4 CONTROL SHEET FOR SYSTEM PERFORMANCE CHECK (ndt- MT-04)",
-          "page": 138
-        },
-        {
-          "level": 4,
-          "title": "APP 3.5 CONTROL SHEET FOR Coil MAGNETIZATION BASED line (NDT-MT-05)",
-          "page": 139
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 4 FOR PENETRANT INSPECTION PROCEDURE",
-          "page": 140
-        },
-        {
-          "level": 4,
-          "title": "APP 4.1 CONTROL SHEET FOR PENETRANT SENSITIVITY  (NDT-PT-01)",
-          "page": 140
-        },
-        {
-          "level": 4,
-          "title": "APP 1.1",
-          "page": 142
-        },
-        {
-          "level": 4,
-          "title": "APP 1.1",
-          "page": 142
-        },
-        {
-          "level": 4,
-          "title": "APP 1.1",
-          "page": 142
-        },
-        {
-          "level": 4,
-          "title": "APP 1.1",
-          "page": 142
-        },
-        {
-          "level": 4,
-          "title": "APP 1.1",
-          "page": 142
-        },
-        {
-          "level": 4,
-          "title": "APP 1.1",
-          "page": 142
-        },
-        {
-          "level": 4,
-          "title": "APP 4.2 CONTROL SHEET FOR BLACK, VISIBLE LIGHT (NDT-PT-02)",
-          "page": 142
-        },
-        {
-          "level": 4,
-          "title": "APP 1.1",
-          "page": 144
-        },
-        {
-          "level": 4,
-          "title": "APP 4.3 CONTROL SHEET FOR HYDROPHILIC EMULSIFIER CONCENTRATION  (NDT-PT-03)",
-          "page": 144
-        },
-        {
-          "level": 4,
-          "title": "APP 1.1",
-          "page": 145
-        },
-        {
-          "level": 4,
-          "title": "APP 4.4 CONTROL SHEET FOR EXAMINATION AREA AMBIENT LIGHT INTENSITY    (NDT-PT-04)",
-          "page": 145
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 5  LIST OF FORM USE IN THIS DOCUMENT",
-          "page": 146
-        }
-      ],
-      "empty_text_pages": []
-    },
-    {
-      "id": "sop-vjc-amo-sop-008-trainingworkorderissuanceprocedure-iss01rev02-20oct2025",
-      "code": "VJC-AMO-SOP-008",
-      "title": "VJC-AMO-SOP-008 TrainingWorkOrderIssuanceProcedure_Iss01Rev02_20Oct2025",
-      "group": "sop",
-      "group_label": "Standard Operating Procedures - Engineering",
-      "filename": "VJC-AMO-SOP-008 TrainingWorkOrderIssuanceProcedure_Iss01Rev02_20Oct2025.pdf",
-      "path": "./Manuals/SOP/VJC-AMO-SOP-008 TrainingWorkOrderIssuanceProcedure_Iss01Rev02_20Oct2025.pdf",
-      "path_url": "./Manuals/SOP/VJC-AMO-SOP-008%20TrainingWorkOrderIssuanceProcedure_Iss01Rev02_20Oct2025.pdf",
-      "pages": 27,
-      "size_bytes": 1177594,
-      "size_mb": 1.12,
-      "toc": [
-        {
-          "level": 1,
-          "title": "CHECK AND APPROVAL",
-          "page": 1
-        },
-        {
-          "level": 1,
-          "title": "PREFACE",
-          "page": 2
-        },
-        {
-          "level": 1,
-          "title": "LIST OF DISTRIBUTION",
-          "page": 3
-        },
-        {
-          "level": 1,
-          "title": "RECORD OF REVISIONS",
-          "page": 4
-        },
-        {
-          "level": 1,
-          "title": "RECORD OF TEMPORARY REVISIONS",
-          "page": 5
-        },
-        {
-          "level": 1,
-          "title": "REVISION HIGHLIGHTS",
-          "page": 6
-        },
-        {
-          "level": 1,
-          "title": "TABLE OF CONTENTS",
-          "page": 7
-        },
-        {
-          "level": 1,
-          "title": "1. PURPOSE OF USE",
-          "page": 8
-        },
-        {
-          "level": 1,
-          "title": "2. RESPONSIBILITIES",
-          "page": 9
-        },
-        {
-          "level": 1,
-          "title": "3. PROCEDURE",
-          "page": 10
-        },
-        {
-          "level": 1,
-          "title": "4. APPENDICES",
-          "page": 13
-        },
-        {
-          "level": 2,
-          "title": "4.1 APPENDIX: COMPLETION ENTRY GUIDELINE BY MQA",
-          "page": 13
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 4.1.1. INSTRUCTIONS FOR SIGNING WO RELATED WORK WITH TASK CARD ATTACHED",
-          "page": 13
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 4.1.2. INSTRUCTIONS FOR SIGNING WO RELATED WORK WITHOUT ATTACHING TASK CARD",
-          "page": 15
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 4.1.3. INSTRUCTIONS FOR SIGNING WO RELATED WORK ARE ATTACHED TO EO",
-          "page": 16
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 4.1.4. INSTRUCTIONS FOR SIGNING AD-HOC MAINTENANCE WORK, OPEN ITEM IN ETLB",
-          "page": 17
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 4.1.5. INSTRUCTIONS FOR SIGNING REGULAR WORK, NOT OPENED ITEM IN ETLB",
-          "page": 18
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 4.1.6. INSTRUCTIONS FOR SIGNING IN NON-ROUTINE CARD",
-          "page": 19
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 4.1.7. INSTRUCTIONS FOR SIGNING MAINTENANCE WORK RELATED TO DAILY/ WEEKLY CHECK",
-          "page": 20
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 4.1.8. INSTRUCTIONS FOR SIGNING MAINTENANCE WORK RELATED TO PREFLIGHT/ TRANSIT CHECK",
-          "page": 21
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 4.1.9. INSTRUCTIONS FOR SIGNING MEL APPLICATION",
-          "page": 22
-        },
-        {
-          "level": 3,
-          "title": "APPENDIX 4.1.10. LIST OF TASKS WITH RARE FREQUENCY",
-          "page": 23
-        },
-        {
-          "level": 4,
-          "title": "A. TRAINING WORK ORDER LIST FOR CAT A",
-          "page": 23
-        },
-        {
-          "level": 4,
-          "title": "B. TRAINING WORK ORDER LIST FOR CAT B1",
-          "page": 24
-        },
-        {
-          "level": 4,
-          "title": "C. TRAINING WORK ORDER LIST FOR CAT B2",
-          "page": 26
-        }
-      ],
-      "empty_text_pages": []
-    },
-    {
-      "id": "sop-vjc-amo-sop-009-base-maintenance-sop-iss02rev02-30apr2026",
-      "code": "VJC-AMO-SOP-009",
-      "title": "VJC-AMO-SOP-009 Base Maintenance SOP_Iss02Rev02_30Apr2026",
-      "group": "sop",
-      "group_label": "Standard Operating Procedures - Engineering",
-      "filename": "VJC-AMO-SOP-009 Base Maintenance SOP_Iss02Rev02_30Apr2026.pdf",
-      "path": "./Manuals/SOP/VJC-AMO-SOP-009 Base Maintenance SOP_Iss02Rev02_30Apr2026.pdf",
-      "path_url": "./Manuals/SOP/VJC-AMO-SOP-009%20Base%20Maintenance%20SOP_Iss02Rev02_30Apr2026.pdf",
-      "pages": 182,
-      "size_bytes": 2222804,
-      "size_mb": 2.12,
-      "toc": [
-        {
-          "level": 1,
-          "title": "CHECK AND APPROVAL",
-          "page": 1
-        },
-        {
-          "level": 1,
-          "title": "AUTHORIZATION PAGE",
-          "page": 2
-        },
-        {
-          "level": 1,
-          "title": "LIST OF DISTRIBUTION",
-          "page": 3
-        },
-        {
-          "level": 1,
-          "title": "RECORD OF REVISIONS",
-          "page": 4
-        },
-        {
-          "level": 1,
-          "title": "RECORD OF TEMPORARY REVISIONS",
-          "page": 5
-        },
-        {
-          "level": 1,
-          "title": "REVISION HIGHLIGHTS",
-          "page": 6
-        },
-        {
-          "level": 1,
-          "title": "TABLE OF CONTENTS",
-          "page": 8
-        },
-        {
-          "level": 1,
-          "title": "1.0 GENERAL INTRODUCTION AND SCOPE",
-          "page": 15
-        },
-        {
-          "level": 1,
-          "title": "2.0 ABBREVIATIONS",
-          "page": 16
-        },
-        {
-          "level": 1,
-          "title": "3.0 BASE MAINTENANCE CHART",
-          "page": 20
-        },
-        {
-          "level": 2,
-          "title": "3.1 RESPONSIBILITY",
-          "page": 21
-        },
-        {
-          "level": 3,
-          "title": "3.1.1 Base Maintenance Manager",
-          "page": 21
-        },
-        {
-          "level": 3,
-          "title": "3.1.2 Deputy Base Maintenance manager",
-          "page": 22
-        },
-        {
-          "level": 3,
-          "title": "3.1.3 Category C Aircraft Maintenance Staff (CAT C Certifying Staff)",
-          "page": 22
-        },
-        {
-          "level": 3,
-          "title": "3.1.4 Check Coordinator",
-          "page": 23
-        },
-        {
-          "level": 3,
-          "title": "3.1.5 Support Staff (B1S/B2S Support StafF)",
-          "page": 24
-        },
-        {
-          "level": 3,
-          "title": "3.1.6 Base Maintenance Production Planner",
-          "page": 25
-        },
-        {
-          "level": 3,
-          "title": "3.1.7 Dock Planner",
-          "page": 25
-        },
-        {
-          "level": 3,
-          "title": "3.1.8 Technical Support",
-          "page": 25
-        },
-        {
-          "level": 3,
-          "title": "3.1.9 Store Inspector",
-          "page": 25
-        },
-        {
-          "level": 3,
-          "title": "3.1.10 Facilities Controller",
-          "page": 27
-        },
-        {
-          "level": 3,
-          "title": "3.1.11 Aircraft Qualified Mechanic (AQM)",
-          "page": 27
-        },
-        {
-          "level": 3,
-          "title": "3.1.12 Structure Qualified Mechanic (SQM) for Metallic, Composite",
-          "page": 27
-        },
-        {
-          "level": 3,
-          "title": "3.1.13 Structure Qualified Mechanic (SQM) for Painting",
-          "page": 27
-        },
-        {
-          "level": 3,
-          "title": "3.1.14 Mechanic (Aircraft)",
-          "page": 28
-        },
-        {
-          "level": 3,
-          "title": "3.1.15 Support Mechanic (Aircraft)",
-          "page": 28
-        },
-        {
-          "level": 3,
-          "title": "3.1.16 Structure Mechanic",
-          "page": 28
-        },
-        {
-          "level": 3,
-          "title": "3.1.17 Cabin Mechanic",
-          "page": 28
-        },
-        {
-          "level": 3,
-          "title": "3.1.18 Store Controller",
-          "page": 28
-        },
-        {
-          "level": 3,
-          "title": "3.1.19 Airworthiness Compliance (AC) Executive",
-          "page": 28
-        },
-        {
-          "level": 3,
-          "title": "3.1.20 Material Planner",
-          "page": 29
-        },
-        {
-          "level": 3,
-          "title": "3.1.21 Documentation Control Staff",
-          "page": 29
-        },
-        {
-          "level": 2,
-          "title": "3.2 QUALIFYING PERSONNEL PROCEDURE",
-          "page": 30
-        },
-        {
-          "level": 3,
-          "title": "3.2.1 Facilities Controller",
-          "page": 30
-        },
-        {
-          "level": 3,
-          "title": "3.2.2 Technical Support",
-          "page": 30
-        },
-        {
-          "level": 3,
-          "title": "3.2.3 Check Coordinator",
-          "page": 30
-        },
-        {
-          "level": 3,
-          "title": "3.2.4 Dock Planner",
-          "page": 30
-        },
-        {
-          "level": 3,
-          "title": "3.2.5 Base Maintenance Production Planner",
-          "page": 31
-        },
-        {
-          "level": 3,
-          "title": "3.2.6 Mechanic (Aircraft)",
-          "page": 31
-        },
-        {
-          "level": 3,
-          "title": "3.2.7 Support Mechanic (Aircraft)",
-          "page": 31
-        },
-        {
-          "level": 3,
-          "title": "3.2.8 Structure Mechanic",
-          "page": 32
-        },
-        {
-          "level": 3,
-          "title": "3.2.9 CABIN Mechanic",
-          "page": 32
-        },
-        {
-          "level": 3,
-          "title": "3.2.10 Store Controller.",
-          "page": 32
-        },
-        {
-          "level": 3,
-          "title": "3.2.11 AIRWORTHINESS COMPLIANCE (AC) EXECUTIVE",
-          "page": 32
-        },
-        {
-          "level": 3,
-          "title": "3.2.12 Material planner",
-          "page": 33
-        },
-        {
-          "level": 3,
-          "title": "3.2.13 DOCUMENTATION CONTROL STAFF",
-          "page": 33
-        },
-        {
-          "level": 3,
-          "title": "3.2.14 Other Staff",
-          "page": 34
-        },
-        {
-          "level": 2,
-          "title": "3.3 GENERAL SAFETY",
-          "page": 35
-        },
-        {
-          "level": 3,
-          "title": "3.3.1 Purpose",
-          "page": 35
-        },
-        {
-          "level": 3,
-          "title": "3.3.2 Scope",
-          "page": 35
-        },
-        {
-          "level": 3,
-          "title": "3.3.3 Responsibility",
-          "page": 35
-        },
-        {
-          "level": 3,
-          "title": "3.3.4 General Safety Operation",
-          "page": 35
-        },
-        {
-          "level": 2,
-          "title": "3.4 A/C ELECTROSTATIC SAFETY",
-          "page": 40
-        },
-        {
-          "level": 3,
-          "title": "3.4.1 Purpose",
-          "page": 40
-        },
-        {
-          "level": 3,
-          "title": "3.4.2 Scope",
-          "page": 40
-        },
-        {
-          "level": 3,
-          "title": "3.4.3 Responsibility",
-          "page": 40
-        },
-        {
-          "level": 3,
-          "title": "3.4.4 Static Electricity Safety General Requirements",
-          "page": 40
-        },
-        {
-          "level": 2,
-          "title": "3.5 ELECTRICITY AND AIR POWER SAFETY",
-          "page": 41
-        },
-        {
-          "level": 3,
-          "title": "3.5.1 Purpose",
-          "page": 41
-        },
-        {
-          "level": 3,
-          "title": "3.5.2 Scope",
-          "page": 41
-        },
-        {
-          "level": 3,
-          "title": "3.5.3 Responsibility",
-          "page": 41
-        },
-        {
-          "level": 3,
-          "title": "3.5.4 Definition",
-          "page": 41
-        },
-        {
-          "level": 3,
-          "title": "3.5.5 Power Equipment",
-          "page": 41
-        },
-        {
-          "level": 3,
-          "title": "3.5.6 Ground Power Units",
-          "page": 41
-        },
-        {
-          "level": 3,
-          "title": "3.5.7 Ground Pneumatic Source",
-          "page": 43
-        },
-        {
-          "level": 3,
-          "title": "3.5.8 Movable Working Stands",
-          "page": 43
-        },
-        {
-          "level": 2,
-          "title": "3.6 FUEL SAFETY",
-          "page": 44
-        },
-        {
-          "level": 3,
-          "title": "3.6.1 Purpose",
-          "page": 44
-        },
-        {
-          "level": 3,
-          "title": "3.6.2 Scope",
-          "page": 44
-        },
-        {
-          "level": 3,
-          "title": "3.6.3 Responsibility",
-          "page": 44
-        },
-        {
-          "level": 3,
-          "title": "3.6.4 The Safety of Fuel Tanks",
-          "page": 44
-        },
-        {
-          "level": 3,
-          "title": "3.6.5 Refuel/ Defuel Safety Procedure",
-          "page": 47
-        },
-        {
-          "level": 3,
-          "title": "3.6.6 Safety For Refuelling/Defueling Aircraft in The Hangar",
-          "page": 49
-        },
-        {
-          "level": 2,
-          "title": "3.7 OXYGEN SYSTEM HANDLING SAFETY",
-          "page": 50
-        },
-        {
-          "level": 3,
-          "title": "3.7.1 Purpose",
-          "page": 50
-        },
-        {
-          "level": 3,
-          "title": "3.7.2 Scope",
-          "page": 50
-        },
-        {
-          "level": 3,
-          "title": "3.7.3 Responsibilities",
-          "page": 50
-        },
-        {
-          "level": 3,
-          "title": "3.7.4 Oxygen System Handling Requirements",
-          "page": 50
-        },
-        {
-          "level": 2,
-          "title": "3.8 HIGH WORKING AREA SAFETY",
-          "page": 52
-        },
-        {
-          "level": 3,
-          "title": "3.8.1 Purpose",
-          "page": 52
-        },
-        {
-          "level": 3,
-          "title": "3.8.2 Scope",
-          "page": 52
-        },
-        {
-          "level": 3,
-          "title": "3.8.3 Responsibilities",
-          "page": 52
-        },
-        {
-          "level": 3,
-          "title": "3.8.4 Procedures",
-          "page": 52
-        },
-        {
-          "level": 2,
-          "title": "3.9 MAINTENANCE CLEANLINESS AND FOD PREVENTION",
-          "page": 54
-        },
-        {
-          "level": 3,
-          "title": "3.9.1 Purpose",
-          "page": 54
-        },
-        {
-          "level": 3,
-          "title": "3.9.2 Scope",
-          "page": 54
-        },
-        {
-          "level": 3,
-          "title": "3.9.3 Responsibilities",
-          "page": 54
-        },
-        {
-          "level": 3,
-          "title": "3.9.4 Procedures",
-          "page": 54
-        },
-        {
-          "level": 2,
-          "title": "3.10 SAFETY FOR AIRCRAFT IN HANGAR",
-          "page": 57
-        },
-        {
-          "level": 3,
-          "title": "3.10.1 Purpose",
-          "page": 57
-        },
-        {
-          "level": 3,
-          "title": "3.10.2 Scope",
-          "page": 57
-        },
-        {
-          "level": 3,
-          "title": "3.10.3 Responsibilities",
-          "page": 57
-        },
-        {
-          "level": 3,
-          "title": "3.10.4 Safety Requirements for A/C Inside Hangar",
-          "page": 57
-        },
-        {
-          "level": 1,
-          "title": "4.0 VJC BASE MAINTENANCE HANGAR FACILITIES",
-          "page": 60
-        },
-        {
-          "level": 2,
-          "title": "4.1 BASE MAINTENANCE PROCESS",
-          "page": 62
-        },
-        {
-          "level": 3,
-          "title": "4.1.1 Working Discipline and Safety Compliance",
-          "page": 62
-        },
-        {
-          "level": 3,
-          "title": "4.1.2 Base Maintenance Process Flowchart",
-          "page": 63
-        },
-        {
-          "level": 3,
-          "title": "4.1.3 Coordination Between VJC and Lao Airlines When Using Lao Airlines’ Hangar",
-          "page": 63
-        },
-        {
-          "level": 3,
-          "title": "4.1.4 Work Pack Preparation and Issuance",
-          "page": 63
-        },
-        {
-          "level": 3,
-          "title": "4.1.5 Work Pack Content",
-          "page": 64
-        },
-        {
-          "level": 3,
-          "title": "4.1.6 Analysis of Work Pack",
-          "page": 66
-        },
-        {
-          "level": 3,
-          "title": "4.1.7 Pre-Input Meeting",
-          "page": 66
-        },
-        {
-          "level": 3,
-          "title": "4.1.8 Preload",
-          "page": 67
-        },
-        {
-          "level": 3,
-          "title": "4.1.9 Hangar and Facilities Preparation",
-          "page": 68
-        },
-        {
-          "level": 3,
-          "title": "4.1.10 Aircraft Induction into Maintenance Check",
-          "page": 69
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.1 Production Planning",
-          "page": 69
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.2 Aircraft Handover",
-          "page": 69
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.3 Maintenance Staff Registration",
-          "page": 70
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.4 Tools and GSE Control",
-          "page": 71
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.5 Parts and Materials Control",
-          "page": 78
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.6 Residual Consumable Material Control",
-          "page": 80
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.7 Aircraft Inspection",
-          "page": 80
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.8 Contract Maintenance Function",
-          "page": 84
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.9 Aircraft Document Completion",
-          "page": 84
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.10 Add or Withdraw Tasks",
-          "page": 85
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.11 Cannibalization",
-          "page": 85
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.12 Reporting",
-          "page": 85
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.13 Close-up",
-          "page": 85
-        },
-        {
-          "level": 4,
-          "title": "4.1.10.14 Final Inspection and Release to Service",
-          "page": 86
-        },
-        {
-          "level": 3,
-          "title": "4.1.11 Intentionally Reserved",
-          "page": 87
-        },
-        {
-          "level": 2,
-          "title": "4.2 FACILITY AND EQUIPMENT MANAGEMENT",
-          "page": 88
-        },
-        {
-          "level": 3,
-          "title": "4.2.1 Purpose",
-          "page": 88
-        },
-        {
-          "level": 3,
-          "title": "4.2.2 Scope",
-          "page": 88
-        },
-        {
-          "level": 3,
-          "title": "4.2.3 Responsibility",
-          "page": 88
-        },
-        {
-          "level": 3,
-          "title": "4.2.4 Procedures",
-          "page": 88
-        },
-        {
-          "level": 2,
-          "title": "4.3 STRUCTURE DEFECT",
-          "page": 91
-        },
-        {
-          "level": 3,
-          "title": "4.3.1 Purpose",
-          "page": 91
-        },
-        {
-          "level": 3,
-          "title": "4.3.2 Scope",
-          "page": 91
-        },
-        {
-          "level": 3,
-          "title": "4.3.3 Responsibility",
-          "page": 91
-        },
-        {
-          "level": 3,
-          "title": "4.3.4 Procedure",
-          "page": 92
-        },
-        {
-          "level": 2,
-          "title": "4.4 SPARE REQUEST PROCEDURE",
-          "page": 100
-        },
-        {
-          "level": 3,
-          "title": "4.4.1  Purpose",
-          "page": 100
-        },
-        {
-          "level": 3,
-          "title": "4.4.2 Scope",
-          "page": 100
-        },
-        {
-          "level": 3,
-          "title": "4.4.3 Responsibility",
-          "page": 100
-        },
-        {
-          "level": 3,
-          "title": "4.4.4 Procedure",
-          "page": 100
-        },
-        {
-          "level": 2,
-          "title": "4.5 AIRCRAFT REPOSITION WITHIN LAO AIRLINES HANGAR FACILITIES",
-          "page": 101
-        },
-        {
-          "level": 3,
-          "title": "4.5.1 Purpose",
-          "page": 101
-        },
-        {
-          "level": 3,
-          "title": "4.5.2 Scope",
-          "page": 101
-        },
-        {
-          "level": 3,
-          "title": "4.5.3 Responsibility",
-          "page": 101
-        },
-        {
-          "level": 3,
-          "title": "4.5.4 Procedure",
-          "page": 103
-        },
-        {
-          "level": 2,
-          "title": "4.6 AIRCRAFT DOCUMENT CONTROL (FOR TEMPORARILY REMOVED AIRCRAFT DOCUMENT FROM THE AIRCRAFT)",
-          "page": 109
-        },
-        {
-          "level": 3,
-          "title": "4.6.1 Purpose",
-          "page": 109
-        },
-        {
-          "level": 3,
-          "title": "4.6.2 Scope",
-          "page": 109
-        },
-        {
-          "level": 3,
-          "title": "4.6.3 Responsibility",
-          "page": 109
-        },
-        {
-          "level": 3,
-          "title": "4.6.4 Procedure",
-          "page": 110
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "1.1",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "4.7 BASE MAINTENANCE MANPOWER ALLOCATION",
-          "page": 112
-        },
-        {
-          "level": 3,
-          "title": "4.7.1 Purpose",
-          "page": 112
-        },
-        {
-          "level": 3,
-          "title": "4.7.2 Scope",
-          "page": 112
-        },
-        {
-          "level": 3,
-          "title": "4.7.3 Responsibility",
-          "page": 112
-        },
-        {
-          "level": 3,
-          "title": "4.7.4 Procedure",
-          "page": 112
-        },
-        {
-          "level": 2,
-          "title": "4.8 ROSTERING",
-          "page": 114
-        },
-        {
-          "level": 3,
-          "title": "4.8.1 Purpose",
-          "page": 114
-        },
-        {
-          "level": 3,
-          "title": "4.8.2 Scope",
-          "page": 114
-        },
-        {
-          "level": 3,
-          "title": "4.8.3 Responsibility",
-          "page": 114
-        },
-        {
-          "level": 3,
-          "title": "4.8.4 Procedure",
-          "page": 114
-        },
-        {
-          "level": 2,
-          "title": "4.9 GROUND SERVICES OF LJATS AND GSE/TOOL OF LAO REQUEST PROCEDURE",
-          "page": 115
-        },
-        {
-          "level": 3,
-          "title": "4.9.1 Purpose",
-          "page": 115
-        },
-        {
-          "level": 3,
-          "title": "4.9.2 Scope",
-          "page": 115
-        },
-        {
-          "level": 3,
-          "title": "4.9.3 Responsibility",
-          "page": 115
-        },
-        {
-          "level": 3,
-          "title": "4.9.4 Procedure",
-          "page": 115
-        },
-        {
-          "level": 2,
-          "title": "4.10 MATERIAL PLANNING",
-          "page": 117
-        },
-        {
-          "level": 3,
-          "title": "4.10.1 Purpose",
-          "page": 117
-        },
-        {
-          "level": 3,
-          "title": "4.10.2 Scope",
-          "page": 117
-        },
-        {
-          "level": 3,
-          "title": "4.10.3 Responsibility",
-          "page": 117
-        },
-        {
-          "level": 3,
-          "title": "4.10.4 Procedure",
-          "page": 117
-        },
-        {
-          "level": 2,
-          "title": "4.11 ENGINE GROUND RUN-UP",
-          "page": 120
-        },
-        {
-          "level": 3,
-          "title": "4.11.1 Purpose",
-          "page": 120
-        },
-        {
-          "level": 3,
-          "title": "4.11.2 Scope",
-          "page": 120
-        },
-        {
-          "level": 3,
-          "title": "4.11.3 Responsibilities",
-          "page": 120
-        },
-        {
-          "level": 3,
-          "title": "4.11.4 PROCEDURES",
-          "page": 121
-        },
-        {
-          "level": 2,
-          "title": "4.12 AIRCRAFT PRESSURIZATION CHECK",
-          "page": 127
-        },
-        {
-          "level": 3,
-          "title": "4.12.1 Purpose",
-          "page": 127
-        },
-        {
-          "level": 3,
-          "title": "4.12.2 Scope",
-          "page": 127
-        },
-        {
-          "level": 3,
-          "title": "4.12.3 Responsibilities",
-          "page": 127
-        },
-        {
-          "level": 3,
-          "title": "4.12.4 PROCEDURES",
-          "page": 128
-        },
-        {
-          "level": 2,
-          "title": "4.13 AIRCRAFT TOWING",
-          "page": 132
-        },
-        {
-          "level": 3,
-          "title": "4.13.1 Purpose",
-          "page": 132
-        },
-        {
-          "level": 3,
-          "title": "4.13.2 Scope",
-          "page": 132
-        },
-        {
-          "level": 3,
-          "title": "4.13.3 Responsibilities",
-          "page": 132
-        },
-        {
-          "level": 3,
-          "title": "4.13.4 PROCEDURES",
-          "page": 134
-        },
-        {
-          "level": 2,
-          "title": "4.14 LIFTING FOR AIRCRAFT MAINTENANCE OPERATIONS",
-          "page": 139
-        },
-        {
-          "level": 3,
-          "title": "4.14.1 Purpose",
-          "page": 139
-        },
-        {
-          "level": 3,
-          "title": "4.14.2 Scope",
-          "page": 139
-        },
-        {
-          "level": 3,
-          "title": "4.14.3 Responsibilities",
-          "page": 139
-        },
-        {
-          "level": 3,
-          "title": "4.14.4 PROCEDURES",
-          "page": 140
-        },
-        {
-          "level": 2,
-          "title": "4.15 DAILY BRIEFING PROCEDURE",
-          "page": 143
-        },
-        {
-          "level": 3,
-          "title": "4.15.1 Purpose",
-          "page": 143
-        },
-        {
-          "level": 3,
-          "title": "4.15.2 Scope",
-          "page": 143
-        },
-        {
-          "level": 3,
-          "title": "4.15.3 Responsibilities",
-          "page": 143
-        },
-        {
-          "level": 3,
-          "title": "4.15.4 PROCEDURES",
-          "page": 143
-        },
-        {
-          "level": 2,
-          "title": "4.16 ENVIRONMENTAL AND WEATHER CONDITION MANAGEMENT DURING BASE MAINTENANCE",
-          "page": 145
-        },
-        {
-          "level": 3,
-          "title": "4.16.1 Purpose",
-          "page": 145
-        },
-        {
-          "level": 3,
-          "title": "4.16.2 Scope",
-          "page": 145
-        },
-        {
-          "level": 3,
-          "title": "4.16.3 Responsibilities",
-          "page": 145
-        },
-        {
-          "level": 3,
-          "title": "4.16.4 PROCEDURES",
-          "page": 145
-        },
-        {
-          "level": 2,
-          "title": "4.17 RISK ASSESSMENT PROCEDURE",
-          "page": 147
-        },
-        {
-          "level": 3,
-          "title": "4.17.1 Purpose",
-          "page": 147
-        },
-        {
-          "level": 3,
-          "title": "4.17.2 Scope",
-          "page": 147
-        },
-        {
-          "level": 3,
-          "title": "4.17.3 Responsibilities",
-          "page": 147
-        },
-        {
-          "level": 3,
-          "title": "4.17.4 PROCEDURES",
-          "page": 147
-        },
-        {
-          "level": 2,
-          "title": "4.18 SELF-EVALUATION PROCEDURE",
-          "page": 149
-        },
-        {
-          "level": 3,
-          "title": "4.18.1 Purpose",
-          "page": 149
-        },
-        {
-          "level": 3,
-          "title": "4.18.2 Scope",
-          "page": 149
-        },
-        {
-          "level": 3,
-          "title": "4.18.3 Responsibilities",
-          "page": 149
-        },
-        {
-          "level": 3,
-          "title": "4.18.4 PROCEDURES",
-          "page": 150
-        },
-        {
-          "level": 2,
-          "title": "4.19 MAN-HOUR PLANNING AND PRODUCTION PLANNING",
-          "page": 153
-        },
-        {
-          "level": 3,
-          "title": "4.19.1 Purpose",
-          "page": 153
-        },
-        {
-          "level": 3,
-          "title": "4.19.2 Scope",
-          "page": 153
-        },
-        {
-          "level": 3,
-          "title": "4.19.3 Responsibilities",
-          "page": 153
-        },
-        {
-          "level": 3,
-          "title": "4.19.4 General Requirements",
-          "page": 153
-        },
-        {
-          "level": 3,
-          "title": "4.19.5 PROCEDURES",
-          "page": 155
-        },
-        {
-          "level": 2,
-          "title": "4.20 PANEL/COMPONENT REMOVAL CONTROL PROCEDURE",
-          "page": 157
-        },
-        {
-          "level": 3,
-          "title": "4.20.1 PURPOSE",
-          "page": 157
-        },
-        {
-          "level": 3,
-          "title": "4.20.2 SCOPE",
-          "page": 157
-        },
-        {
-          "level": 3,
-          "title": "4.20.3 RESPONSIBILITIES.",
-          "page": 157
-        },
-        {
-          "level": 3,
-          "title": "4.20.4 GENERAL REQUIREMENTS",
-          "page": 157
-        },
-        {
-          "level": 3,
-          "title": "4.20.5 PROCEDURE",
-          "page": 160
-        },
-        {
-          "level": 4,
-          "title": "4.20.5.1 Removal and inspection",
-          "page": 160
-        },
-        {
-          "level": 4,
-          "title": "4.20.5.2 Storage and racking.",
-          "page": 162
-        },
-        {
-          "level": 4,
-          "title": "4.20.5.3 Installation/Closing of Component/Panels:",
-          "page": 162
-        },
-        {
-          "level": 2,
-          "title": "4.21 MAINTENANCE DOCUMENT CONTROL",
-          "page": 164
-        },
-        {
-          "level": 3,
-          "title": "4.21.1 PURPOSE",
-          "page": 164
-        },
-        {
-          "level": 3,
-          "title": "4.21.2 SCOPE",
-          "page": 164
-        },
-        {
-          "level": 3,
-          "title": "4.21.3 RESPONSIBILITY",
-          "page": 164
-        },
-        {
-          "level": 3,
-          "title": "4.21.4 PROCEDURE",
-          "page": 165
-        },
-        {
-          "level": 2,
-          "title": "4.22 BASE MAINTENANCE ACTIVITIES FOR CUSTOMERS OTHER THAN VIETJET AIR (NON-VJC) AT THE VTE BASE MAINTENANCE",
-          "page": 167
-        },
-        {
-          "level": 3,
-          "title": "4.22.1 Purpose",
-          "page": 167
-        },
-        {
-          "level": 3,
-          "title": "4.22.2 Scope",
-          "page": 167
-        },
-        {
-          "level": 3,
-          "title": "4.22.3 Responsibilities",
-          "page": 167
-        },
-        {
-          "level": 3,
-          "title": "4.22.4 PROCEDURES",
-          "page": 168
-        },
-        {
-          "level": 1,
-          "title": "5.0 SECURITY, EMERGENCY AND CONTACTS",
-          "page": 172
-        },
-        {
-          "level": 2,
-          "title": "5.1 AIRCRAFT SECURITY",
-          "page": 172
-        },
-        {
-          "level": 3,
-          "title": "5.1.1 Purpose",
-          "page": 172
-        },
-        {
-          "level": 3,
-          "title": "5.1.2 Scope",
-          "page": 172
-        },
-        {
-          "level": 3,
-          "title": "5.1.3 Responsibility",
-          "page": 172
-        },
-        {
-          "level": 3,
-          "title": "5.1.4 Procedure",
-          "page": 172
-        },
-        {
-          "level": 2,
-          "title": "5.2 EMERGENCY RESPONSE PLAN (ERP)",
-          "page": 175
-        },
-        {
-          "level": 3,
-          "title": "5.2.1 Purpose",
-          "page": 175
-        },
-        {
-          "level": 3,
-          "title": "5.2.2 Scope",
-          "page": 175
-        },
-        {
-          "level": 3,
-          "title": "5.2.3 Responsibility",
-          "page": 175
-        },
-        {
-          "level": 3,
-          "title": "5.2.4 Procedure",
-          "page": 175
-        },
-        {
-          "level": 2,
-          "title": "5.3 CONTACT LIST",
-          "page": 178
-        }
-      ],
-      "empty_text_pages": []
-    },
-    {
-      "id": "sop-vjc-amo-sop-010-disciplinary-action-procedure-iss01rev00-20may2025",
-      "code": "VJC-AMO-SOP-010",
-      "title": "VJC-AMO-SOP-010 Disciplinary Action Procedure_Iss01Rev00_20May2025",
-      "group": "sop",
-      "group_label": "Standard Operating Procedures - Engineering",
-      "filename": "VJC-AMO-SOP-010 Disciplinary Action Procedure_Iss01Rev00_20May2025.pdf",
-      "path": "./Manuals/SOP/VJC-AMO-SOP-010 Disciplinary Action Procedure_Iss01Rev00_20May2025.pdf",
-      "path_url": "./Manuals/SOP/VJC-AMO-SOP-010%20Disciplinary%20Action%20Procedure_Iss01Rev00_20May2025.pdf",
-      "pages": 27,
-      "size_bytes": 754667,
-      "size_mb": 0.72,
-      "toc": [
-        {
-          "level": 1,
-          "title": "CHECK AND APPROVAL",
-          "page": 1
-        },
-        {
-          "level": 1,
-          "title": "LIST OF DISTRIBUTION",
-          "page": 2
-        },
-        {
-          "level": 1,
-          "title": "RECORD OF REVISIONS",
-          "page": 3
-        },
-        {
-          "level": 1,
-          "title": "RECORD OF TEMPORARY REVISIONS",
-          "page": 4
-        },
-        {
-          "level": 1,
-          "title": "REVISION HIGHLIGHTS",
-          "page": 5
-        },
-        {
-          "level": 1,
-          "title": "TABLE OF CONTENTS",
-          "page": 6
-        },
-        {
-          "level": 1,
-          "title": "1. PURPOSE",
-          "page": 7
-        },
-        {
-          "level": 1,
-          "title": "2. SCOPE",
-          "page": 8
-        },
-        {
-          "level": 1,
-          "title": "3. REFERENCES",
-          "page": 9
-        },
-        {
-          "level": 1,
-          "title": "4.  RESPONSIBILITIES",
-          "page": 10
-        },
-        {
-          "level": 2,
-          "title": "4.1  MQA DIRECTOR",
-          "page": 10
-        },
-        {
-          "level": 2,
-          "title": "4.2  QC/SnC MANAGER",
-          "page": 10
-        },
-        {
-          "level": 2,
-          "title": "4.3  LnA MANAGER",
-          "page": 10
-        },
-        {
-          "level": 2,
-          "title": "4.4  SAFETY MANAGER",
-          "page": 10
-        },
-        {
-          "level": 2,
-          "title": "4.5  QC/QA",
-          "page": 10
-        },
-        {
-          "level": 2,
-          "title": "4.6  LnA EXECUTIVE",
-          "page": 10
-        },
-        {
-          "level": 1,
-          "title": "5. ABBREVIATIONS",
-          "page": 11
-        },
-        {
-          "level": 1,
-          "title": "6. PROCEDURE",
-          "page": 12
-        },
-        {
-          "level": 2,
-          "title": "6.1 EVALUATION AND DISCIPLINARY ACTIONS RELATED TO MAINTENANCE ERRORS OR PROCEDURAL VIOLATIONS IN MAINTENANCE",
-          "page": 12
-        },
-        {
-          "level": 3,
-          "title": "6.1.1 MEDA PRINCIPLES IN ERROR / VIOLATION EVALUATION",
-          "page": 12
-        },
-        {
-          "level": 3,
-          "title": "6.1.2 DEFINITION OF ERRORS, VIOLATIONS AND SAFETY CREDIT",
-          "page": 13
-        },
-        {
-          "level": 3,
-          "title": "6.1.3 SEVERITY ASSESSMENT OF ERRORS/ VIOLATIONS PROCEDURE",
-          "page": 14
-        },
-        {
-          "level": 2,
-          "title": "6.2 DISCIPLINARY GUIDELINES",
-          "page": 18
-        },
-        {
-          "level": 3,
-          "title": "6.2.1 ERROR",
-          "page": 18
-        },
-        {
-          "level": 3,
-          "title": "6.2.2 VIOLATION",
-          "page": 18
-        },
-        {
-          "level": 2,
-          "title": "6.3  APPENDIXES",
-          "page": 20
-        },
-        {
-          "level": 3,
-          "title": "6.3.1  APPENDIX 1: CONSEQUENCE CLASSIFICATION",
-          "page": 20
-        },
-        {
-          "level": 3,
-          "title": "6.3.2 APPENDIX 2: VIOLATION CLASSIFICATION",
-          "page": 21
-        },
-        {
-          "level": 2,
-          "title": "6.4  REQUEST WARNING LETTER",
-          "page": 24
-        },
-        {
-          "level": 3,
-          "title": "6.4.1  USING BASE.VN TO REQUEST WARNING LETTER",
-          "page": 24
-        },
-        {
-          "level": 3,
-          "title": "6.4.2 REQUEST WARNING LETTER PROCESS",
-          "page": 24
-        },
-        {
-          "level": 2,
-          "title": "6.5 REQUEST SUSPENSION LETTER",
-          "page": 25
-        },
-        {
-          "level": 3,
-          "title": "6.5.1 SAFETY CREDIT UTILIZATION",
-          "page": 25
-        },
-        {
-          "level": 3,
-          "title": "6.5.2 USING BASE.VN TO REQUEST SUSPENSION LETTER",
-          "page": 25
-        },
-        {
-          "level": 3,
-          "title": "6.5.3 REQUEST SUSPENSION LETTER PROCESS",
-          "page": 26
-        },
-        {
-          "level": 2,
-          "title": "6.6  FOLLOW-UP AND COMPLETION OF PROCESS",
-          "page": 27
         }
       ],
       "empty_text_pages": []

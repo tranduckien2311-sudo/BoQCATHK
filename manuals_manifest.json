@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-19T14:46:34+00:00",
+  "generated_at": "2026-12-19T15:07:50+00:00",
   "total_documents": 39,
-  "total_pages": 11156,
-  "total_pdf_size_mb": 197.0,
+  "total_pages": 11262,
+  "total_pdf_size_mb": 197.29,
   "groups": {
     "engineering": {
       "label": "Manuals - Engineering",
@@ -25308,17 +25308,17 @@
       ]
     },
     {
-      "id": "engineering-a330f-amp-iss01rev12-04may2026",
+      "id": "engineering-a330f-amp-iss01rev13-05nov2026",
       "code": "",
-      "title": "A330F AMP_Iss01Rev12_04May2026",
+      "title": "A330F AMP_Iss01Rev13_05Nov2026",
       "group": "engineering",
       "group_label": "Manuals - Engineering",
-      "filename": "A330F AMP_Iss01Rev12_04May2026.pdf",
-      "path": "./Manuals/Engineering/A330F AMP_Iss01Rev12_04May2026.pdf",
-      "path_url": "./Manuals/Engineering/A330F%20AMP_Iss01Rev12_04May2026.pdf",
-      "pages": 563,
-      "size_bytes": 5208386,
-      "size_mb": 4.97,
+      "filename": "A330F AMP_Iss01Rev13_05Nov2026.pdf",
+      "path": "./Manuals/Engineering/A330F AMP_Iss01Rev13_05Nov2026.pdf",
+      "path_url": "./Manuals/Engineering/A330F%20AMP_Iss01Rev13_05Nov2026.pdf",
+      "pages": 669,
+      "size_bytes": 5509572,
+      "size_mb": 5.25,
       "toc": [
         {
           "level": 1,
@@ -25337,12 +25337,12 @@
         },
         {
           "level": 1,
-          "title": "A330 Aircraft Maintenance Program",
+          "title": "AMP No. VJC/AMP/005",
           "page": 4
         },
         {
           "level": 1,
-          "title": "Chapter 1: Introduction",
+          "title": "Issue 01 Rev. 13",
           "page": 5
         },
         {
@@ -25368,52 +25368,52 @@
         {
           "level": 1,
           "title": "RECORD OF REVISIONS",
-          "page": 10
+          "page": 22
         },
         {
           "level": 1,
           "title": "LIST OF EFFECTIVE PAGES",
-          "page": 12
+          "page": 23
         },
         {
           "level": 1,
           "title": "DISTRIBUTION LIST",
-          "page": 13
-        },
-        {
-          "level": 1,
-          "title": "TABLE OF CONTENTS",
-          "page": 13
-        },
-        {
-          "level": 1,
-          "title": "GLOSSARY",
-          "page": 15
-        },
-        {
-          "level": 1,
-          "title": "ABBREVIATIONS",
-          "page": 18
-        },
-        {
-          "level": 1,
-          "title": "Chapter 2:General Introduction",
           "page": 24
         },
         {
           "level": 1,
+          "title": "TABLE OF CONTENTS",
+          "page": 25
+        },
+        {
+          "level": 1,
+          "title": "GLOSSARY",
+          "page": 26
+        },
+        {
+          "level": 1,
+          "title": "ABBREVIATIONS",
+          "page": 29
+        },
+        {
+          "level": 1,
+          "title": "Chapter 2:General Introduction",
+          "page": 35
+        },
+        {
+          "level": 1,
           "title": "Chapter 3:Maintenance ProgramSummary",
-          "page": 57
+          "page": 69
         },
         {
           "level": 1,
           "title": "Chapter 4:Reserved",
-          "page": 530
+          "page": 629
         },
         {
           "level": 1,
           "title": "Chapter 5:Appendix",
-          "page": 531
+          "page": 630
         }
       ],
       "empty_text_pages": [

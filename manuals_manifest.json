@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-19T15:07:50+00:00",
+  "generated_at": "2026-12-21T10:02:10+00:00",
   "total_documents": 39,
   "total_pages": 11262,
-  "total_pdf_size_mb": 197.29,
+  "total_pdf_size_mb": 197.75,
   "groups": {
     "engineering": {
       "label": "Manuals - Engineering",
@@ -33528,17 +33528,17 @@
       ]
     },
     {
-      "id": "engineering-lsw-iss01rev07-28oct2026",
+      "id": "engineering-lsw-iss01rev08-18dec2026",
       "code": "",
-      "title": "LSW_Iss01Rev07_28Oct2026",
+      "title": "LSW_Iss01Rev08_18Dec2026",
       "group": "engineering",
       "group_label": "Manuals - Engineering",
-      "filename": "LSW_Iss01Rev07_28Oct2026.pdf",
-      "path": "./Manuals/Engineering/LSW_Iss01Rev07_28Oct2026.pdf",
-      "path_url": "./Manuals/Engineering/LSW_Iss01Rev07_28Oct2026.pdf",
+      "filename": "LSW_Iss01Rev08_18Dec2026.pdf",
+      "path": "./Manuals/Engineering/LSW_Iss01Rev08_18Dec2026.pdf",
+      "path_url": "./Manuals/Engineering/LSW_Iss01Rev08_18Dec2026.pdf",
       "pages": 38,
-      "size_bytes": 630042,
-      "size_mb": 0.6,
+      "size_bytes": 1111104,
+      "size_mb": 1.06,
       "toc": [
         {
           "level": 1,
